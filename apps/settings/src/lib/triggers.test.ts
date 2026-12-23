@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Config, Trigger } from "./api";
-import { translator } from "./i18n";
-import { de } from "./texts.de";
+import { languageNames, texts, translator } from "./i18n";
 import { en } from "./texts.en";
 import { fileName, hintOf, isWebLink, keyOf, labelOf, newScene, sceneOf } from "./triggers";
 
@@ -45,15 +44,27 @@ describe("texts", () => {
     }
   });
 
-  it("use the same placeholders in both languages", () => {
+  it.each(languageNames)("are complete in %s", (code) => {
     const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
     for (const key of Object.keys(en) as (keyof typeof en)[]) {
-      expect(placeholders(de[key]), key).toEqual(placeholders(en[key]));
+      const text = texts[code]?.[key] ?? "";
+      expect(text.trim(), key).toBeTruthy();
+      expect(placeholders(text), key).toEqual(placeholders(en[key]));
+    }
+  });
+
+  it("never break a French line before a punctuation mark", () => {
+    for (const [key, text] of Object.entries(texts.fr ?? {})) {
+      expect(text, key).not.toMatch(/ [:;?!»]|« /);
     }
   });
 
   it("fall back to English and fill in values", () => {
-    expect(translator("fr")("card.many", { count: 3 })).toBe("3 entries");
+    expect(translator("nl")("card.many", { count: 3 })).toBe("3 entries");
+  });
+
+  it("write numbers like the language does", () => {
+    expect(translator("de")("settings.seconds", { value: 1.5 })).toContain("1,5");
   });
 });
 

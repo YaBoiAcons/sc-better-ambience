@@ -48,6 +48,12 @@ pub fn system_language() -> String {
     // SAFETY: the function has no parameters and cannot fail.
     let language = unsafe { GetUserDefaultUILanguage() };
     // The lower ten bits hold the language without its region.
-    const GERMAN: u16 = 0x07;
-    if language & 0x3ff == GERMAN { "de" } else { "en" }.to_owned()
+    match language & 0x3ff {
+        0x07 => "de",
+        0x0a => "es",
+        0x0c => "fr",
+        0x10 => "it",
+        _ => "en",
+    }
+    .to_owned()
 }

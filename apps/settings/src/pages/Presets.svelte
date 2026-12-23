@@ -227,7 +227,8 @@
     color: var(--accent);
   }
   li > .link,
-  li > .button {
+  li > .button,
+  li > :global(.switch) {
     margin-top: 10px;
   }
   form {

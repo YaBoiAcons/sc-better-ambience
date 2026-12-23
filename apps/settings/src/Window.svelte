@@ -25,6 +25,10 @@
         : "stanton",
   );
 
+  $effect(() => {
+    document.documentElement.lang = store.language;
+  });
+
   function open(next: Page): void {
     page = next;
     store.editing = null;

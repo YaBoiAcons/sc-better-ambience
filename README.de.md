@@ -18,6 +18,7 @@ Die Musik in Star Citizen bleibt oft stumm oder passt nicht zum Moment. Verse Am
 - **Deine Reihenfolge:** Passiert mehreres gleichzeitig, bestimmst du, was wichtiger ist. Zum Beispiel geht Kampfmusik vor Stadtmusik.
 - **Weiche Übergänge:** Die Lieder blenden ineinander über. Kommst du zurück, läuft ein Lied dort weiter, wo es aufgehört hat.
 - **Sparsam:** Der Player läuft unauffällig im Hintergrund und braucht nur wenige Megabyte Speicher. Du kannst das Fenster jederzeit schließen, die Musik läuft weiter.
+- **Fünf Sprachen:** Deutsch, Englisch, Französisch, Spanisch und Italienisch.
 
 ## Installieren
 
@@ -50,7 +51,7 @@ Genauso kannst du deine eigene Auswahl teilen: Öffne **Presets > Eigenes teilen
 ## Gut zu wissen
 
 - Verse Ambience spielt Musikdateien ab, die auf deinem Computer liegen: MP3, FLAC, OGG, WAV, M4A und AAC. Es enthält selbst keine Musik. Spotify, Apple Music und andere Streamingdienste funktionieren nicht, kopiergeschützte Dateien auch nicht.
-- Das Spiel verrät nicht, welche Art von Auftrag du hast. Verse Ambience errät sie aus dem deutschen oder englischen Titel und der Beschreibung. Liegt es falsch, lege eine Regel für den Titel an.
+- Das Spiel verrät nicht, welche Art von Auftrag du hast. Verse Ambience errät sie aus dem Titel und dem aktuellen Ziel. Das klappt auch, wenn du mit einer deutschen, französischen, spanischen oder italienischen Community-Übersetzung spielst. Liegt es falsch, lege eine Regel für den Titel an.
 - Kampfmusik beginnt, wenn du schießt, getroffen wirst oder eine Raketenwarnung bekommst. Sie beginnt auch, wenn du angekommen bist und dein Auftrag einen Kampf verlangt, zum Beispiel „Neutralize Target“. Ein Gegner, der nur in der Nähe ist, wird nicht bemerkt.
 - Die Musik für Kopfgeld- und Kampfaufträge wartet auf diesen Moment. Auf dem Weg dorthin hörst du dein Cockpit-Radio oder die Musik des Ortes. Du kannst das für jede Auftragsart abschalten.
 - Neue Orte im Spiel fehlen anfangs vielleicht in der Liste. Besuche sie einmal, dann stehen sie unter **Besucht**.
