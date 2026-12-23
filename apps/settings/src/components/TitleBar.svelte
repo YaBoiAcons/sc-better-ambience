@@ -14,7 +14,6 @@
 
 <header data-tauri-drag-region>
   <Logo />
-  <span class="name">Better Ambience</span>
   {#if !store.firstRun}
     <div class={["volume", { muted: store.config.muted }]}>
       <button
@@ -57,22 +56,15 @@
     align-items: center;
     flex: none;
     height: 54px;
-    padding: 0 8px 0 28px;
+    padding: 0 8px 0 20px;
     background: var(--bar);
-  }
-  .name {
-    margin: 0 22px 0 14px;
-    font-family: var(--head);
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    pointer-events: none;
   }
   .volume {
     display: flex;
     align-items: center;
     gap: 6px;
     width: 136px;
+    margin-left: 18px;
   }
   .muted :global(input) {
     opacity: 0.4;
