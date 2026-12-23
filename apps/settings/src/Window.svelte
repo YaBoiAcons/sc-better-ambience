@@ -108,21 +108,6 @@
     min-width: 0;
     padding: 30px 0 0 36px;
   }
-  .page :global(.content) {
-    flex: 1;
-    min-height: 0;
-    margin-top: 18px;
-    padding: 0 26px 12px 0;
-    overflow-y: auto;
-    scrollbar-gutter: stable;
-  }
-  .page :global(.columns) {
-    columns: 250px;
-    column-gap: 18px;
-  }
-  .page :global(.narrow) {
-    max-width: 640px;
-  }
   .page :global(.notice) {
     margin-right: 36px;
   }

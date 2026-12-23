@@ -204,6 +204,8 @@ pub struct Config {
     pub address: String,
     /// Master volume, 0.0 to 1.0.
     pub volume: f32,
+    /// Silences the music without forgetting the volume.
+    pub muted: bool,
     /// Length of the crossfade between two scenes.
     pub fade_ms: u32,
     /// Which group wins when several apply, strongest first.
@@ -218,6 +220,7 @@ impl Default for Config {
             on_close: OnClose::Tray,
             address: DEFAULT_ADDRESS.to_owned(),
             volume: 0.5,
+            muted: false,
             fade_ms: 3_000,
             priority: Group::DEFAULT_ORDER.to_vec(),
             scenes: Vec::new(),
@@ -240,6 +243,11 @@ impl Config {
 
     pub fn scene(&self, trigger: &Trigger) -> Option<&Scene> {
         self.scenes.iter().find(|scene| &scene.trigger == trigger)
+    }
+
+    /// The volume that a scene gets at the moment.
+    pub fn volume_of(&self, scene: &Scene) -> f32 {
+        if self.muted { 0.0 } else { scene.volume * self.volume }
     }
 
     /// Brings hand-edited or outdated settings into a valid shape.
@@ -377,6 +385,15 @@ mod tests {
         assert_eq!(stored, [true, false, false, true, false].map(Some));
         assert_eq!(config.scenes[0].group(), Some(Group::Combat));
         assert_eq!(config.scenes[1].group(), Some(Group::Mission));
+    }
+
+    #[test]
+    fn mute_silences_every_scene() {
+        let mut config = Config { volume: 0.5, ..Config::default() };
+        let scene = Scene { volume: 0.5, ..Scene::new(Trigger::Combat, vec![]) };
+        assert_eq!(config.volume_of(&scene), 0.25);
+        config.muted = true;
+        assert_eq!(config.volume_of(&scene), 0.0);
     }
 
     #[test]

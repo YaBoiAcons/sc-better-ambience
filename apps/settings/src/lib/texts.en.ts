@@ -8,6 +8,8 @@ export const en = {
   "nav.settings": "Settings",
   "window.minimize": "Minimize",
   "volume": "Master volume",
+  "volume.mute": "Mute",
+  "volume.unmute": "Unmute",
 
   "title.places": "Music for\nevery place",
   "title.missions": "Music for\nevery contract",
