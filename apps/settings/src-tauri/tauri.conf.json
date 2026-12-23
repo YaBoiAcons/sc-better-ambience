@@ -13,10 +13,11 @@
     "windows": [
       {
         "title": "Verse Ambience",
-        "width": 1280,
-        "height": 800,
-        "minWidth": 1040,
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
         "minHeight": 660,
+        "preventOverflow": true,
         "decorations": false,
         "backgroundColor": "#091d28",
         "center": true
