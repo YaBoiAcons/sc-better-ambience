@@ -1,0 +1,28 @@
+//! Shared logic of Verse Ambience.
+//!
+//! This crate knows nothing about the game's network protocol, audio output or user interface:
+//!
+//! - [`snapshot`] describes what the player is doing right now.
+//! - [`config`] holds the settings, including the scenes and their music.
+//! - [`director`] decides which scene should play for a snapshot.
+//! - [`mission`] guesses the kind of a contract from its texts.
+//! - [`places`] lists well-known places and remembers the ones the player visits.
+//! - [`ipc`] defines the messages between the settings app and the background service.
+//! - [`secret`] stores the telemetry passphrase encrypted for the current Windows user.
+
+pub mod config;
+pub mod director;
+pub mod ipc;
+pub mod library;
+pub mod mission;
+pub mod paths;
+pub mod places;
+pub mod secret;
+pub mod snapshot;
+mod store;
+
+/// The version of this build. Release builds set `VERSE_AMBIENCE_VERSION`.
+pub const VERSION: &str = match option_env!("VERSE_AMBIENCE_VERSION") {
+    Some(version) => version,
+    None => env!("CARGO_PKG_VERSION"),
+};
