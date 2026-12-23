@@ -84,6 +84,20 @@ export interface VisitedPlace extends Place {
   path: string[];
 }
 
+/** Songs for scenes that players can share. It holds titles, no files. */
+export interface Preset {
+  format: number;
+  name: string;
+  link: string | null;
+  scenes: (Omit<Scene, "music" | "enabled"> & { songs: string[] })[];
+}
+
+export interface PresetMatch {
+  scenes: Scene[];
+  found: number;
+  missing: string[];
+}
+
 export interface Setup {
   version: string;
   config: Config;
@@ -91,6 +105,7 @@ export interface Setup {
   catalog: CatalogPlace[];
   jurisdictions: string[];
   visited: VisitedPlace[];
+  presets: Preset[];
   passphraseStored: boolean;
   autostart: boolean;
   systemLanguage: string;
@@ -135,7 +150,11 @@ export type Failure =
   | "invalid_passphrase"
   | "service_missing"
   | "service_not_started"
-  | "autostart_failed";
+  | "autostart_failed"
+  | "preset_unreadable"
+  | "preset_empty"
+  | "preset_not_saved"
+  | "link_not_opened";
 
 export interface Api {
   load(): Promise<Setup>;
@@ -150,15 +169,27 @@ export interface Api {
   inspect(music: string[]): Promise<MusicEntry[]>;
   pickFiles(title: string): Promise<string[]>;
   pickFolder(title: string): Promise<string[]>;
+  readPreset(path: string): Promise<Preset>;
+  searchPreset(preset: Preset, folder: string): Promise<PresetMatch>;
+  savePreset(path: string, name: string, link: string): Promise<void>;
+  openLink(link: string): Promise<void>;
+  pickPreset(title: string): Promise<string | null>;
+  pickPresetTarget(title: string, name: string): Promise<string | null>;
   minimize(): Promise<void>;
   close(): Promise<void>;
+}
+
+/** Windows doesn't allow these characters in file names. */
+function toFileName(name: string): string {
+  return name.replace(/[\\/:*?"<>|]/g, "-");
 }
 
 async function native(): Promise<Api> {
   const { invoke } = await import("@tauri-apps/api/core");
   const { getCurrentWindow } = await import("@tauri-apps/api/window");
-  const { open } = await import("@tauri-apps/plugin-dialog");
+  const { open, save } = await import("@tauri-apps/plugin-dialog");
   const extensions = await invoke<string[]>("audio_extensions");
+  const presets = [{ name: "Verse Ambience", extensions: ["json"] }];
   return {
     load: () => invoke("load"),
     visited: () => invoke("visited"),
@@ -176,6 +207,13 @@ async function native(): Promise<Api> {
       const folder = await open({ title, directory: true });
       return folder ? [folder] : [];
     },
+    readPreset: (path) => invoke("read_preset", { path }),
+    searchPreset: (preset, folder) => invoke("search_preset", { preset, folder }),
+    savePreset: (path, name, link) => invoke("save_preset", { path, name, link }),
+    openLink: (link) => invoke("open_link", { link }),
+    pickPreset: (title) => open({ title, filters: presets }),
+    pickPresetTarget: (title, name) =>
+      save({ title, filters: presets, defaultPath: `${toFileName(name)}.json` }),
     minimize: () => getCurrentWindow().minimize(),
     close: () => getCurrentWindow().close(),
   };
