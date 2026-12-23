@@ -70,6 +70,8 @@ pub struct Snapshot {
     pub quantum_travel: bool,
     pub activity: Option<Activity>,
     pub movement: Movement,
+    /// The player sits at a crew station of a vehicle: pilot, co-pilot, gunner or engineer.
+    pub in_cockpit: bool,
     /// The player controls a vehicle.
     pub piloting: bool,
     /// The controlled vehicle rests on a surface.

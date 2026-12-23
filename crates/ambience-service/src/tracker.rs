@@ -8,7 +8,7 @@ use ambience_core::{
 };
 use sc_telemetry_client::ContractLatch;
 use sc_telemetry_proto::v1::{
-    ActorFrame, ActorLocomotionState, ActorOperatorMode, GameState, LocationName,
+    ActorCrewRole, ActorFrame, ActorLocomotionState, ActorOperatorMode, GameState, LocationName,
     QuantumTravelState, TelemetryStreamResponse, VehicleState, game_event::GameEventType,
     vehicle_annunciator::AnnunciatorState,
 };
@@ -157,6 +157,7 @@ fn activity(actor: Option<&ActorFrame>) -> Option<Activity> {
 
 fn read_vehicle(vehicle: &VehicleState, snapshot: &mut Snapshot) {
     snapshot.piloting = true;
+    snapshot.in_cockpit = true;
     snapshot.quantum_travel = vehicle
         .quantum_travel
         .as_ref()
@@ -179,6 +180,9 @@ fn read_actor(actor: ActorFrame, snapshot: &mut Snapshot) {
         ActorLocomotionState::Seated => Movement::Seated,
         ActorLocomotionState::Unspecified => Movement::Unknown,
     };
+    // Chairs, benches and beds are seats without a crew role.
+    snapshot.in_cockpit |=
+        snapshot.movement == Movement::Seated && state.crew_role() != ActorCrewRole::Unspecified;
     if let Some(location) = state.location {
         snapshot.armistice = location.armistice_zone;
         snapshot.jurisdiction = location.jurisdiction.map(place);
@@ -254,6 +258,24 @@ mod tests {
         assert_eq!(snapshot.activity, Some(Activity::Mining));
         assert_eq!(snapshot.movement, Movement::Seated);
         assert!(snapshot.armistice);
+    }
+
+    #[test]
+    fn a_crew_seat_is_a_cockpit_but_a_chair_is_not() {
+        let cockpit = |role: ActorCrewRole| {
+            let mut input = frame();
+            actor(&mut input).locomotion = ActorLocomotionState::Seated.into();
+            actor(&mut input).crew_role = role.into();
+            Tracker::default().absorb(input, Instant::now()).in_cockpit
+        };
+        assert!(cockpit(ActorCrewRole::Pilot));
+        assert!(cockpit(ActorCrewRole::Gunner));
+        assert!(cockpit(ActorCrewRole::Crew));
+        assert!(!cockpit(ActorCrewRole::Unspecified));
+
+        let mut flying = frame();
+        flying.vehicle = Some(VehicleFrame { state: Some(VehicleState::default()) });
+        assert!(Tracker::default().absorb(flying, Instant::now()).in_cockpit);
     }
 
     #[test]

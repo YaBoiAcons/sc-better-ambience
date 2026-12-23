@@ -13,6 +13,7 @@ Die Musik in Star Citizen bleibt oft stumm oder passt nicht zum Moment. Verse Am
 - **Orte:** Planeten, Monde, Städte und Stationen in Stanton, Pyro und Nyx. Jeder Ort, den du besuchst, kommt in die Liste. So bekommen auch Außenposten und Höhlen eigene Musik.
 - **Aufträge:** Kopfgeld, Rettung, Fracht, Bergbau, Bergung und mehr. Du kannst auch einem einzelnen Auftrag über seinen Titel Musik geben.
 - **Situationen:** Kampf, Quantum Travel, Mining, Salvage, Weltraumspaziergänge, Tod, Hauptmenü, Ladebildschirme und weitere.
+- **Cockpit-Radio:** Dein eigener Sender, der immer läuft, wenn du am Steuer oder auf einem Crewplatz sitzt.
 - **Deine Reihenfolge:** Passiert mehreres gleichzeitig, bestimmst du, was wichtiger ist. Zum Beispiel geht Kampfmusik vor Stadtmusik.
 - **Weiche Übergänge:** Die Lieder blenden ineinander über. Kommst du zurück, läuft ein Lied dort weiter, wo es aufgehört hat.
 - **Sparsam:** Der Player läuft unauffällig im Hintergrund und braucht nur wenige Megabyte Speicher. Du kannst das Fenster jederzeit schließen, die Musik läuft weiter.

@@ -80,7 +80,7 @@ fn prepare_home(address: &str) -> Result<(), Box<dyn Error>> {
         let triggers = [
             Trigger::MainMenu,
             place("Lorville"),
-            Trigger::Space,
+            Trigger::Cockpit,
             Trigger::QuantumTravel,
             Trigger::Activity { activity: Activity::Mining },
             Trigger::Mission { category: MissionCategory::Hauling },
