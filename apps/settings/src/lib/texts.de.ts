@@ -78,6 +78,7 @@ export const de: Record<TextKey, string> = {
   "tab.connection": "Verbindung",
   "tab.playback": "Wiedergabe",
   "tab.priority": "Vorrang",
+  "tab.language": "Sprache",
   "tab.about": "Über",
 
   "place.system": "Sternensystem",
@@ -223,7 +224,6 @@ export const de: Record<TextKey, string> = {
     "Nur ändern, wenn du im Spiel den Port der Telemetrie geändert hast.",
   "settings.fade": "Überblendung zwischen Szenen",
   "settings.seconds": "{value} s",
-  "settings.language": "Sprache",
   "settings.languageSystem": "Wie Windows",
   "settings.priorityHint": "Treffen mehrere Situationen zu, gewinnt die obere.",
   "settings.up": "{name} nach oben",

@@ -1,15 +1,15 @@
 <script lang="ts">
-  import type { Group, Language } from "../lib/api";
-  import { languageNames } from "../lib/i18n";
+  import type { Group } from "../lib/api";
   import type { Store } from "../lib/store.svelte";
   import Icon from "../components/Icon.svelte";
+  import LanguageList from "../components/LanguageList.svelte";
   import SceneCard from "../components/SceneCard.svelte";
   import Slider from "../components/Slider.svelte";
   import Tabs from "../components/Tabs.svelte";
 
   const { store }: { store: Store } = $props();
   const t = $derived(store.t);
-  const tabs = ["connection", "playback", "priority", "about"] as const;
+  const tabs = ["connection", "playback", "priority", "language", "about"] as const;
   let tab = $state<(typeof tabs)[number]>("connection");
   let passphrase = $state("");
   let saved = $state(false);
@@ -116,23 +116,6 @@
               }}
             />
           </div>
-          <div>
-            <label class="label" for="language">{t("settings.language")}</label>
-            <select
-              id="language"
-              class="field"
-              value={store.config.language}
-              onchange={(event) => {
-                store.config.language = event.currentTarget.value as Language;
-                store.changed();
-              }}
-            >
-              <option value="system">{t("settings.languageSystem")}</option>
-              {#each languageNames as [code, name] (code)}
-                <option value={code} lang={code}>{name}</option>
-              {/each}
-            </select>
-          </div>
         {:else if tab === "priority"}
           <p class="muted">{t("settings.priorityHint")}</p>
           <ol class="order">
@@ -153,6 +136,14 @@
               </li>
             {/each}
           </ol>
+        {:else if tab === "language"}
+          <LanguageList
+            {store}
+            onselect={(language) => {
+              store.config.language = language;
+              store.changed();
+            }}
+          />
         {:else}
           <div>
             <h2>Verse Ambience</h2>
