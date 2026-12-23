@@ -31,7 +31,7 @@ Wenn du nichts installieren möchtest, lade die Datei herunter, die auf `portabl
 
 ## Einrichten
 
-1. **Spiel verbinden.** Starte Star Citizen und öffne **Options > Comms, FOIP, VR & Head Tracking**. Stelle **Game Telemetry** auf **Yes** und klicke auf **Game Telemetry Passphrase**, um die Passphrase zu kopieren. Füge sie in Verse Ambience unter **Optionen > Verbindung** ein. Das machst du nur einmal.
+1. **Spiel verbinden.** Beim ersten Öffnen fragt Verse Ambience nach deiner Sprache und zeigt dir dann diese Schritte: Starte Star Citizen und öffne **Options > Comms, FOIP, VR & Head Tracking**. Stelle **Game Telemetry** auf **Yes** und klicke auf **Game Telemetry Passphrase**, um die Passphrase zu kopieren. Füge sie in Verse Ambience ein. Das machst du nur einmal. Wenn du es überspringst, findest du es später unter **Optionen > Verbindung**.
 2. **Musik auswählen.** Klicke auf einen Ort, eine Auftragsart oder eine Situation und füge einzelne Dateien oder einen ganzen Ordner hinzu.
 3. **Player starten.** Klicke auf **Player starten**. Das Fenster kannst du jetzt schließen.
 4. **Musik im Spiel ausschalten,** damit du nicht beides hörst.

@@ -11,17 +11,19 @@
 <header data-tauri-drag-region>
   <Logo />
   <span class="name">Verse Ambience</span>
-  <div class="volume">
-    <Icon name="speaker" />
-    <Slider
-      value={store.config.volume}
-      label={t("volume")}
-      onchange={(volume) => {
-        store.config.volume = volume;
-        store.changed();
-      }}
-    />
-  </div>
+  {#if !store.firstRun}
+    <div class="volume">
+      <Icon name="speaker" />
+      <Slider
+        value={store.config.volume}
+        label={t("volume")}
+        onchange={(volume) => {
+          store.config.volume = volume;
+          store.changed();
+        }}
+      />
+    </div>
+  {/if}
   <button title={t("window.minimize")} aria-label={t("window.minimize")} onclick={() => store.api.minimize()}>
     <Icon name="minimize" size={16} />
   </button>

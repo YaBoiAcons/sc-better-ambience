@@ -67,6 +67,17 @@ export const fr: Record<TextKey, string> = {
     "Impossible d'enregistrer le préréglage à cet endroit. Choisissez un autre dossier.",
   "failure.link_not_opened": "Impossible d'ouvrir le lien dans votre navigateur.",
 
+  "welcome.title": "Bienvenue dans Verse Ambience",
+  "welcome.step": "Étape {step} sur {steps}",
+  "welcome.languageHint":
+    "Choisissez votre langue. Vous pourrez la modifier plus tard dans les options.",
+  "welcome.connectHint":
+    "Le jeu indique à Verse Ambience où vous êtes et ce que vous faites. La configuration ne se fait qu'une fois, maintenant ou plus tard dans les options.",
+  "welcome.next": "Suivant",
+  "welcome.back": "Retour",
+  "welcome.skip": "Passer pour l'instant",
+  "welcome.start": "Commencer",
+
   "connect.banner": "Connectez le jeu une seule fois pour que la musique vous suive.",
   "connect.open": "Connecter le jeu",
 

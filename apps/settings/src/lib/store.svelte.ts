@@ -15,6 +15,8 @@ export class Store {
   passphraseStored = $state(false);
   autostart = $state(false);
   failure = $state<Failure | null>(null);
+  /** The welcome screen is open. */
+  firstRun = $state(false);
   /** The scene whose editor is open. */
   editing = $state<Trigger | null>(null);
   busy = $state(false);
@@ -35,6 +37,7 @@ export class Store {
     this.visited = setup.visited;
     this.passphraseStored = setup.passphraseStored;
     this.autostart = setup.autostart;
+    this.firstRun = setup.firstRun;
     if (!setup.settingsReadable) this.failure = "settings_unreadable";
     void this.#poll();
   }
@@ -88,6 +91,12 @@ export class Store {
     const config = $state.snapshot(this.config);
     this.#saving = this.#saving.then(() => this.attempt(() => this.api.save(config)));
     return this.#saving;
+  }
+
+  /** Opens the app for the first time. The saved settings keep the welcome screen away later. */
+  async finishWelcome(): Promise<void> {
+    await this.flush();
+    this.firstRun = false;
   }
 
   /** Runs an action and shows its failure. Returns whether it worked. */
