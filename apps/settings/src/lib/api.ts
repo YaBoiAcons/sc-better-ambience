@@ -59,6 +59,8 @@ export interface Scene {
   music: string[];
   shuffle: boolean;
   volume: number;
+  /** Contract music that waits for the fight. */
+  combat_only: boolean;
 }
 
 export type Language = "system" | "en" | "de";

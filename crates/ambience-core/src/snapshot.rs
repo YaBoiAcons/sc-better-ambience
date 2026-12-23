@@ -58,6 +58,9 @@ pub struct Place {
 pub struct Mission {
     pub title: String,
     pub category: MissionCategory,
+    /// The player has arrived and the current objective is to fight.
+    #[serde(default)]
+    pub fight: bool,
 }
 
 /// Everything the scene rules can look at.
@@ -83,4 +86,13 @@ pub struct Snapshot {
     /// From the star system down to the local place.
     pub places: Vec<Place>,
     pub mission: Option<Mission>,
+}
+
+impl Snapshot {
+    /// Whether combat music fits: shots are fired, or the contract is at the point where they
+    /// will be. The objective alone doesn't count where no fight is possible.
+    pub fn is_fighting(&self) -> bool {
+        let ordered = self.mission.as_ref().is_some_and(|mission| mission.fight);
+        self.in_combat || (ordered && !self.armistice && !self.quantum_travel)
+    }
 }

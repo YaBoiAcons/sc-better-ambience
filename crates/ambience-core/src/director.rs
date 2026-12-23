@@ -76,7 +76,8 @@ pub fn pick<'a>(config: &'a Config, snapshot: &Snapshot) -> Option<&'a Scene> {
                     .scenes
                     .iter()
                     .filter(|scene| scene.is_playable())
-                    .filter(|scene| scene.trigger.group() == Some(*group))
+                    .filter(|scene| scene.group() == Some(*group))
+                    .filter(|scene| !scene.is_combat_only() || snapshot.is_fighting())
                     .filter_map(|scene| Some((fit(&scene.trigger, snapshot)?, scene)))
                     .max_by_key(|(fit, _)| *fit)
                     .map(|(_, scene)| scene)
@@ -93,17 +94,18 @@ fn fit(trigger: &Trigger, snapshot: &Snapshot) -> Option<usize> {
         Trigger::Dead => when(snapshot.life == Life::Dead, 1),
         // Without music for death, the music for being downed simply goes on.
         Trigger::Downed => when(snapshot.life != Life::Alive, 0),
-        Trigger::Combat => when(snapshot.in_combat, 0),
+        Trigger::Combat => when(snapshot.is_fighting(), 0),
         Trigger::QuantumTravel => when(snapshot.quantum_travel, 0),
         Trigger::Activity { activity } => when(snapshot.activity == Some(*activity), 0),
         Trigger::Cockpit => when(snapshot.in_cockpit, 0),
         Trigger::MissionTitle { text } => {
             let title = snapshot.mission.as_ref()?.title.to_lowercase();
             // A longer text describes the contract more precisely.
-            when(title.contains(&text.trim().to_lowercase()), 2 + text.len())
+            when(title.contains(&text.trim().to_lowercase()), 3 + text.len())
         }
-        Trigger::Mission { category } => when(snapshot.mission.as_ref()?.category == *category, 1),
-        Trigger::AnyMission => when(snapshot.mission.is_some(), 0),
+        Trigger::Mission { category } => when(snapshot.mission.as_ref()?.category == *category, 2),
+        // Contract music that waits for the fight shares a group with the general combat music.
+        Trigger::AnyMission => when(snapshot.mission.is_some(), 1),
         Trigger::Place { place } => snapshot
             .places
             .iter()
@@ -207,15 +209,61 @@ mod tests {
             mission: Some(Mission {
                 title: "Tactical Strike Group Needed".to_owned(),
                 category: MissionCategory::Combat,
+                fight: true,
             }),
             ..in_game()
         };
         let title = Trigger::MissionTitle { text: "strike GROUP".to_owned() };
         let category = Trigger::Mission { category: MissionCategory::Combat };
         let mut config = config([Trigger::AnyMission, category.clone(), title.clone()]);
+        for scene in &mut config.scenes {
+            scene.combat_only = Some(false);
+        }
         assert_eq!(picked(&config, &snapshot), Some(title));
         config.scenes.pop();
         assert_eq!(picked(&config, &snapshot), Some(category));
+    }
+
+    fn bounty(fight: bool) -> Snapshot {
+        Snapshot {
+            in_cockpit: true,
+            mission: Some(Mission {
+                title: "Neutralize UEE Threat".to_owned(),
+                category: MissionCategory::Bounty,
+                fight,
+            }),
+            ..in_game()
+        }
+    }
+
+    #[test]
+    fn bounty_music_waits_for_the_fight() {
+        let hunt = Trigger::Mission { category: MissionCategory::Bounty };
+        let mut config = config([Trigger::Cockpit, Trigger::Combat, hunt.clone()]);
+        assert_eq!(picked(&config, &bounty(false)), Some(Trigger::Cockpit));
+        assert_eq!(picked(&config, &bounty(true)), Some(hunt.clone()));
+        // An ambush on the way is a fight as well.
+        let ambush = Snapshot { in_combat: true, ..bounty(false) };
+        assert_eq!(picked(&config, &ambush), Some(hunt.clone()));
+
+        config.scenes[2].combat_only = Some(false);
+        config.scenes.remove(0);
+        assert_eq!(picked(&config, &bounty(false)), Some(hunt));
+        assert_eq!(picked(&config, &bounty(true)), Some(Trigger::Combat));
+    }
+
+    #[test]
+    fn a_fight_objective_counts_only_where_a_fight_is_possible() {
+        let config = config([Trigger::Cockpit, Trigger::Combat]);
+        assert_eq!(picked(&config, &bounty(true)), Some(Trigger::Combat));
+        for calm in [
+            Snapshot { armistice: true, ..bounty(true) },
+            Snapshot { quantum_travel: true, ..bounty(true) },
+        ] {
+            assert_eq!(picked(&config, &calm), Some(Trigger::Cockpit));
+            let attacked = Snapshot { in_combat: true, ..calm };
+            assert_eq!(picked(&config, &attacked), Some(Trigger::Combat));
+        }
     }
 
     #[test]
@@ -256,6 +304,7 @@ mod tests {
             mission: Some(Mission {
                 title: "Small Cargo Haul".to_owned(),
                 category: MissionCategory::Hauling,
+                fight: false,
             }),
             ..in_game()
         };

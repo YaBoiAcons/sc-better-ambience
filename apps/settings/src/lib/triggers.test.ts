@@ -17,6 +17,12 @@ describe("scenes", () => {
     expect(sceneOf(config, lorville)).toBeUndefined();
   });
 
+  it("wait for the fight when the contract is about fighting", () => {
+    expect(newScene({ kind: "mission", category: "bounty" }).combat_only).toBe(true);
+    expect(newScene({ kind: "mission", category: "hauling" }).combat_only).toBe(false);
+    expect(newScene(combat).combat_only).toBe(false);
+  });
+
   it("keep a place and a jurisdiction of the same name apart", () => {
     expect(keyOf(lorville)).not.toBe(keyOf(law));
   });

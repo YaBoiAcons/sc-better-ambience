@@ -83,7 +83,7 @@ fn prepare_home(address: &str) -> Result<(), Box<dyn Error>> {
             Trigger::Cockpit,
             Trigger::QuantumTravel,
             Trigger::Activity { activity: Activity::Mining },
-            Trigger::Mission { category: MissionCategory::Hauling },
+            Trigger::Mission { category: MissionCategory::Bounty },
             Trigger::Combat,
         ];
         for (index, trigger) in triggers.into_iter().enumerate() {

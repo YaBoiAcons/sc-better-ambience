@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { MusicEntry, Trigger } from "../lib/api";
   import type { Store } from "../lib/store.svelte";
-  import { fileName, hintOf, keyOf, labelOf } from "../lib/triggers";
+  import { fileName, hintOf, isContract, keyOf, labelOf } from "../lib/triggers";
   import Icon from "./Icon.svelte";
   import Slider from "./Slider.svelte";
   import Switch from "./Switch.svelte";
@@ -103,6 +103,16 @@
         label={t("editor.shuffle")}
         onchange={(shuffle) => store.edit(trigger, (scene) => (scene.shuffle = shuffle))}
       />
+      {#if isContract(trigger)}
+        <div>
+          <Switch
+            checked={scene.combat_only}
+            label={t("editor.combatOnly")}
+            onchange={(only) => store.edit(trigger, (scene) => (scene.combat_only = only))}
+          />
+          <p class="explanation">{t("editor.combatOnlyHint")}</p>
+        </div>
+      {/if}
       <div class="volume">
         <span>{t("editor.volume")}</span>
         <Slider
@@ -232,6 +242,11 @@
   .options {
     display: grid;
     gap: 14px;
+  }
+  .explanation {
+    margin: 4px 0 0 44px;
+    font-size: 12px;
+    color: var(--text-3);
   }
   .volume {
     display: flex;

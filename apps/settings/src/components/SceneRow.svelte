@@ -16,6 +16,7 @@
   const t = $derived(store.t);
   const scene = $derived(store.scene(trigger));
   const count = $derived(scene?.music.length ?? 0);
+  const remark = $derived(note ?? (count && scene?.combat_only ? t("card.combatOnly") : ""));
   const playing = $derived(store.isPlaying(trigger));
   const open = $derived(!!store.editing && keyOf(store.editing) === keyOf(trigger));
 </script>
@@ -26,7 +27,7 @@
 >
   <span class="name">
     <span class="title">
-      {label ?? labelOf(trigger, t)}{#if note}{" "}<span class="note">{note}</span>{/if}
+      {label ?? labelOf(trigger, t)}{#if remark}{" "}<span class="note">{remark}</span>{/if}
     </span>
     {#if detail}<span class="detail">{detail}</span>{/if}
   </span>
