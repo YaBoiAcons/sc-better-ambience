@@ -1,8 +1,9 @@
 //! The background process of Better Ambience.
 //!
 //! It waits for the game, follows the telemetry service and plays the matching music. Everything
-//! runs on one thread; an audio thread exists only while music plays. The process never opens the
-//! game process, never reads game memory and never sends anything to the game.
+//! runs on one thread; an audio thread exists only while music plays, and another one waits for
+//! clicks on the icon next to the clock. The process never opens the game process, never reads game
+//! memory and never sends anything to the game.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -13,6 +14,7 @@ mod process;
 mod service;
 mod telemetry;
 mod tracker;
+mod tray;
 
 use std::process::ExitCode;
 

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Group } from "../lib/api";
   import type { Store } from "../lib/store.svelte";
+  import Choices from "../components/Choices.svelte";
   import Connection from "../components/Connection.svelte";
   import Icon from "../components/Icon.svelte";
   import LanguageList from "../components/LanguageList.svelte";
@@ -10,7 +11,7 @@
 
   const { store }: { store: Store } = $props();
   const t = $derived(store.t);
-  const tabs = ["connection", "playback", "priority", "language", "about"] as const;
+  const tabs = ["connection", "playback", "priority", "window", "language", "about"] as const;
   let tab = $state<(typeof tabs)[number]>("connection");
 
   async function forgetPlaces(): Promise<void> {
@@ -91,6 +92,23 @@
               </li>
             {/each}
           </ol>
+        {:else if tab === "window"}
+          <div>
+            <Choices
+              label={t("settings.onClose")}
+              titled
+              choices={(["tray", "quit"] as const).map((value) => ({
+                value,
+                label: t(`settings.onClose.${value}`),
+                hint: t(`settings.onClose.${value}Hint`),
+              }))}
+              selected={store.config.on_close}
+              onselect={(choice) => {
+                store.config.on_close = choice;
+                store.changed();
+              }}
+            />
+          </div>
         {:else if tab === "language"}
           <LanguageList
             {store}

@@ -7,7 +7,6 @@ export const en = {
   "nav.presets": "Presets",
   "nav.settings": "Settings",
   "window.minimize": "Minimize",
-  "window.close": "Close. The background player keeps running",
   "volume": "Master volume",
 
   "title.places": "Music for\nevery place",
@@ -21,7 +20,9 @@ export const en = {
   "player.stop": "Stop player",
   "player.autostart": "Start with Windows and wait for the game",
   "player.off": "Off",
-  "player.offHint": "Start the player, then close this window. The music follows your game.",
+  "player.offHint.tray": "Start the player, then close this window. The music follows your game.",
+  "player.offHint.quit":
+    "Start the player and leave this window open or minimized. The music follows your game.",
   "player.now": "Now playing",
   "player.preview": "Preview",
   "player.nothing": "No music for this moment",
@@ -80,6 +81,7 @@ export const en = {
   "tab.connection": "Connection",
   "tab.playback": "Playback",
   "tab.priority": "Priority",
+  "tab.window": "Window",
   "tab.language": "Language",
   "tab.about": "About",
 
@@ -221,6 +223,12 @@ export const en = {
   "settings.addressHint": "Change it only if you changed the telemetry port in the game.",
   "settings.fade": "Crossfade between scenes",
   "settings.seconds": "{value} s",
+  "settings.onClose": "When you close this window",
+  "settings.onClose.tray": "Minimize to the system tray",
+  "settings.onClose.trayHint":
+    "The music keeps playing. The icon is next to the clock, sometimes behind the small arrow. Click it to open this window again.",
+  "settings.onClose.quit": "Quit completely",
+  "settings.onClose.quitHint": "The music stops and nothing keeps running.",
   "settings.languageSystem": "Same as Windows",
   "settings.priorityHint": "If several situations apply at once, the upper one wins.",
   "settings.up": "Move {name} up",

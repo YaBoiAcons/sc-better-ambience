@@ -1,7 +1,7 @@
 //! The settings app of Better Ambience.
 //!
 //! It edits the settings file and talks to the background service. The service is a separate
-//! program, so closing this window never stops the music.
+//! program, so the music can go on when this window closes.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -12,7 +12,7 @@ mod service;
 use std::{io, path::PathBuf};
 
 use ambience_core::{
-    config::Config,
+    config::{Config, Language},
     ipc::{self, Request, Status},
     library, paths,
     places::{CATALOG, CatalogPlace, JURISDICTIONS, VisitedPlace, VisitedPlaces},
@@ -53,8 +53,8 @@ struct Setup {
     presets: Vec<Preset>,
     passphrase_stored: bool,
     autostart: bool,
-    /// Two-letter code of the Windows display language.
-    system_language: String,
+    /// The language of Windows, or English if the app doesn't speak it.
+    system_language: Language,
 }
 
 #[tauri::command(async)]
@@ -71,7 +71,7 @@ fn load() -> Setup {
         presets: preset::built_in(),
         passphrase_stored: secret::is_stored(),
         autostart: autostart::is_enabled(),
-        system_language: service::system_language(),
+        system_language: Language::of_windows(),
     }
 }
 
@@ -197,8 +197,10 @@ fn notify(request: &Request) {
 
 fn main() {
     let result = tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, _, _| {
-            if let Some(window) = app.get_webview_window("main") {
+        .plugin(tauri_plugin_single_instance::init(|app, arguments, _| {
+            if arguments.iter().any(|argument| argument == ambience_core::QUIT_ARGUMENT) {
+                app.exit(0);
+            } else if let Some(window) = app.get_webview_window("main") {
                 let _ = window.unminimize();
                 let _ = window.set_focus();
             }

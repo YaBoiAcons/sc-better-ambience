@@ -51,7 +51,7 @@
     {:else}
       <p class="label">{t("player.title")}</p>
       <p class="scene none">{t("player.off")}</p>
-      <p class="hint">{t("player.offHint")}</p>
+      <p class="hint">{t(`player.offHint.${store.config.on_close}`)}</p>
     {/if}
   </section>
 

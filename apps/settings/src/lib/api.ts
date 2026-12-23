@@ -65,8 +65,12 @@ export interface Scene {
 
 export type Language = "system" | "en" | "de" | "es" | "fr" | "it";
 
+/** What stays when the window closes: the icon next to the clock, or nothing. */
+export type OnClose = "tray" | "quit";
+
 export interface Config {
   language: Language;
+  on_close: OnClose;
   address: string;
   volume: number;
   fade_ms: number;
@@ -179,6 +183,8 @@ export interface Api {
   pickPresetTarget(title: string, name: string): Promise<string | null>;
   minimize(): Promise<void>;
   close(): Promise<void>;
+  /** Runs `action` before the window closes, also when Windows asks for it. */
+  beforeClose(action: () => Promise<void>): Promise<void>;
 }
 
 /** Windows doesn't allow these characters in file names. */
@@ -218,6 +224,10 @@ async function native(): Promise<Api> {
       save({ title, filters: presets, defaultPath: `${toFileName(name)}.json` }),
     minimize: () => getCurrentWindow().minimize(),
     close: () => getCurrentWindow().close(),
+    beforeClose: async (action) => {
+      // The window closes when the handler returns. A failure must not keep it open.
+      await getCurrentWindow().onCloseRequested(() => action().catch(() => {}));
+    },
   };
 }
 

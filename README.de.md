@@ -17,7 +17,7 @@ Die Musik in Star Citizen bleibt oft stumm oder passt nicht zum Moment. Better A
 - **Presets:** Nutze eine Musikauswahl, die jemand anderes zusammengestellt hat, oder teile deine eigene.
 - **Deine Reihenfolge:** Passiert mehreres gleichzeitig, bestimmst du, was wichtiger ist. Zum Beispiel geht Kampfmusik vor Stadtmusik.
 - **Weiche Übergänge:** Die Lieder blenden ineinander über. Kommst du zurück, läuft ein Lied dort weiter, wo es aufgehört hat.
-- **Sparsam:** Der Player läuft unauffällig im Hintergrund und braucht nur wenige Megabyte Speicher. Du kannst das Fenster jederzeit schließen, die Musik läuft weiter.
+- **Sparsam:** Der Player läuft unauffällig im Hintergrund und braucht nur wenige Megabyte Speicher. Schließt du das Fenster, läuft die Musik weiter und ein Symbol bleibt neben der Uhr. Ein Klick darauf öffnet das Fenster wieder. Mit einem Rechtsklick kannst du pausieren, einen Titel überspringen oder alles beenden.
 - **Fünf Sprachen:** Deutsch, Englisch, Französisch, Spanisch und Italienisch. Die App startet in der Sprache von Windows. Ändern kannst du sie unter **Optionen > Sprache**.
 
 ## Installieren
@@ -33,7 +33,7 @@ Wenn du nichts installieren möchtest, lade die Datei herunter, die auf `portabl
 
 1. **Spiel verbinden.** Beim ersten Öffnen fragt Better Ambience nach deiner Sprache und zeigt dir dann diese Schritte: Starte Star Citizen und öffne **Options > Comms, FOIP, VR & Head Tracking**. Stelle **Game Telemetry** auf **Yes** und klicke auf **Game Telemetry Passphrase**, um die Passphrase zu kopieren. Füge sie in Better Ambience ein. Das machst du nur einmal. Wenn du es überspringst, findest du es später unter **Optionen > Verbindung**.
 2. **Musik auswählen.** Klicke auf einen Ort, eine Auftragsart oder eine Situation und füge einzelne Dateien oder einen ganzen Ordner hinzu.
-3. **Player starten.** Klicke auf **Player starten**. Das Fenster kannst du jetzt schließen.
+3. **Player starten.** Klicke auf **Player starten**. Das Fenster kannst du jetzt schließen. Soll dabei alles beendet werden, stelle das unter **Optionen > Fenster** ein.
 4. **Musik im Spiel ausschalten,** damit du nicht beides hörst.
 
 Schalte **Mit Windows starten und auf das Spiel warten** ein, wenn du nie wieder daran denken möchtest. Der Player wartet dann im Hintergrund und legt mit dem Spiel los.

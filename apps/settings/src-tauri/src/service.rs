@@ -10,10 +10,7 @@ use std::{
 };
 
 use ambience_core::ipc::{self, Request};
-use windows_sys::Win32::{
-    Globalization::GetUserDefaultUILanguage,
-    System::Threading::{CREATE_NEW_PROCESS_GROUP, DETACHED_PROCESS},
-};
+use windows_sys::Win32::System::Threading::{CREATE_NEW_PROCESS_GROUP, DETACHED_PROCESS};
 
 const EXECUTABLE: &str = "better-ambience-service.exe";
 
@@ -42,18 +39,4 @@ pub fn start() -> io::Result<()> {
         }
     }
     Err(io::ErrorKind::TimedOut.into())
-}
-
-pub fn system_language() -> String {
-    // SAFETY: the function has no parameters and cannot fail.
-    let language = unsafe { GetUserDefaultUILanguage() };
-    // The lower ten bits hold the language without its region.
-    match language & 0x3ff {
-        0x07 => "de",
-        0x0a => "es",
-        0x0c => "fr",
-        0x10 => "it",
-        _ => "en",
-    }
-    .to_owned()
 }
