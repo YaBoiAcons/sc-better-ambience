@@ -14,7 +14,7 @@ use std::{io, path::PathBuf};
 use ambience_core::{
     config::Config,
     ipc::{self, Request, Status},
-    library,
+    library, paths,
     places::{CATALOG, CatalogPlace, JURISDICTIONS, VisitedPlace, VisitedPlaces},
     preset::{self, Match, Preset},
     secret,
@@ -42,6 +42,8 @@ enum Failure {
 #[serde(rename_all = "camelCase")]
 struct Setup {
     version: &'static str,
+    /// No settings were ever saved on this computer.
+    first_run: bool,
     config: Config,
     settings_readable: bool,
     catalog: &'static [CatalogPlace],
@@ -60,6 +62,7 @@ fn load() -> Setup {
     let config = Config::load();
     Setup {
         version: ambience_core::VERSION,
+        first_run: !paths::config_file().exists(),
         settings_readable: config.is_ok(),
         config: config.unwrap_or_default(),
         catalog: CATALOG,

@@ -1,4 +1,8 @@
-/** Made-up data for `npm run dev` in a normal browser. It is not part of the app. */
+/**
+ * Made-up data for `npm run dev` in a normal browser. It is not part of the app.
+ *
+ * `?first` shows the first start, `?fresh` an app without music, `?lang=de` another language.
+ */
 
 import type { Api, CatalogPlace, Config, Place, Status, Trigger } from "./api";
 import { newScene } from "./triggers";
@@ -60,7 +64,9 @@ export function demo(): Api {
     problem: null,
   };
   const params = new URLSearchParams(location.search);
-  if (params.has("fresh")) {
+  const firstRun = params.has("first");
+  const fresh = firstRun || params.has("fresh");
+  if (fresh) {
     config.scenes = [];
     status = null;
   }
@@ -72,17 +78,18 @@ export function demo(): Api {
   return {
     load: async () => ({
       version: "0.1.0",
+      firstRun,
       config,
       settingsReadable: true,
       catalog,
       jurisdictions: ["UEE", "Hurston Dynamics", "Crusader Industries", "Ungoverned"],
-      visited: params.has("fresh") ? [] : visited,
+      visited: fresh ? [] : visited,
       presets: [],
-      passphraseStored: !params.has("fresh"),
+      passphraseStored: !fresh,
       autostart: false,
       systemLanguage: params.get("lang") ?? "en",
     }),
-    visited: async () => (params.has("fresh") ? [] : visited),
+    visited: async () => (fresh ? [] : visited),
     save: async (saved) => saved,
     setPassphrase: async (text) => {
       if (!text.trim()) throw "invalid_passphrase";

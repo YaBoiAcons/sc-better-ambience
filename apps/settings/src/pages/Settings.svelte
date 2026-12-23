@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Group } from "../lib/api";
   import type { Store } from "../lib/store.svelte";
+  import Connection from "../components/Connection.svelte";
   import Icon from "../components/Icon.svelte";
   import LanguageList from "../components/LanguageList.svelte";
   import SceneCard from "../components/SceneCard.svelte";
@@ -11,22 +12,6 @@
   const t = $derived(store.t);
   const tabs = ["connection", "playback", "priority", "language", "about"] as const;
   let tab = $state<(typeof tabs)[number]>("connection");
-  let passphrase = $state("");
-  let saved = $state(false);
-
-  async function savePassphrase(event: SubmitEvent): Promise<void> {
-    event.preventDefault();
-    saved = await store.attempt(() => store.api.setPassphrase(passphrase));
-    if (!saved) return;
-    passphrase = "";
-    store.passphraseStored = true;
-  }
-
-  async function clearPassphrase(): Promise<void> {
-    if (!(await store.attempt(() => store.api.clearPassphrase()))) return;
-    store.passphraseStored = false;
-    saved = false;
-  }
 
   async function forgetPlaces(): Promise<void> {
     if (await store.attempt(() => store.api.forgetPlaces())) store.visited = [];
@@ -54,37 +39,7 @@
     <SceneCard>
       <div class="panel">
         {#if tab === "connection"}
-          <ol>
-            <li>{t("settings.step1")}</li>
-            <li>{t("settings.step2")}</li>
-            <li>{t("settings.step3")}</li>
-            <li>{t("settings.step4")}</li>
-          </ol>
-          <form onsubmit={savePassphrase}>
-            <label class="label" for="passphrase">{t("settings.passphrase")}</label>
-            <div class="line">
-              <input
-                id="passphrase"
-                class="field"
-                type="password"
-                autocomplete="off"
-                placeholder={t("settings.passphrasePlaceholder")}
-                bind:value={passphrase}
-              />
-              <button class="cut button" disabled={!passphrase.trim()}>
-                {t("settings.passphraseSave")}
-              </button>
-            </div>
-            {#if store.passphraseStored}
-              <p class="stored">
-                <Icon name="check" size={16} />
-                {t(saved ? "settings.passphraseSaved" : "settings.passphraseStored")}
-                <button type="button" class="link danger" onclick={clearPassphrase}>
-                  {t("settings.passphraseClear")}
-                </button>
-              </p>
-            {/if}
-          </form>
+          <Connection {store} />
           <div>
             <label class="label" for="address">{t("settings.address")}</label>
             <input
@@ -175,36 +130,9 @@
     padding: 12px 20px 14px;
     line-height: 1.55;
   }
-  ol {
-    display: grid;
-    gap: 6px;
-    padding-left: 20px;
-    color: var(--text-2);
-  }
-  ol li::marker {
-    color: var(--accent);
-    font-weight: 600;
-  }
   .label {
     display: block;
     margin-bottom: 6px;
-  }
-  .line {
-    display: flex;
-    gap: 12px;
-  }
-  .line .button {
-    flex: none;
-  }
-  .stored {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-    color: var(--good);
-  }
-  .stored .link {
-    margin-left: auto;
   }
   .hint {
     margin-top: 6px;
@@ -224,8 +152,6 @@
     font-size: 17px;
   }
   .order {
-    gap: 0;
-    padding: 0;
     list-style: none;
   }
   .order li {

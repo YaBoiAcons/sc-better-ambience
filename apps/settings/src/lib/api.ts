@@ -100,6 +100,8 @@ export interface PresetMatch {
 
 export interface Setup {
   version: string;
+  /** No settings were ever saved on this computer. */
+  firstRun: boolean;
   config: Config;
   settingsReadable: boolean;
   catalog: CatalogPlace[];

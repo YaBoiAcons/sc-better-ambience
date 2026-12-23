@@ -55,6 +55,16 @@ export const en = {
   "failure.preset_not_saved": "The preset couldn't be saved there. Choose another folder.",
   "failure.link_not_opened": "The link couldn't be opened in your browser.",
 
+  "welcome.title": "Welcome to Verse Ambience",
+  "welcome.step": "Step {step} of {steps}",
+  "welcome.languageHint": "Choose your language. You can change it later in the settings.",
+  "welcome.connectHint":
+    "The game tells Verse Ambience where you are and what you're doing. You set this up once, now or later in the settings.",
+  "welcome.next": "Next",
+  "welcome.back": "Back",
+  "welcome.skip": "Skip for now",
+  "welcome.start": "Get started",
+
   "connect.banner": "Connect the game once, then the music can follow you.",
   "connect.open": "Connect the game",
 

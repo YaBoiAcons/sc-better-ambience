@@ -63,6 +63,16 @@ export const de: Record<TextKey, string> = {
     "Das Preset konnte dort nicht gespeichert werden. Wähle einen anderen Ordner.",
   "failure.link_not_opened": "Der Link ließ sich nicht im Browser öffnen.",
 
+  "welcome.title": "Willkommen bei Verse Ambience",
+  "welcome.step": "Schritt {step} von {steps}",
+  "welcome.languageHint": "Wähle deine Sprache. Du kannst sie später in den Optionen ändern.",
+  "welcome.connectHint":
+    "Das Spiel teilt Verse Ambience mit, wo du bist und was du gerade machst. Das richtest du nur einmal ein, jetzt oder später in den Optionen.",
+  "welcome.next": "Weiter",
+  "welcome.back": "Zurück",
+  "welcome.skip": "Vorerst überspringen",
+  "welcome.start": "Loslegen",
+
   "connect.banner": "Verbinde einmalig das Spiel, damit dir die Musik folgen kann.",
   "connect.open": "Spiel verbinden",
 

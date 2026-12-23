@@ -68,6 +68,16 @@ export const es: Record<TextKey, string> = {
     "No se ha podido guardar el preajuste ahí. Elige otra carpeta.",
   "failure.link_not_opened": "No se ha podido abrir el enlace en el navegador.",
 
+  "welcome.title": "Te damos la bienvenida a Verse Ambience",
+  "welcome.step": "Paso {step} de {steps}",
+  "welcome.languageHint": "Elige tu idioma. Podrás cambiarlo más adelante en Opciones.",
+  "welcome.connectHint":
+    "El juego le indica a Verse Ambience dónde estás y qué estás haciendo. Solo se configura una vez, ahora o más adelante en Opciones.",
+  "welcome.next": "Siguiente",
+  "welcome.back": "Atrás",
+  "welcome.skip": "Omitir por ahora",
+  "welcome.start": "Empezar",
+
   "connect.banner": "Conecta el juego una sola vez para que la música te siga.",
   "connect.open": "Conectar el juego",
 
