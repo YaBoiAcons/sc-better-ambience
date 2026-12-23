@@ -11,7 +11,6 @@ export const it: Record<TextKey, string> = {
   "nav.presets": "Preset",
   "nav.settings": "Opzioni",
   "window.minimize": "Riduci a icona",
-  "window.close": "Chiudi. Il lettore continua in background",
   "volume": "Volume principale",
 
   "title.places": "Musica per\nogni luogo",
@@ -25,8 +24,10 @@ export const it: Record<TextKey, string> = {
   "player.stop": "Arresta il lettore",
   "player.autostart": "Avvia con Windows e attendi il gioco",
   "player.off": "Spento",
-  "player.offHint":
+  "player.offHint.tray":
     "Avvia il lettore e chiudi questa finestra. La musica seguirà la tua partita.",
+  "player.offHint.quit":
+    "Avvia il lettore e lascia questa finestra aperta o ridotta a icona. La musica seguirà la tua partita.",
   "player.now": "In riproduzione",
   "player.preview": "Anteprima",
   "player.nothing": "Nessuna musica per questo momento",
@@ -90,6 +91,7 @@ export const it: Record<TextKey, string> = {
   "tab.connection": "Connessione",
   "tab.playback": "Riproduzione",
   "tab.priority": "Priorità",
+  "tab.window": "Finestra",
   "tab.language": "Lingua",
   "tab.about": "Informazioni",
 
@@ -237,6 +239,12 @@ export const it: Record<TextKey, string> = {
     "Modificalo solo se hai cambiato la porta della telemetria nel gioco.",
   "settings.fade": "Dissolvenza incrociata tra le scene",
   "settings.seconds": "{value}\u00a0s",
+  "settings.onClose": "Quando chiudi questa finestra",
+  "settings.onClose.tray": "Riduci nell'area di notifica",
+  "settings.onClose.trayHint":
+    "La musica continua. L'icona è accanto all'orologio, a volte dietro la piccola freccia. Fai clic sull'icona per riaprire questa finestra.",
+  "settings.onClose.quit": "Esci completamente",
+  "settings.onClose.quitHint": "La musica si ferma e non resta nulla in esecuzione.",
   "settings.languageSystem": "Lingua di Windows",
   "settings.priorityHint":
     "Se si verificano più situazioni insieme, vince quella più in alto.",

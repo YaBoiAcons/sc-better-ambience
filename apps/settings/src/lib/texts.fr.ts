@@ -11,7 +11,6 @@ export const fr: Record<TextKey, string> = {
   "nav.presets": "Préréglages",
   "nav.settings": "Options",
   "window.minimize": "Réduire",
-  "window.close": "Fermer. Le lecteur continue en arrière-plan",
   "volume": "Volume principal",
 
   "title.places": "Une musique\npar lieu",
@@ -25,8 +24,10 @@ export const fr: Record<TextKey, string> = {
   "player.stop": "Arrêter le lecteur",
   "player.autostart": "Démarrer avec Windows et attendre le jeu",
   "player.off": "Arrêté",
-  "player.offHint":
+  "player.offHint.tray":
     "Démarrez le lecteur, puis fermez cette fenêtre. La musique suit votre partie.",
+  "player.offHint.quit":
+    "Démarrez le lecteur et laissez cette fenêtre ouverte ou réduite. La musique suit votre partie.",
   "player.now": "En cours de lecture",
   "player.preview": "Aperçu",
   "player.nothing": "Pas de musique pour ce moment",
@@ -93,6 +94,7 @@ export const fr: Record<TextKey, string> = {
   "tab.connection": "Connexion",
   "tab.playback": "Lecture",
   "tab.priority": "Priorité",
+  "tab.window": "Fenêtre",
   "tab.language": "Langue",
   "tab.about": "À propos",
 
@@ -240,6 +242,12 @@ export const fr: Record<TextKey, string> = {
     "À modifier uniquement si vous avez changé le port de la télémétrie dans le jeu.",
   "settings.fade": "Fondu enchaîné entre les scènes",
   "settings.seconds": "{value}\u00a0s",
+  "settings.onClose": "À la fermeture de cette fenêtre",
+  "settings.onClose.tray": "Réduire dans la zone de notification",
+  "settings.onClose.trayHint":
+    "La musique continue. L'icône se trouve à côté de l'horloge, parfois derrière la petite flèche. Cliquez dessus pour rouvrir cette fenêtre.",
+  "settings.onClose.quit": "Quitter complètement",
+  "settings.onClose.quitHint": "La musique s'arrête et plus rien ne tourne en arrière-plan.",
   "settings.languageSystem": "Langue de Windows",
   "settings.priorityHint":
     "Si plusieurs situations se produisent en même temps, la plus haute l'emporte.",

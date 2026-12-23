@@ -9,7 +9,6 @@ export const de: Record<TextKey, string> = {
   "nav.presets": "Presets",
   "nav.settings": "Optionen",
   "window.minimize": "Minimieren",
-  "window.close": "Schließen. Der Hintergrundplayer läuft weiter",
   "volume": "Gesamtlautstärke",
 
   "title.places": "Musik für\njeden Ort",
@@ -23,8 +22,10 @@ export const de: Record<TextKey, string> = {
   "player.stop": "Player beenden",
   "player.autostart": "Mit Windows starten und auf das Spiel warten",
   "player.off": "Aus",
-  "player.offHint":
+  "player.offHint.tray":
     "Starte den Player und schließe dann dieses Fenster. Die Musik folgt deinem Spiel.",
+  "player.offHint.quit":
+    "Starte den Player und lass dieses Fenster offen oder minimiert. Die Musik folgt deinem Spiel.",
   "player.now": "Läuft gerade",
   "player.preview": "Vorschau",
   "player.nothing": "Keine Musik für diesen Moment",
@@ -88,6 +89,7 @@ export const de: Record<TextKey, string> = {
   "tab.connection": "Verbindung",
   "tab.playback": "Wiedergabe",
   "tab.priority": "Vorrang",
+  "tab.window": "Fenster",
   "tab.language": "Sprache",
   "tab.about": "Über",
 
@@ -234,6 +236,12 @@ export const de: Record<TextKey, string> = {
     "Nur ändern, wenn du im Spiel den Port der Telemetrie geändert hast.",
   "settings.fade": "Überblendung zwischen Szenen",
   "settings.seconds": "{value} s",
+  "settings.onClose": "Wenn du dieses Fenster schließt",
+  "settings.onClose.tray": "In den Infobereich minimieren",
+  "settings.onClose.trayHint":
+    "Die Musik läuft weiter. Das Symbol ist neben der Uhr, manchmal hinter dem kleinen Pfeil. Ein Klick darauf öffnet dieses Fenster wieder.",
+  "settings.onClose.quit": "Ganz beenden",
+  "settings.onClose.quitHint": "Die Musik stoppt und nichts läuft weiter.",
   "settings.languageSystem": "Wie Windows",
   "settings.priorityHint": "Treffen mehrere Situationen zu, gewinnt die obere.",
   "settings.up": "{name} nach oben",

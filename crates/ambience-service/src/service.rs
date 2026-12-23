@@ -15,7 +15,7 @@ use ambience_core::{
 };
 use sc_telemetry_client::Passphrase;
 use tokio::{
-    sync::{mpsc, oneshot},
+    sync::mpsc,
     time::{MissedTickBehavior, interval, sleep_until},
 };
 
@@ -24,6 +24,7 @@ use crate::{
     player::Player,
     process,
     telemetry::{self, Telemetry},
+    tray::{self, Tray},
 };
 
 const CHECK_GAME_EVERY: Duration = Duration::from_secs(5);
@@ -45,12 +46,15 @@ struct Service<'a> {
     settings_unreadable: bool,
 }
 
-/// Runs until the settings app ends the service. Fails when the service already runs.
+/// Runs until the user ends the service. Fails when the service already runs.
 pub async fn run(game: &str) -> io::Result<()> {
     let (call_sender, mut calls) = mpsc::channel(4);
     pipe::listen(call_sender)?;
     let (audio_sender, mut audio_events) = mpsc::unbounded_channel();
     let (telemetry_sender, mut telemetry_events) = mpsc::unbounded_channel();
+    let (tray_sender, mut choices) = mpsc::unbounded_channel();
+    // The music doesn't depend on the icon.
+    let tray = Tray::new(tray_sender).ok();
 
     let mut service = Service {
         game,
@@ -71,15 +75,25 @@ pub async fn run(game: &str) -> io::Result<()> {
     let mut check = interval(CHECK_GAME_EVERY);
     check.set_missed_tick_behavior(MissedTickBehavior::Delay);
     loop {
+        if let Some(tray) = &tray {
+            tray.update(service.tray_state());
+        }
         let deadline = service.director.deadline();
         tokio::select! {
             _ = check.tick() => service.check(),
             Some(event) = telemetry_events.recv() => service.follow(event),
             Some(event) = audio_events.recv() => service.player.handle(event),
             Some((request, answer)) = calls.recv() => {
-                if service.answer(request, answer) {
+                let quit = service.handle(request);
+                let _ = answer.send(service.status());
+                if quit {
                     // Give the answer time to reach the settings app.
                     tokio::time::sleep(Duration::from_millis(100)).await;
+                    return Ok(());
+                }
+            }
+            Some(request) = choices.recv() => {
+                if service.handle(request) {
                     return Ok(());
                 }
             }
@@ -200,9 +214,8 @@ impl Service<'_> {
         self.apply();
     }
 
-    /// Handles a request of the settings app. Returns whether the service should end.
-    fn answer(&mut self, request: Request, answer: oneshot::Sender<Status>) -> bool {
-        let mut quit = false;
+    /// Handles a request of the settings app or the icon. Returns whether the service should end.
+    fn handle(&mut self, request: Request) -> bool {
         match request {
             Request::Status => {
                 if let Some((_, until)) = &mut self.preview {
@@ -230,10 +243,17 @@ impl Service<'_> {
                 self.visited = VisitedPlaces::default();
                 let _ = self.visited.save();
             }
-            Request::Quit => quit = true,
+            Request::Quit => return true,
         }
-        let _ = answer.send(self.status());
-        quit
+        false
+    }
+
+    fn tray_state(&self) -> tray::State {
+        tray::State {
+            language: self.config.language,
+            track: self.player.track(),
+            paused: self.paused,
+        }
     }
 
     fn status(&self) -> Status {

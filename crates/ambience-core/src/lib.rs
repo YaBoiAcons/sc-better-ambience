@@ -23,6 +23,9 @@ pub mod secret;
 pub mod snapshot;
 mod store;
 
+/// Asks the settings app to end. The player passes it on when the user quits from its icon.
+pub const QUIT_ARGUMENT: &str = "--quit";
+
 /// The version of this build. Release builds set `BETTER_AMBIENCE_VERSION`.
 pub const VERSION: &str = match option_env!("BETTER_AMBIENCE_VERSION") {
     Some(version) => version,

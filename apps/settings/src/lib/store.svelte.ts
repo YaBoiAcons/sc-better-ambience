@@ -28,6 +28,7 @@ export class Store {
 
   #saveTimer: ReturnType<typeof setTimeout> | undefined;
   #saving: Promise<unknown> = Promise.resolve();
+  #leaving: Promise<void> | undefined;
 
   constructor(
     readonly api: Api,
@@ -39,6 +40,7 @@ export class Store {
     this.autostart = setup.autostart;
     this.firstRun = setup.firstRun;
     if (!setup.settingsReadable) this.failure = "settings_unreadable";
+    void api.beforeClose(() => (this.#leaving ??= this.#leave()));
     void this.#poll();
   }
 
@@ -136,10 +138,22 @@ export class Store {
     await this.ask({ command: "preview", trigger });
   }
 
-  async close(): Promise<void> {
+  /** Leaves the background player behind, or ends it as well. */
+  async #leave(): Promise<void> {
+    this.busy = true;
     await this.flush();
-    if (this.status?.previewing) await this.api.ask({ command: "stop_preview" });
-    await this.api.close();
+    if (this.firstRun) return;
+    if (this.config.on_close === "quit") {
+      await this.api.ask({ command: "quit" });
+      return;
+    }
+    const status = await this.api.ask({ command: "status" });
+    if (status?.previewing) await this.api.ask({ command: "stop_preview" });
+    if (!status) {
+      // The icon next to the clock belongs to the player. Closing the window starts no music.
+      await this.api.startService();
+      await this.api.ask({ command: "set_paused", paused: true });
+    }
   }
 
   isPlaying(trigger: Trigger): boolean {

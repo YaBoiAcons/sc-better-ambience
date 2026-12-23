@@ -6,6 +6,9 @@
 
   const { store }: { store: Store } = $props();
   const t = $derived(store.t);
+  const close = $derived(
+    store.firstRun ? t("editor.close") : t(`settings.onClose.${store.config.on_close}`),
+  );
 </script>
 
 <header data-tauri-drag-region>
@@ -27,7 +30,7 @@
   <button title={t("window.minimize")} aria-label={t("window.minimize")} onclick={() => store.api.minimize()}>
     <Icon name="minimize" size={16} />
   </button>
-  <button class="close" title={t("window.close")} aria-label={t("window.close")} onclick={() => store.close()}>
+  <button class="close" title={close} aria-label={close} onclick={() => store.api.close()}>
     <Icon name="close" size={16} />
   </button>
 </header>

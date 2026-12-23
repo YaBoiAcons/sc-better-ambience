@@ -11,7 +11,6 @@ export const es: Record<TextKey, string> = {
   "nav.presets": "Preajustes",
   "nav.settings": "Opciones",
   "window.minimize": "Minimizar",
-  "window.close": "Cerrar. El reproductor sigue en segundo plano",
   "volume": "Volumen general",
 
   "title.places": "Música para\ncada lugar",
@@ -25,8 +24,10 @@ export const es: Record<TextKey, string> = {
   "player.stop": "Detener reproductor",
   "player.autostart": "Iniciar con Windows y esperar al juego",
   "player.off": "Apagado",
-  "player.offHint":
+  "player.offHint.tray":
     "Inicia el reproductor y cierra esta ventana. La música seguirá tu partida.",
+  "player.offHint.quit":
+    "Inicia el reproductor y deja esta ventana abierta o minimizada. La música seguirá tu partida.",
   "player.now": "Sonando ahora",
   "player.preview": "Preescucha",
   "player.nothing": "No hay música para este momento",
@@ -93,6 +94,7 @@ export const es: Record<TextKey, string> = {
   "tab.connection": "Conexión",
   "tab.playback": "Reproducción",
   "tab.priority": "Prioridad",
+  "tab.window": "Ventana",
   "tab.language": "Idioma",
   "tab.about": "Acerca de",
 
@@ -240,6 +242,12 @@ export const es: Record<TextKey, string> = {
     "Cámbiala solo si has cambiado el puerto de la telemetría en el juego.",
   "settings.fade": "Fundido cruzado entre escenas",
   "settings.seconds": "{value}\u00a0s",
+  "settings.onClose": "Al cerrar esta ventana",
+  "settings.onClose.tray": "Minimizar a la bandeja del sistema",
+  "settings.onClose.trayHint":
+    "La música sigue sonando. El icono está junto al reloj, a veces detrás de la flecha pequeña. Haz clic en él para volver a abrir esta ventana.",
+  "settings.onClose.quit": "Salir por completo",
+  "settings.onClose.quitHint": "La música se detiene y no queda nada en ejecución.",
   "settings.languageSystem": "Idioma de Windows",
   "settings.priorityHint":
     "Si coinciden varias situaciones, gana la que está más arriba.",

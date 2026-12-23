@@ -34,6 +34,7 @@ const catalog: CatalogPlace[] = (
 
 const config: Config = {
   language: "system",
+  on_close: "tray",
   address: "127.0.0.1:2942",
   volume: 0.5,
   fade_ms: 3000,
@@ -147,5 +148,6 @@ export function demo(): Api {
     pickPresetTarget: async () => "C:\\Music\\preset.json",
     minimize: async () => {},
     close: async () => {},
+    beforeClose: async () => {},
   };
 }

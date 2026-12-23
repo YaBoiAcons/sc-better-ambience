@@ -17,7 +17,7 @@ Star Citizen's music often stays silent or doesn't fit the moment. Better Ambien
 - **Presets:** use a music set that somebody else put together, or share your own.
 - **Your order:** if several things happen at once, you decide what matters most. For example, combat music goes before city music.
 - **Smooth changes:** songs fade into each other, and a song continues where it stopped when you come back.
-- **Light:** the player runs quietly in the background and uses only a few megabytes of memory. You can close the window at any time and the music goes on.
+- **Light:** the player runs quietly in the background and uses only a few megabytes of memory. When you close the window, the music goes on and an icon stays next to the clock. Click it to open the window again, or right-click it to pause, skip a song or quit.
 - **Five languages:** English, German, French, Spanish and Italian. The app starts in the language of Windows, and you can change it under **Settings > Language**.
 
 ## Install
@@ -33,7 +33,7 @@ If you don't want to install anything, download the file that ends with `portabl
 
 1. **Connect the game.** When you open Better Ambience for the first time, it asks for your language and then shows you these steps: Start Star Citizen and open **Options > Comms, FOIP, VR & Head Tracking**. Set **Game Telemetry** to **Yes** and click **Game Telemetry Passphrase** to copy the passphrase. Paste it in Better Ambience. You only do this once. If you skip it, you find it later under **Settings > Connection**.
 2. **Choose your music.** Click a place, a contract type or a situation, then add single files or a whole folder.
-3. **Start the player.** Click **Start player**. You can close the window now.
+3. **Start the player.** Click **Start player**. You can close the window now. If you want closing to end everything instead, choose that under **Settings > Window**.
 4. **Turn off the music in the game,** so you don't hear both.
 
 Switch on **Start with Windows and wait for the game** if you never want to think about it again. The player then waits in the background and starts with the game.

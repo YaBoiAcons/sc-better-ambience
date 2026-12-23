@@ -3,6 +3,7 @@
 use std::{collections::HashSet, io, path::PathBuf};
 
 use serde::{Deserialize, Serialize};
+use windows_sys::Win32::Globalization::GetUserDefaultUILanguage;
 
 use crate::{
     mission::MissionCategory,
@@ -162,10 +163,43 @@ pub enum Language {
     It,
 }
 
+impl Language {
+    /// The language of Windows, or English if the app doesn't speak it.
+    pub fn of_windows() -> Self {
+        // SAFETY: the function has no parameters and cannot fail.
+        let language = unsafe { GetUserDefaultUILanguage() };
+        // The lower ten bits hold the language without its region.
+        match language & 0x3ff {
+            0x07 => Self::De,
+            0x0a => Self::Es,
+            0x0c => Self::Fr,
+            0x10 => Self::It,
+            _ => Self::En,
+        }
+    }
+
+    /// Replaces [`Language::System`] by the language of Windows.
+    pub fn spoken(self) -> Self {
+        if self == Self::System { Self::of_windows() } else { self }
+    }
+}
+
+/// What the player wants when the settings window closes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum OnClose {
+    /// The background player stays, with its icon next to the clock.
+    #[default]
+    Tray,
+    /// The background player ends as well.
+    Quit,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Config {
     pub language: Language,
+    pub on_close: OnClose,
     /// Address of the game's telemetry service.
     pub address: String,
     /// Master volume, 0.0 to 1.0.
@@ -181,6 +215,7 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             language: Language::System,
+            on_close: OnClose::Tray,
             address: DEFAULT_ADDRESS.to_owned(),
             volume: 0.5,
             fade_ms: 3_000,
@@ -345,10 +380,17 @@ mod tests {
     }
 
     #[test]
+    fn only_the_system_language_is_replaced() {
+        assert_eq!(Language::Fr.spoken(), Language::Fr);
+        assert_ne!(Language::System.spoken(), Language::System);
+    }
+
+    #[test]
     fn missing_fields_get_defaults() {
         let config: Config =
             serde_json::from_str(r#"{"scenes":[{"trigger":{"kind":"combat"}}]}"#).expect("parses");
         assert_eq!(config.fade_ms, 3_000);
+        assert_eq!(config.on_close, OnClose::Tray);
         assert!(config.scenes[0].enabled && config.scenes[0].shuffle);
         assert!(!config.scenes[0].is_playable());
     }
