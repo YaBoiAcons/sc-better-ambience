@@ -1,0 +1,76 @@
+# Verse Ambience
+
+**English** · [Deutsch](README.de.md)
+
+**Your own music for Star Citizen, matched to what you're doing.**
+
+![The Verse Ambience window with planets, cities and moons that can each have their own music](docs/screenshot.png)
+
+Star Citizen's music often stays silent or doesn't fit the moment. Verse Ambience plays your own music files instead. You choose what you want to hear when you walk through Lorville, land on microTech, start a bounty hunt, get into a fight or travel through space. The music then changes by itself while you play.
+
+## What it can do
+
+- **Places:** planets, moons, cities and stations in Stanton, Pyro and Nyx. Every place you visit is added to the list, so outposts and caves can have their own music too.
+- **Contracts:** bounty, rescue, hauling, mining, salvage and more. You can also choose music for a single contract by its title.
+- **Situations:** combat, quantum travel, mining, salvage, spacewalks, death, the main menu, loading screens and others.
+- **Your order:** if several things happen at once, you decide what matters most. For example, combat music goes before city music.
+- **Smooth changes:** songs fade into each other, and a song continues where it stopped when you come back.
+- **Light:** the player runs quietly in the background and uses only a few megabytes of memory. You can close the window at any time and the music goes on.
+
+## Install
+
+You need Windows 10 or 11 (64-bit) and Star Citizen 5.0 or later.
+
+1. Open the [latest release](https://github.com/YaBoiAcons/sc-abient-sounds/releases/latest) and download the file that ends with `setup.exe`.
+2. Open the file. Windows may show a blue warning, because the file isn't signed with a paid certificate. Choose **More info**, then **Run anyway**.
+
+If you don't want to install anything, download the file that ends with `portable.zip`, unpack it and open `verse-ambience.exe`.
+
+## Set up
+
+1. **Connect the game.** Start Star Citizen and open **Options > Comms, FOIP, VR & Head Tracking**. Set **Game Telemetry** to **Yes** and click **Game Telemetry Passphrase** to copy the passphrase. Paste it in Verse Ambience under **Settings > Connection**. You only do this once.
+2. **Choose your music.** Click a place, a contract type or a situation, then add single files or a whole folder.
+3. **Start the player.** Click **Start player**. You can close the window now.
+4. **Turn off the music in the game,** so you don't hear both.
+
+Switch on **Start with Windows and wait for the game** if you never want to think about it again. The player then waits in the background and starts with the game.
+
+## Good to know
+
+- Verse Ambience plays music files that you have on your computer: MP3, FLAC, OGG, WAV, M4A and AAC. It doesn't contain any music. Spotify, Apple Music and other streaming services don't work, and neither do copy-protected files.
+- The game doesn't say what kind of contract you have. Verse Ambience guesses it from the English or German title and description. If it's wrong, create a rule for the title.
+- Combat music starts when you shoot, get hit or get a missile warning. An enemy who is only close by isn't noticed.
+- New places in the game may be missing from the list at first. Visit them once and they appear under **Visited**.
+- After big game updates, it can take a new version of Verse Ambience until everything works again.
+
+## Your data
+
+Everything stays on your computer. Verse Ambience has no account, no ads, no tracking and no server, and it sends your data to nobody.
+
+It reads what the game itself offers to other programs on your computer: where you are, what you're doing and which contract you track. It never controls the game, never changes game files and never looks into the game's memory.
+
+It stores your settings, the names of the places you visited (without date or time) and the passphrase, which is encrypted for your Windows account. You find all of it in `%APPDATA%\Verse Ambience`. You can remove the visited places and the passphrase in the settings, and delete the folder after you uninstall the app.
+
+## Build it yourself
+
+You don't trust downloaded programs? Then build your own copy from this page:
+
+1. Click **Code > Download ZIP** at the top of this page and unpack the file.
+2. Open the unpacked folder, right-click an empty spot and choose **Open in Terminal**.
+3. Run this command:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+
+If something is missing on your computer, the command tells you and asks before it installs anything. The first run takes several minutes. You then find the installer in the `dist` folder.
+
+## Help
+
+Something doesn't work, or you have an idea or a question about your data? [Open an issue](https://github.com/YaBoiAcons/sc-abient-sounds/issues). Issues are public, so please don't post your passphrase or anything private.
+
+## Legal
+
+This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games. Star Citizen is a trademark of Cloud Imperium Games.
+
+Verse Ambience is free and stays free. It uses the official [Star Citizen SDK](https://github.com/cig-oss/starcitizen-sdk). The [licenses](licenses) folder lists the software and fonts it contains.
