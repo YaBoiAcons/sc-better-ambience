@@ -30,6 +30,7 @@ export type Trigger =
         | "downed"
         | "combat"
         | "quantum_travel"
+        | "cockpit"
         | "any_mission"
         | "armistice"
         | "eva"
@@ -47,6 +48,7 @@ export type Group =
   | "combat"
   | "travel"
   | "activity"
+  | "cockpit"
   | "mission"
   | "place"
   | "surroundings";

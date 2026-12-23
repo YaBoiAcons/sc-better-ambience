@@ -32,11 +32,14 @@ const config: Config = {
   address: "127.0.0.1:2942",
   volume: 0.5,
   fade_ms: 3000,
-  priority: ["life", "combat", "travel", "activity", "mission", "place", "surroundings"],
+  priority: [
+    "life", "combat", "travel", "activity", "cockpit", "mission", "place", "surroundings",
+  ],
   scenes: [
     [place("Lorville"), music("Industrial Dawn.mp3", "Ash and Steel.flac")] as const,
     [place("Orison"), music("Cloud City")] as const,
     [place("Crusader"), music("Gas Giant.ogg")] as const,
+    [{ kind: "cockpit" } as Trigger, music("Long Haul Radio")] as const,
     [{ kind: "combat" } as Trigger, music("Battle", "Boss.mp3", "missing.mp3")] as const,
     [{ kind: "mission", category: "mining" } as Trigger, music("Drill.mp3")] as const,
   ].map(([trigger, files]) => ({

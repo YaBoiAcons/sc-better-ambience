@@ -25,6 +25,8 @@ pub enum Trigger {
     Activity {
         activity: Activity,
     },
+    /// The radio that plays while the player sits at the controls.
+    Cockpit,
     /// The title of the tracked contract contains `text`.
     MissionTitle {
         text: String,
@@ -59,17 +61,21 @@ pub enum Group {
     Combat,
     Travel,
     Activity,
+    Cockpit,
     Mission,
     Place,
     Surroundings,
 }
 
 impl Group {
-    pub const DEFAULT_ORDER: [Group; 7] = [
+    /// Travel and activities only happen in a seat, so they come before the radio. Everything
+    /// after it is what the radio is meant to replace.
+    pub const DEFAULT_ORDER: [Group; 8] = [
         Group::Life,
         Group::Combat,
         Group::Travel,
         Group::Activity,
+        Group::Cockpit,
         Group::Mission,
         Group::Place,
         Group::Surroundings,
@@ -84,6 +90,7 @@ impl Trigger {
             Trigger::Combat => Group::Combat,
             Trigger::QuantumTravel => Group::Travel,
             Trigger::Activity { .. } => Group::Activity,
+            Trigger::Cockpit => Group::Cockpit,
             Trigger::MissionTitle { .. } | Trigger::Mission { .. } | Trigger::AnyMission => {
                 Group::Mission
             }
@@ -190,8 +197,15 @@ impl Config {
 
         let mut seen = HashSet::new();
         self.priority.retain(|group| seen.insert(*group));
-        let missing = Group::DEFAULT_ORDER.iter().filter(|group| !seen.contains(group));
-        self.priority.extend(missing);
+        // Settings of an older version lack newer groups. They go behind the group they follow by
+        // default, so the player's own order stays.
+        for (index, group) in Group::DEFAULT_ORDER.iter().enumerate() {
+            if seen.insert(*group) {
+                let before = index.checked_sub(1).map(|index| Group::DEFAULT_ORDER[index]);
+                let position = self.priority.iter().position(|other| Some(*other) == before);
+                self.priority.insert(position.map_or(0, |position| position + 1), *group);
+            }
+        }
 
         let mut seen = HashSet::new();
         self.scenes.retain_mut(|scene| {
@@ -245,10 +259,28 @@ mod tests {
         assert_eq!(config.volume, 1.0);
         assert_eq!(config.fade_ms, MAX_FADE_MS);
         assert_eq!(config.priority.len(), Group::DEFAULT_ORDER.len());
-        assert_eq!(config.priority[..2], [Group::Place, Group::Combat]);
+        assert_eq!(config.priority[0], Group::Life);
+        assert!(position(&config, Group::Place) < position(&config, Group::Combat));
         assert_eq!(config.scenes.len(), 1);
         assert_eq!(config.scenes[0].music, [PathBuf::from("first.mp3")]);
         assert_eq!(config.scenes[0].volume, 1.0);
+    }
+
+    fn position(config: &Config, group: Group) -> usize {
+        config.priority.iter().position(|other| *other == group).expect("is listed")
+    }
+
+    #[test]
+    fn a_new_group_joins_an_older_order_at_its_usual_place() {
+        let older = "life,combat,travel,activity,mission,place,surroundings";
+        let own = "mission,combat,activity,place,life,travel,surroundings";
+        for order in [older, own] {
+            let text = format!(r#"{{"priority":["{}"]}}"#, order.replace(',', r#"",""#));
+            let mut config: Config = serde_json::from_str(&text).expect("parses");
+            config.normalize();
+            assert_eq!(config.priority.len(), Group::DEFAULT_ORDER.len());
+            assert_eq!(position(&config, Group::Cockpit), position(&config, Group::Activity) + 1);
+        }
     }
 
     #[test]

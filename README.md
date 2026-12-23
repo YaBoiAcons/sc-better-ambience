@@ -13,6 +13,7 @@ Star Citizen's music often stays silent or doesn't fit the moment. Verse Ambienc
 - **Places:** planets, moons, cities and stations in Stanton, Pyro and Nyx. Every place you visit is added to the list, so outposts and caves can have their own music too.
 - **Contracts:** bounty, rescue, hauling, mining, salvage and more. You can also choose music for a single contract by its title.
 - **Situations:** combat, quantum travel, mining, salvage, spacewalks, death, the main menu, loading screens and others.
+- **Cockpit radio:** your own station that plays whenever you sit at the controls or at a crew station.
 - **Your order:** if several things happen at once, you decide what matters most. For example, combat music goes before city music.
 - **Smooth changes:** songs fade into each other, and a song continues where it stopped when you come back.
 - **Light:** the player runs quietly in the background and uses only a few megabytes of memory. You can close the window at any time and the music goes on.

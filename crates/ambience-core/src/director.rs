@@ -96,6 +96,7 @@ fn fit(trigger: &Trigger, snapshot: &Snapshot) -> Option<usize> {
         Trigger::Combat => when(snapshot.in_combat, 0),
         Trigger::QuantumTravel => when(snapshot.quantum_travel, 0),
         Trigger::Activity { activity } => when(snapshot.activity == Some(*activity), 0),
+        Trigger::Cockpit => when(snapshot.in_cockpit, 0),
         Trigger::MissionTitle { text } => {
             let title = snapshot.mission.as_ref()?.title.to_lowercase();
             // A longer text describes the contract more precisely.
@@ -238,6 +239,35 @@ mod tests {
         assert_eq!(picked(&config, &snapshot), Some(Trigger::Landed));
         let floating = Snapshot { movement: Movement::Eva, ..in_game() };
         assert_eq!(picked(&config, &floating), Some(Trigger::Eva));
+    }
+
+    #[test]
+    fn the_radio_replaces_places_and_contracts_but_not_what_happens_in_the_seat() {
+        let mut config = config([
+            at("Yela"),
+            Trigger::Space,
+            Trigger::AnyMission,
+            Trigger::Cockpit,
+            Trigger::QuantumTravel,
+            Trigger::Combat,
+        ]);
+        let walking = Snapshot {
+            places: vec![place("Stanton"), place("Yela")],
+            mission: Some(Mission {
+                title: "Small Cargo Haul".to_owned(),
+                category: MissionCategory::Hauling,
+            }),
+            ..in_game()
+        };
+        assert_eq!(picked(&config, &walking), Some(Trigger::AnyMission));
+        let seated = Snapshot { in_cockpit: true, piloting: true, ..walking };
+        assert_eq!(picked(&config, &seated), Some(Trigger::Cockpit));
+        let travelling = Snapshot { quantum_travel: true, ..seated };
+        assert_eq!(picked(&config, &travelling), Some(Trigger::QuantumTravel));
+        let attacked = Snapshot { in_combat: true, ..travelling.clone() };
+        assert_eq!(picked(&config, &attacked), Some(Trigger::Combat));
+        config.scenes.retain(|scene| scene.trigger != Trigger::QuantumTravel);
+        assert_eq!(picked(&config, &travelling), Some(Trigger::Cockpit));
     }
 
     #[test]

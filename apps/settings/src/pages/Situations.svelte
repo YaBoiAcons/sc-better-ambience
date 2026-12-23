@@ -30,6 +30,8 @@
     general: [{ kind: "main_menu" }, { kind: "loading" }, { kind: "anywhere" }],
   } satisfies Record<string, Trigger[]>;
 
+  const radio: Trigger = { kind: "cockpit" };
+
   type Tab = keyof typeof situations;
   const tabs = Object.keys(situations) as Tab[];
   let tab = $state<Tab>("action");
@@ -43,6 +45,11 @@
 
 <div class="content">
   <div class="narrow">
+    {#if tab === "action"}
+      <SceneCard>
+        <SceneRow {store} trigger={radio} detail={hintOf(radio, t)} />
+      </SceneCard>
+    {/if}
     <SceneCard>
       {#each situations[tab] as trigger (keyOf(trigger))}
         <SceneRow {store} {trigger} detail={hintOf(trigger, t)} />
