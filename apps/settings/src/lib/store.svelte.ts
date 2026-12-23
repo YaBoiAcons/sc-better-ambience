@@ -60,6 +60,22 @@ export class Store {
     this.changed();
   }
 
+  /** Adds the music of a preset to the own music, or puts it in its place. */
+  addScenes(scenes: Scene[], replace: boolean): void {
+    if (replace) this.config.scenes = [];
+    for (const scene of scenes) {
+      const own = this.scene(scene.trigger);
+      if (own?.music.length) {
+        own.music.push(...scene.music.filter((path) => !own.music.includes(path)));
+      } else {
+        const key = keyOf(scene.trigger);
+        this.config.scenes = this.config.scenes.filter((other) => keyOf(other.trigger) !== key);
+        this.config.scenes.push(scene);
+      }
+    }
+    this.changed();
+  }
+
   changed(): void {
     clearTimeout(this.#saveTimer);
     this.#saveTimer = setTimeout(() => void this.flush(), SAVE_DELAY_MS);

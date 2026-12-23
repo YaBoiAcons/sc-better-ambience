@@ -6,6 +6,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod autostart;
+mod browser;
 mod service;
 
 use std::{io, path::PathBuf};
@@ -15,6 +16,7 @@ use ambience_core::{
     ipc::{self, Request, Status},
     library,
     places::{CATALOG, CatalogPlace, JURISDICTIONS, VisitedPlace, VisitedPlaces},
+    preset::{self, Match, Preset},
     secret,
 };
 use serde::Serialize;
@@ -30,6 +32,10 @@ enum Failure {
     ServiceMissing,
     ServiceNotStarted,
     AutostartFailed,
+    PresetUnreadable,
+    PresetEmpty,
+    PresetNotSaved,
+    LinkNotOpened,
 }
 
 #[derive(Serialize)]
@@ -41,6 +47,8 @@ struct Setup {
     catalog: &'static [CatalogPlace],
     jurisdictions: &'static [&'static str],
     visited: Vec<VisitedPlace>,
+    /// The presets that come with the app.
+    presets: Vec<Preset>,
     passphrase_stored: bool,
     autostart: bool,
     /// Two-letter code of the Windows display language.
@@ -57,6 +65,7 @@ fn load() -> Setup {
         catalog: CATALOG,
         jurisdictions: JURISDICTIONS,
         visited: visited(),
+        presets: preset::built_in(),
         passphrase_stored: secret::is_stored(),
         autostart: autostart::is_enabled(),
         system_language: service::system_language(),
@@ -147,6 +156,32 @@ fn inspect(music: Vec<PathBuf>) -> Vec<MusicEntry> {
         .collect()
 }
 
+#[tauri::command(async)]
+fn read_preset(path: PathBuf) -> Result<Preset, Failure> {
+    preset::read(&path).map_err(|_| Failure::PresetUnreadable)
+}
+
+#[tauri::command(async)]
+fn search_preset(preset: Preset, folder: PathBuf) -> Match {
+    preset.search(&folder)
+}
+
+/// Writes the saved settings as a preset.
+#[tauri::command(async)]
+fn save_preset(path: PathBuf, name: String, link: String) -> Result<(), Failure> {
+    let config = Config::load().map_err(|_| Failure::SettingsUnreadable)?;
+    let preset = Preset::from_config(&config, &name, &link);
+    if preset.scenes.is_empty() {
+        return Err(Failure::PresetEmpty);
+    }
+    preset.save(&path).map_err(|_| Failure::PresetNotSaved)
+}
+
+#[tauri::command(async)]
+fn open_link(link: String) -> Result<(), Failure> {
+    browser::open(&link).map_err(|_| Failure::LinkNotOpened)
+}
+
 #[tauri::command]
 fn audio_extensions() -> &'static [&'static str] {
     library::EXTENSIONS
@@ -177,6 +212,10 @@ fn main() {
             set_autostart,
             forget_places,
             inspect,
+            read_preset,
+            search_preset,
+            save_preset,
+            open_link,
             audio_extensions,
         ])
         .run(tauri::generate_context!());

@@ -2,6 +2,7 @@ export const en = {
   "nav.places": "Places",
   "nav.missions": "Missions",
   "nav.situations": "Situations",
+  "nav.presets": "Presets",
   "nav.settings": "Settings",
   "window.minimize": "Minimize",
   "window.close": "Close. The background player keeps running",
@@ -10,6 +11,7 @@ export const en = {
   "title.places": "Music for\nevery place",
   "title.missions": "Music for\nevery contract",
   "title.situations": "Music for\nevery situation",
+  "title.presets": "Ready-made\nmusic presets",
   "title.settings": "Set up\nVerse Ambience",
 
   "player.title": "Background player",
@@ -45,6 +47,11 @@ export const en = {
   "failure.service_missing": "The background player is missing. Install Verse Ambience again.",
   "failure.service_not_started": "The background player didn't start. Try again.",
   "failure.autostart_failed": "Windows didn't accept the change. Try again.",
+  "failure.preset_unreadable":
+    "This file isn't a preset, or it was made with a newer version of Verse Ambience.",
+  "failure.preset_empty": "There's nothing to share yet. Give at least one scene music first.",
+  "failure.preset_not_saved": "The preset couldn't be saved there. Choose another folder.",
+  "failure.link_not_opened": "The link couldn't be opened in your browser.",
 
   "connect.banner": "Connect the game once, then the music can follow you.",
   "connect.open": "Connect the game",
@@ -56,6 +63,8 @@ export const en = {
   "tab.action": "Action",
   "tab.surroundings": "Surroundings",
   "tab.general": "Menu and fallback",
+  "tab.usePreset": "Use a preset",
+  "tab.sharePreset": "Share your own",
   "tab.connection": "Connection",
   "tab.playback": "Playback",
   "tab.priority": "Priority",
@@ -82,6 +91,31 @@ export const en = {
   "titles.required": "Enter a part of the title first.",
   "titles.exists": "There's already a rule for this text.",
   "titles.current": "Currently tracked: {title}",
+
+  "presets.intro":
+    "A preset assigns the songs of a playlist to places, contracts and situations. You only need the songs as files on your computer.",
+  "presets.openFile": "Open preset file",
+  "presets.content": "Songs: {songs} · Scenes: {scenes}",
+  "presets.step1": "Get the songs",
+  "presets.step1Hint":
+    "Verse Ambience contains no music and downloads none. Put the songs into one folder. Subfolders are fine.",
+  "presets.openLink": "Open the playlist on {site}",
+  "presets.step2": "Choose the folder",
+  "presets.step2Hint": "The songs are recognised by their file names.",
+  "presets.chooseFolder": "Choose folder",
+  "presets.found": "{found} of {songs} songs found",
+  "presets.missing": "Not found: {count}",
+  "presets.step3": "Use the preset",
+  "presets.replace": "Remove my current music from all scenes first",
+  "presets.apply": "Use preset",
+  "presets.applied": "Done. The preset plays whenever the player is running.",
+  "presets.shareIntro":
+    "Turn your current scenes into a small file for other players. It contains song titles and scenes, but no music and no folders of your computer.",
+  "presets.name": "Name",
+  "presets.link": "Link to the playlist (optional)",
+  "presets.linkInvalid": "Enter a complete link that starts with https://.",
+  "presets.save": "Save preset",
+  "presets.saved": "Preset saved",
 
   "card.empty": "No music",
   "card.one": "1 entry",

@@ -77,6 +77,7 @@ export function demo(): Api {
       catalog,
       jurisdictions: ["UEE", "Hurston Dynamics", "Crusader Industries", "Ungoverned"],
       visited: params.has("fresh") ? [] : visited,
+      presets: [],
       passphraseStored: !params.has("fresh"),
       autostart: false,
       systemLanguage: params.get("lang") ?? "en",
@@ -119,6 +120,24 @@ export function demo(): Api {
       })),
     pickFiles: async () => music("New Song.mp3"),
     pickFolder: async () => music("New Folder"),
+    readPreset: async () => ({
+      format: 1,
+      name: "Deep Space Evening",
+      link: "https://www.example.com/playlist?list=demo",
+      scenes: [
+        { ...newScene({ kind: "cockpit" }), songs: ["Long Haul", "Night Shift"] },
+        { ...newScene({ kind: "combat" }), songs: ["Battle Stations", "Red Alert"] },
+      ],
+    }),
+    searchPreset: async () => ({
+      scenes: [{ ...newScene({ kind: "cockpit" }), music: music("Long Haul.mp3") }],
+      found: 3,
+      missing: ["Red Alert"],
+    }),
+    savePreset: async () => {},
+    openLink: async () => {},
+    pickPreset: async () => "C:\\Music\\preset.json",
+    pickPresetTarget: async () => "C:\\Music\\preset.json",
     minimize: async () => {},
     close: async () => {},
   };

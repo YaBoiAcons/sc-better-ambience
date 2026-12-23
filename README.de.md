@@ -14,6 +14,7 @@ Die Musik in Star Citizen bleibt oft stumm oder passt nicht zum Moment. Verse Am
 - **Aufträge:** Kopfgeld, Rettung, Fracht, Bergbau, Bergung und mehr. Du kannst auch einem einzelnen Auftrag über seinen Titel Musik geben.
 - **Situationen:** Kampf, Quantum Travel, Mining, Salvage, Weltraumspaziergänge, Tod, Hauptmenü, Ladebildschirme und weitere.
 - **Cockpit-Radio:** Dein eigener Sender, der immer läuft, wenn du am Steuer oder auf einem Crewplatz sitzt.
+- **Presets:** Nutze eine Musikauswahl, die jemand anderes zusammengestellt hat, oder teile deine eigene.
 - **Deine Reihenfolge:** Passiert mehreres gleichzeitig, bestimmst du, was wichtiger ist. Zum Beispiel geht Kampfmusik vor Stadtmusik.
 - **Weiche Übergänge:** Die Lieder blenden ineinander über. Kommst du zurück, läuft ein Lied dort weiter, wo es aufgehört hat.
 - **Sparsam:** Der Player läuft unauffällig im Hintergrund und braucht nur wenige Megabyte Speicher. Du kannst das Fenster jederzeit schließen, die Musik läuft weiter.
@@ -35,6 +36,16 @@ Wenn du nichts installieren möchtest, lade die Datei herunter, die auf `portabl
 4. **Musik im Spiel ausschalten,** damit du nicht beides hörst.
 
 Schalte **Mit Windows starten und auf das Spiel warten** ein, wenn du nie wieder daran denken möchtest. Der Player wartet dann im Hintergrund und legt mit dem Spiel los.
+
+## Ein Preset nutzen
+
+Ein Preset ordnet die Songs einer Playlist Orten, Aufträgen und Situationen zu, damit du das nicht selbst machen musst. Es ist eine kleine Datei, die Songtitel enthält, aber keine Musik.
+
+1. Besorge dir die Songs und lege sie in einen Ordner. Das Preset kann einen Link zu seiner Playlist enthalten. Verse Ambience lädt nichts herunter. Hole die Songs bitte aus einer Quelle, die das erlaubt.
+2. Öffne **Presets** und wähle erst die Preset-Datei und dann den Ordner mit den Songs. Verse Ambience erkennt sie an ihren Dateinamen und zeigt dir, welche fehlen.
+3. Klicke auf **Übernehmen** und starte den Player.
+
+Genauso kannst du deine eigene Auswahl teilen: Öffne **Presets > Eigenes teilen**, gib einen Namen und den Link zu deiner Playlist ein und speichere die Datei.
 
 ## Gut zu wissen
 

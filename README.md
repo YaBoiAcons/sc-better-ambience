@@ -14,6 +14,7 @@ Star Citizen's music often stays silent or doesn't fit the moment. Verse Ambienc
 - **Contracts:** bounty, rescue, hauling, mining, salvage and more. You can also choose music for a single contract by its title.
 - **Situations:** combat, quantum travel, mining, salvage, spacewalks, death, the main menu, loading screens and others.
 - **Cockpit radio:** your own station that plays whenever you sit at the controls or at a crew station.
+- **Presets:** use a music set that somebody else put together, or share your own.
 - **Your order:** if several things happen at once, you decide what matters most. For example, combat music goes before city music.
 - **Smooth changes:** songs fade into each other, and a song continues where it stopped when you come back.
 - **Light:** the player runs quietly in the background and uses only a few megabytes of memory. You can close the window at any time and the music goes on.
@@ -35,6 +36,16 @@ If you don't want to install anything, download the file that ends with `portabl
 4. **Turn off the music in the game,** so you don't hear both.
 
 Switch on **Start with Windows and wait for the game** if you never want to think about it again. The player then waits in the background and starts with the game.
+
+## Use a preset
+
+A preset assigns the songs of a playlist to places, contracts and situations, so you don't have to do it yourself. It is a small file that contains song titles but no music.
+
+1. Get the songs and put them into one folder. The preset can contain a link to its playlist. Verse Ambience doesn't download anything, so please get the songs from a source that allows it.
+2. Open **Presets**, choose the preset file and then the folder with the songs. Verse Ambience recognises them by their file names and shows you which ones are missing.
+3. Click **Use preset** and start the player.
+
+You can share your own music set in the same way: open **Presets > Share your own**, enter a name and the link to your playlist, and save the file.
 
 ## Good to know
 

@@ -9,6 +9,7 @@
   import TitleBar from "./components/TitleBar.svelte";
   import Missions from "./pages/Missions.svelte";
   import Places from "./pages/Places.svelte";
+  import Presets from "./pages/Presets.svelte";
   import Settings from "./pages/Settings.svelte";
   import Situations from "./pages/Situations.svelte";
 
@@ -56,6 +57,8 @@
           <Missions {store} />
         {:else if page === "situations"}
           <Situations {store} />
+        {:else if page === "presets"}
+          <Presets {store} />
         {:else}
           <Settings {store} />
         {/if}

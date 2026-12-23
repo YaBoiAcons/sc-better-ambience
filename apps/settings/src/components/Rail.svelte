@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export type Page = "places" | "missions" | "situations" | "settings";
+  export type Page = "places" | "missions" | "situations" | "presets" | "settings";
 </script>
 
 <script lang="ts">
@@ -16,6 +16,7 @@
     { page: "places", icon: "planet" },
     { page: "missions", icon: "contract" },
     { page: "situations", icon: "pulse" },
+    { page: "presets", icon: "playlist" },
     { page: "settings", icon: "sliders" },
   ];
 </script>

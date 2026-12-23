@@ -4,6 +4,7 @@ export const de: Record<TextKey, string> = {
   "nav.places": "Orte",
   "nav.missions": "Missionen",
   "nav.situations": "Situationen",
+  "nav.presets": "Presets",
   "nav.settings": "Optionen",
   "window.minimize": "Minimieren",
   "window.close": "Schließen. Der Hintergrundplayer läuft weiter",
@@ -12,6 +13,7 @@ export const de: Record<TextKey, string> = {
   "title.places": "Musik für\njeden Ort",
   "title.missions": "Musik für\njeden Auftrag",
   "title.situations": "Musik für\njede Situation",
+  "title.presets": "Fertige\nMusik-Presets",
   "title.settings": "Verse Ambience\neinrichten",
 
   "player.title": "Hintergrundplayer",
@@ -51,6 +53,13 @@ export const de: Record<TextKey, string> = {
   "failure.service_not_started":
     "Der Hintergrundplayer ist nicht gestartet. Versuche es noch einmal.",
   "failure.autostart_failed": "Windows hat die Änderung abgelehnt. Versuche es noch einmal.",
+  "failure.preset_unreadable":
+    "Diese Datei ist kein Preset oder stammt aus einer neueren Version von Verse Ambience.",
+  "failure.preset_empty":
+    "Es gibt noch nichts zum Teilen. Gib zuerst mindestens einer Szene Musik.",
+  "failure.preset_not_saved":
+    "Das Preset konnte dort nicht gespeichert werden. Wähle einen anderen Ordner.",
+  "failure.link_not_opened": "Der Link ließ sich nicht im Browser öffnen.",
 
   "connect.banner": "Verbinde einmalig das Spiel, damit dir die Musik folgen kann.",
   "connect.open": "Spiel verbinden",
@@ -62,6 +71,8 @@ export const de: Record<TextKey, string> = {
   "tab.action": "Action",
   "tab.surroundings": "Umgebung",
   "tab.general": "Menü und Rest",
+  "tab.usePreset": "Preset nutzen",
+  "tab.sharePreset": "Eigenes teilen",
   "tab.connection": "Verbindung",
   "tab.playback": "Wiedergabe",
   "tab.priority": "Vorrang",
@@ -88,6 +99,31 @@ export const de: Record<TextKey, string> = {
   "titles.required": "Gib zuerst einen Teil des Titels ein.",
   "titles.exists": "Für diesen Text gibt es schon eine Regel.",
   "titles.current": "Gerade verfolgt: {title}",
+
+  "presets.intro":
+    "Ein Preset ordnet die Songs einer Playlist Orten, Aufträgen und Situationen zu. Du brauchst nur die Songs als Dateien auf deinem Computer.",
+  "presets.openFile": "Preset-Datei öffnen",
+  "presets.content": "Songs: {songs} · Szenen: {scenes}",
+  "presets.step1": "Songs besorgen",
+  "presets.step1Hint":
+    "Verse Ambience enthält keine Musik und lädt keine herunter. Lege die Songs in einen Ordner, Unterordner sind erlaubt.",
+  "presets.openLink": "Playlist auf {site} öffnen",
+  "presets.step2": "Ordner auswählen",
+  "presets.step2Hint": "Die Songs werden an ihren Dateinamen erkannt.",
+  "presets.chooseFolder": "Ordner auswählen",
+  "presets.found": "{found} von {songs} Songs gefunden",
+  "presets.missing": "Nicht gefunden: {count}",
+  "presets.step3": "Preset übernehmen",
+  "presets.replace": "Vorher meine bisherige Musik aus allen Szenen entfernen",
+  "presets.apply": "Übernehmen",
+  "presets.applied": "Fertig. Das Preset läuft, sobald der Player an ist.",
+  "presets.shareIntro":
+    "Mach aus deinen Szenen eine kleine Datei für andere Spieler. Sie enthält Songtitel und Szenen, aber keine Musik und keine Ordner deines Computers.",
+  "presets.name": "Name",
+  "presets.link": "Link zur Playlist (optional)",
+  "presets.linkInvalid": "Gib einen vollständigen Link ein, der mit https:// beginnt.",
+  "presets.save": "Preset speichern",
+  "presets.saved": "Preset gespeichert",
 
   "card.empty": "Keine Musik",
   "card.one": "1 Eintrag",
