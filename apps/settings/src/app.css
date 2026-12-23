@@ -17,6 +17,8 @@
   --cut: 14px;
   /* The navigation and the logo above it share this width. */
   --rail: 92px;
+  /* Tall windows show more of the view above the content. */
+  --air: clamp(34px, calc(34px + (100vh - 660px) * 0.32), 116px);
   --head: "Blinker", "Segoe UI", sans-serif;
   color-scheme: dark;
   font-family: "Bai Jamjuree", "Segoe UI", sans-serif;
