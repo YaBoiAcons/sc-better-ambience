@@ -1,5 +1,5 @@
 # Installs the built setup file, checks that the player runs, and removes everything again.
-# Made for the build server. It ends a running player and removes an installed Verse Ambience.
+# Made for the build server. It ends a running player and removes an installed Better Ambience.
 $ErrorActionPreference = 'Stop'
 
 function Assert([bool]$Condition, [string]$What) {
@@ -8,28 +8,28 @@ function Assert([bool]$Condition, [string]$What) {
 }
 
 $setup = Get-Item (Join-Path $PSScriptRoot '..\..\dist\*-setup.exe')
-$folder = Join-Path $env:LOCALAPPDATA 'Verse Ambience'
+$folder = Join-Path $env:LOCALAPPDATA 'Better Ambience'
 
 $process = Start-Process $setup -ArgumentList '/S' -PassThru -Wait
 Assert ($process.ExitCode -eq 0) 'the setup finishes'
-foreach ($file in 'verse-ambience.exe', 'verse-ambience-service.exe', 'licenses\STAR_CITIZEN_SDK_LICENSE.txt',
+foreach ($file in 'better-ambience.exe', 'better-ambience-service.exe', 'licenses\STAR_CITIZEN_SDK_LICENSE.txt',
     'licenses\THIRD_PARTY_RUST_player.html', 'licenses\THIRD_PARTY_RUST_settings.html',
     'licenses\THIRD_PARTY_JAVASCRIPT.txt') {
     Assert (Test-Path (Join-Path $folder $file)) "$file is installed"
 }
 
-$player = Start-Process (Join-Path $folder 'verse-ambience-service.exe') -PassThru
+$player = Start-Process (Join-Path $folder 'better-ambience-service.exe') -PassThru
 Start-Sleep -Seconds 3
 Assert (-not $player.HasExited) 'the player keeps running'
 Assert ($player.MainWindowHandle -eq 0) 'the player has no window'
-$pipes = [IO.Directory]::GetFiles('\\.\pipe\') | Where-Object { $_ -like '*verse-ambience-*' }
+$pipes = [IO.Directory]::GetFiles('\\.\pipe\') | Where-Object { $_ -like '*better-ambience-*' }
 Assert ([bool]$pipes) 'the player can be reached'
 
 $process = Start-Process (Join-Path $folder 'uninstall.exe') -ArgumentList '/S' -PassThru -Wait
 # The uninstaller continues as a copy of itself, so its files disappear a moment later.
 foreach ($attempt in 1..30) {
-    if (-not (Test-Path (Join-Path $folder 'verse-ambience.exe'))) { break }
+    if (-not (Test-Path (Join-Path $folder 'better-ambience.exe'))) { break }
     Start-Sleep -Seconds 1
 }
-Assert (-not (Test-Path (Join-Path $folder 'verse-ambience.exe'))) 'the uninstaller removes the app'
+Assert (-not (Test-Path (Join-Path $folder 'better-ambience.exe'))) 'the uninstaller removes the app'
 Assert ($player.WaitForExit(5000)) 'the uninstaller ends the player'

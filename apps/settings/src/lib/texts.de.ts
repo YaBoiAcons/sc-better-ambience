@@ -16,7 +16,7 @@ export const de: Record<TextKey, string> = {
   "title.missions": "Musik für\njeden Auftrag",
   "title.situations": "Musik für\njede Situation",
   "title.presets": "Fertige\nMusik-Presets",
-  "title.settings": "Verse Ambience\neinrichten",
+  "title.settings": "Better Ambience\neinrichten",
 
   "player.title": "Hintergrundplayer",
   "player.start": "Player starten",
@@ -46,28 +46,28 @@ export const de: Record<TextKey, string> = {
   "problem.unreadable_track": "„{name}“ lässt sich nicht abspielen und wurde übersprungen.",
 
   "failure.settings_unreadable":
-    "Die Einstellungsdatei ist beschädigt, deshalb wurde nichts gespeichert. Repariere oder lösche config.json in %APPDATA%\\Verse Ambience.",
+    "Die Einstellungsdatei ist beschädigt, deshalb wurde nichts gespeichert. Repariere oder lösche config.json in %APPDATA%\\Better Ambience.",
   "failure.not_saved":
     "Die Einstellungen konnten nicht gespeichert werden. Prüfe den freien Speicherplatz.",
   "failure.invalid_passphrase":
     "Das sieht nicht wie eine Passphrase aus. Kopiere sie im Spiel mit der Schaltfläche „Game Telemetry Passphrase“.",
-  "failure.service_missing": "Der Hintergrundplayer fehlt. Installiere Verse Ambience neu.",
+  "failure.service_missing": "Der Hintergrundplayer fehlt. Installiere Better Ambience neu.",
   "failure.service_not_started":
     "Der Hintergrundplayer ist nicht gestartet. Versuche es noch einmal.",
   "failure.autostart_failed": "Windows hat die Änderung abgelehnt. Versuche es noch einmal.",
   "failure.preset_unreadable":
-    "Diese Datei ist kein Preset oder stammt aus einer neueren Version von Verse Ambience.",
+    "Diese Datei ist kein Preset oder stammt aus einer neueren Version von Better Ambience.",
   "failure.preset_empty":
     "Es gibt noch nichts zum Teilen. Gib zuerst mindestens einer Szene Musik.",
   "failure.preset_not_saved":
     "Das Preset konnte dort nicht gespeichert werden. Wähle einen anderen Ordner.",
   "failure.link_not_opened": "Der Link ließ sich nicht im Browser öffnen.",
 
-  "welcome.title": "Willkommen bei Verse Ambience",
+  "welcome.title": "Willkommen bei Better Ambience",
   "welcome.step": "Schritt {step} von {steps}",
   "welcome.languageHint": "Wähle deine Sprache. Du kannst sie später in den Optionen ändern.",
   "welcome.connectHint":
-    "Das Spiel teilt Verse Ambience mit, wo du bist und was du gerade machst. Das richtest du nur einmal ein, jetzt oder später in den Optionen.",
+    "Das Spiel teilt Better Ambience mit, wo du bist und was du gerade machst. Das richtest du nur einmal ein, jetzt oder später in den Optionen.",
   "welcome.next": "Weiter",
   "welcome.back": "Zurück",
   "welcome.skip": "Vorerst überspringen",
@@ -119,7 +119,7 @@ export const de: Record<TextKey, string> = {
   "presets.content": "Songs: {songs} · Szenen: {scenes}",
   "presets.step1": "Songs besorgen",
   "presets.step1Hint":
-    "Verse Ambience enthält keine Musik und lädt keine herunter. Lege die Songs in einen Ordner, Unterordner sind erlaubt.",
+    "Better Ambience enthält keine Musik und lädt keine herunter. Lege die Songs in einen Ordner, Unterordner sind erlaubt.",
   "presets.openLink": "Playlist auf {site} öffnen",
   "presets.step2": "Ordner auswählen",
   "presets.step2Hint": "Die Songs werden an ihren Dateinamen erkannt.",
@@ -240,7 +240,7 @@ export const de: Record<TextKey, string> = {
   "settings.down": "{name} nach unten",
   "settings.privacy": "Deine Daten",
   "settings.privacyText":
-    "Alles bleibt auf diesem Computer. Verse Ambience hat keine Server, kein Konto und kein Tracking. Es liest nur die Telemetrie, die das Spiel auf deinem eigenen Computer anbietet, und steuert das Spiel nie.",
+    "Alles bleibt auf diesem Computer. Better Ambience hat keine Server, kein Konto und kein Tracking. Es liest nur die Telemetrie, die das Spiel auf deinem eigenen Computer anbietet, und steuert das Spiel nie.",
   "settings.visited": "{count} besuchte Orte sind gespeichert, ohne Datum oder Uhrzeit.",
   "settings.visitedNone": "Es sind keine besuchten Orte gespeichert.",
   "settings.visitedClear": "Besuchte Orte vergessen",

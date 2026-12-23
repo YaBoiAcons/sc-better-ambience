@@ -14,7 +14,7 @@ export const en = {
   "title.missions": "Music for\nevery contract",
   "title.situations": "Music for\nevery situation",
   "title.presets": "Ready-made\nmusic presets",
-  "title.settings": "Set up\nVerse Ambience",
+  "title.settings": "Set up\nBetter Ambience",
 
   "player.title": "Background player",
   "player.start": "Start player",
@@ -42,24 +42,24 @@ export const en = {
   "problem.unreadable_track": "“{name}” can't be played and was skipped.",
 
   "failure.settings_unreadable":
-    "The settings file is damaged, so nothing was saved. Fix or delete config.json in %APPDATA%\\Verse Ambience.",
+    "The settings file is damaged, so nothing was saved. Fix or delete config.json in %APPDATA%\\Better Ambience.",
   "failure.not_saved": "The settings couldn't be saved. Check the free disk space.",
   "failure.invalid_passphrase":
     "That doesn't look like a passphrase. Copy it in the game with the Game Telemetry Passphrase button.",
-  "failure.service_missing": "The background player is missing. Install Verse Ambience again.",
+  "failure.service_missing": "The background player is missing. Install Better Ambience again.",
   "failure.service_not_started": "The background player didn't start. Try again.",
   "failure.autostart_failed": "Windows didn't accept the change. Try again.",
   "failure.preset_unreadable":
-    "This file isn't a preset, or it was made with a newer version of Verse Ambience.",
+    "This file isn't a preset, or it was made with a newer version of Better Ambience.",
   "failure.preset_empty": "There's nothing to share yet. Give at least one scene music first.",
   "failure.preset_not_saved": "The preset couldn't be saved there. Choose another folder.",
   "failure.link_not_opened": "The link couldn't be opened in your browser.",
 
-  "welcome.title": "Welcome to Verse Ambience",
+  "welcome.title": "Welcome to Better Ambience",
   "welcome.step": "Step {step} of {steps}",
   "welcome.languageHint": "Choose your language. You can change it later in the settings.",
   "welcome.connectHint":
-    "The game tells Verse Ambience where you are and what you're doing. You set this up once, now or later in the settings.",
+    "The game tells Better Ambience where you are and what you're doing. You set this up once, now or later in the settings.",
   "welcome.next": "Next",
   "welcome.back": "Back",
   "welcome.skip": "Skip for now",
@@ -111,7 +111,7 @@ export const en = {
   "presets.content": "Songs: {songs} · Scenes: {scenes}",
   "presets.step1": "Get the songs",
   "presets.step1Hint":
-    "Verse Ambience contains no music and downloads none. Put the songs into one folder. Subfolders are fine.",
+    "Better Ambience contains no music and downloads none. Put the songs into one folder. Subfolders are fine.",
   "presets.openLink": "Open the playlist on {site}",
   "presets.step2": "Choose the folder",
   "presets.step2Hint": "The songs are recognised by their file names.",
@@ -227,7 +227,7 @@ export const en = {
   "settings.down": "Move {name} down",
   "settings.privacy": "Your data",
   "settings.privacyText":
-    "Everything stays on this computer. Verse Ambience has no servers, no account and no tracking. It only reads the telemetry that the game offers on your own computer and never controls the game.",
+    "Everything stays on this computer. Better Ambience has no servers, no account and no tracking. It only reads the telemetry that the game offers on your own computer and never controls the game.",
   "settings.visited": "{count} visited places are stored without date or time.",
   "settings.visitedNone": "No visited places are stored.",
   "settings.visitedClear": "Forget visited places",

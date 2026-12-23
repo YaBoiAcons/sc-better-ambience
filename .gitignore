@@ -30,7 +30,7 @@ user.cfg
 *.capture
 *.p4k
 # Local app data written during development
-/.verse-ambience/
+/.better-ambience/
 places.json
 passphrase.bin
 

@@ -11,7 +11,7 @@ fn main() -> io::Result<()> {
     }
     winresource::WindowsResource::new()
         .set_icon(ICON)
-        .set("FileDescription", "Verse Ambience background player")
-        .set("ProductName", "Verse Ambience")
+        .set("FileDescription", "Better Ambience background player")
+        .set("ProductName", "Better Ambience")
         .compile()
 }

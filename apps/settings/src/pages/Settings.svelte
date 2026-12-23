@@ -101,7 +101,7 @@
           />
         {:else}
           <div>
-            <h2>Verse Ambience</h2>
+            <h2>Better Ambience</h2>
             <p class="muted">{t("settings.version", { version: store.setup.version })}</p>
           </div>
           <p>{t("settings.legal")}</p>

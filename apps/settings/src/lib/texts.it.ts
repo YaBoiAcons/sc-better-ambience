@@ -18,7 +18,7 @@ export const it: Record<TextKey, string> = {
   "title.missions": "Musica per\nogni contratto",
   "title.situations": "Musica per\nogni situazione",
   "title.presets": "Preset\nmusicali",
-  "title.settings": "Configura\nVerse Ambience",
+  "title.settings": "Configura\nBetter Ambience",
 
   "player.title": "Lettore in background",
   "player.start": "Avvia il lettore",
@@ -49,27 +49,27 @@ export const it: Record<TextKey, string> = {
   "problem.unreadable_track": "Impossibile riprodurre «{name}». Il file è stato saltato.",
 
   "failure.settings_unreadable":
-    "Il file delle impostazioni è danneggiato, quindi non è stato salvato nulla. Ripara o elimina config.json in %APPDATA%\\Verse Ambience.",
+    "Il file delle impostazioni è danneggiato, quindi non è stato salvato nulla. Ripara o elimina config.json in %APPDATA%\\Better Ambience.",
   "failure.not_saved":
     "Impossibile salvare le impostazioni. Controlla lo spazio libero su disco.",
   "failure.invalid_passphrase":
     "Non sembra una passphrase. Copiala nel gioco con il pulsante «Game Telemetry Passphrase».",
   "failure.service_missing":
-    "Il lettore in background non è stato trovato. Installa di nuovo Verse Ambience.",
+    "Il lettore in background non è stato trovato. Installa di nuovo Better Ambience.",
   "failure.service_not_started": "Il lettore in background non si è avviato. Riprova.",
   "failure.autostart_failed": "Windows ha rifiutato la modifica. Riprova.",
   "failure.preset_unreadable":
-    "Questo file non è un preset oppure è stato creato con una versione più recente di Verse Ambience.",
+    "Questo file non è un preset oppure è stato creato con una versione più recente di Better Ambience.",
   "failure.preset_empty":
     "Non c'è ancora nulla da condividere. Aggiungi prima della musica ad almeno una scena.",
   "failure.preset_not_saved": "Impossibile salvare il preset qui. Scegli un'altra cartella.",
   "failure.link_not_opened": "Impossibile aprire il link nel browser.",
 
-  "welcome.title": "Ti diamo il benvenuto in Verse Ambience",
+  "welcome.title": "Ti diamo il benvenuto in Better Ambience",
   "welcome.step": "Passaggio {step} di {steps}",
   "welcome.languageHint": "Scegli la tua lingua. Potrai cambiarla più tardi nelle opzioni.",
   "welcome.connectHint":
-    "Il gioco comunica a Verse Ambience dove ti trovi e cosa stai facendo. Si configura una volta sola, ora o più tardi nelle opzioni.",
+    "Il gioco comunica a Better Ambience dove ti trovi e cosa stai facendo. Si configura una volta sola, ora o più tardi nelle opzioni.",
   "welcome.next": "Avanti",
   "welcome.back": "Indietro",
   "welcome.skip": "Salta per ora",
@@ -121,7 +121,7 @@ export const it: Record<TextKey, string> = {
   "presets.content": "Brani: {songs} · Scene: {scenes}",
   "presets.step1": "Procurati i brani",
   "presets.step1Hint":
-    "Verse Ambience non contiene musica e non ne scarica. Metti i brani in una cartella. Le sottocartelle vanno bene.",
+    "Better Ambience non contiene musica e non ne scarica. Metti i brani in una cartella. Le sottocartelle vanno bene.",
   "presets.openLink": "Apri la playlist su {site}",
   "presets.step2": "Scegli la cartella",
   "presets.step2Hint": "I brani vengono riconosciuti dal nome del file.",
@@ -244,7 +244,7 @@ export const it: Record<TextKey, string> = {
   "settings.down": "Sposta {name} in basso",
   "settings.privacy": "I tuoi dati",
   "settings.privacyText":
-    "Tutto resta su questo computer. Verse Ambience non ha server né account e non traccia nulla. Legge solo la telemetria che il gioco offre sul tuo computer e non controlla mai il gioco.",
+    "Tutto resta su questo computer. Better Ambience non ha server né account e non traccia nulla. Legge solo la telemetria che il gioco offre sul tuo computer e non controlla mai il gioco.",
   "settings.visited": "Luoghi visitati salvati, senza data né ora: {count}",
   "settings.visitedNone": "Nessun luogo visitato salvato.",
   "settings.visitedClear": "Dimentica i luoghi visitati",

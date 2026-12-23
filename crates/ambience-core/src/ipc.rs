@@ -79,10 +79,10 @@ pub enum Problem {
 
 /// The pipe name contains the user name, because all users of a computer share one namespace.
 pub fn pipe_name() -> String {
-    let suffix = std::env::var("VERSE_AMBIENCE_PIPE")
+    let suffix = std::env::var("BETTER_AMBIENCE_PIPE")
         .or_else(|_| std::env::var("USERNAME"))
         .unwrap_or_default();
-    format!(r"\\.\pipe\verse-ambience-{}", places::fold(&suffix))
+    format!(r"\\.\pipe\better-ambience-{}", places::fold(&suffix))
 }
 
 const ERROR_PIPE_BUSY: i32 = 231;

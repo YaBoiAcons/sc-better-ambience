@@ -1,4 +1,4 @@
-//! The background process of Verse Ambience.
+//! The background process of Better Ambience.
 //!
 //! It waits for the game, follows the telemetry service and plays the matching music. Everything
 //! runs on one thread; an audio thread exists only while music plays. The process never opens the
@@ -25,7 +25,7 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     };
     // The simulator stands in for the game during development.
-    let game = std::env::var("VERSE_AMBIENCE_GAME").unwrap_or_else(|_| GAME_EXECUTABLE.to_owned());
+    let game = std::env::var("BETTER_AMBIENCE_GAME").unwrap_or_else(|_| GAME_EXECUTABLE.to_owned());
     match runtime.block_on(service::run(&game)) {
         Ok(()) => ExitCode::SUCCESS,
         Err(_) => ExitCode::FAILURE,

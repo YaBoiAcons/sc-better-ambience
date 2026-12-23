@@ -1,4 +1,4 @@
-//! Plays a fake game session, so Verse Ambience can be tried without the game.
+//! Plays a fake game session, so Better Ambience can be tried without the game.
 //!
 //! ```text
 //! ambience-simulator run      # serve the session, set up a demo folder on first use
@@ -6,8 +6,8 @@
 //! ambience-simulator quit     # end the background service
 //! ```
 //!
-//! Set `VERSE_AMBIENCE_HOME` to a scratch folder before you use it, and start the service with
-//! the same variable and `VERSE_AMBIENCE_GAME=ambience-simulator.exe`.
+//! Set `BETTER_AMBIENCE_HOME` to a scratch folder before you use it, and start the service with
+//! the same variable and `BETTER_AMBIENCE_GAME=ambience-simulator.exe`.
 
 mod session;
 mod tones;

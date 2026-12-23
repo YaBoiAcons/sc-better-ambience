@@ -10,7 +10,7 @@
 
 <header data-tauri-drag-region>
   <Logo />
-  <span class="name">Verse Ambience</span>
+  <span class="name">Better Ambience</span>
   {#if !store.firstRun}
     <div class="volume">
       <Icon name="speaker" />

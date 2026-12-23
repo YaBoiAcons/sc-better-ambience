@@ -1,6 +1,6 @@
 [package]
 name = "ambience-settings"
-description = "The settings app of Verse Ambience."
+description = "The settings app of Better Ambience."
 # Development version. The release workflow sets the real one at build time.
 version = "0.1.0"
 edition = "2024"
@@ -8,7 +8,7 @@ rust-version = "1.100"
 publish = false
 
 [[bin]]
-name = "verse-ambience"
+name = "better-ambience"
 path = "src/main.rs"
 
 [build-dependencies]

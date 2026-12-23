@@ -1,4 +1,4 @@
-Verse Ambience contains the software and fonts below. They belong to their authors.
+Better Ambience contains the software and fonts below. They belong to their authors.
 
 - Star Citizen SDK (telemetry client): STAR_CITIZEN_SDK_LICENSE.txt and
   STAR_CITIZEN_SDK_NOTICE.txt. Used without changes.
