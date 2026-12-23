@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { MissionCategory, Trigger } from "../lib/api";
   import type { Store } from "../lib/store.svelte";
+  import Content from "../components/Content.svelte";
   import Empty from "../components/Empty.svelte";
   import SceneCard from "../components/SceneCard.svelte";
   import SceneRow from "../components/SceneRow.svelte";
@@ -46,7 +47,7 @@
   onselect={(id) => (tab = id)}
 />
 
-<div class="content">
+<Content {tab}>
   {#if tab === "categories"}
     <div class="columns">
       {#each categories as group (group[0])}
@@ -93,7 +94,7 @@
       {/if}
     </div>
   {/if}
-</div>
+</Content>
 
 <style>
   form {

@@ -37,6 +37,7 @@ const config: Config = {
   on_close: "tray",
   address: "127.0.0.1:2942",
   volume: 0.5,
+  muted: false,
   fade_ms: 3000,
   priority: [
     "life", "combat", "travel", "activity", "cockpit", "mission", "place", "surroundings",

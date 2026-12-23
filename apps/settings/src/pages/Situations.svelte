@@ -2,6 +2,7 @@
   import type { Trigger } from "../lib/api";
   import type { Store } from "../lib/store.svelte";
   import { hintOf, keyOf } from "../lib/triggers";
+  import Content from "../components/Content.svelte";
   import SceneCard from "../components/SceneCard.svelte";
   import SceneRow from "../components/SceneRow.svelte";
   import Tabs from "../components/Tabs.svelte";
@@ -43,7 +44,7 @@
   onselect={(id) => (tab = id)}
 />
 
-<div class="content">
+<Content {tab}>
   <div class="narrow">
     {#if tab === "action"}
       <SceneCard>
@@ -56,4 +57,4 @@
       {/each}
     </SceneCard>
   </div>
-</div>
+</Content>

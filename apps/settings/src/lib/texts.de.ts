@@ -10,6 +10,8 @@ export const de: Record<TextKey, string> = {
   "nav.settings": "Optionen",
   "window.minimize": "Minimieren",
   "volume": "Gesamtlautstärke",
+  "volume.mute": "Stummschalten",
+  "volume.unmute": "Ton einschalten",
 
   "title.places": "Musik für\njeden Ort",
   "title.missions": "Musik für\njeden Auftrag",

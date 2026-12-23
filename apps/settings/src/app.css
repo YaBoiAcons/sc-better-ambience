@@ -80,6 +80,19 @@ button {
   color: var(--bg);
 }
 
+/* Registered, so that scrolling can animate them. */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { CatalogPlace, Trigger } from "../lib/api";
   import type { Store } from "../lib/store.svelte";
+  import Content from "../components/Content.svelte";
   import Empty from "../components/Empty.svelte";
   import SceneCard from "../components/SceneCard.svelte";
   import SceneRow from "../components/SceneRow.svelte";
@@ -53,7 +54,7 @@
   onselect={ontab}
 />
 
-<div class="content">
+<Content {tab}>
   {#if system}
     <div class="columns">
       <SceneCard title={system.name} subtitle={t("place.system")}>
@@ -109,7 +110,7 @@
       {/if}
     </div>
   {/if}
-</div>
+</Content>
 
 <style>
   .field {

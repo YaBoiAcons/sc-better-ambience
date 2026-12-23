@@ -12,6 +12,8 @@ export const fr: Record<TextKey, string> = {
   "nav.settings": "Options",
   "window.minimize": "Réduire",
   "volume": "Volume principal",
+  "volume.mute": "Couper le son",
+  "volume.unmute": "Rétablir le son",
 
   "title.places": "Une musique\npar lieu",
   "title.missions": "Une musique\npar contrat",

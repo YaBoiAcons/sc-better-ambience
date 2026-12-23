@@ -2,6 +2,7 @@
   import type { Preset, PresetMatch } from "../lib/api";
   import type { Store } from "../lib/store.svelte";
   import { fileName, isWebLink } from "../lib/triggers";
+  import Content from "../components/Content.svelte";
   import Icon from "../components/Icon.svelte";
   import SceneCard from "../components/SceneCard.svelte";
   import Switch from "../components/Switch.svelte";
@@ -83,7 +84,7 @@
   onselect={(id) => (tab = id)}
 />
 
-<div class="content">
+<Content {tab}>
   <div class="narrow">
     <SceneCard>
       <div class="panel">
@@ -194,7 +195,7 @@
       </div>
     </SceneCard>
   </div>
-</div>
+</Content>
 
 <style>
   .panel {

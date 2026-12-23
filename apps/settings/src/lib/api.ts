@@ -73,6 +73,7 @@ export interface Config {
   on_close: OnClose;
   address: string;
   volume: number;
+  muted: boolean;
   fade_ms: number;
   priority: Group[];
   scenes: Scene[];

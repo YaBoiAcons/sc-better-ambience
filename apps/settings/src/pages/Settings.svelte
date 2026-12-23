@@ -3,6 +3,7 @@
   import type { Store } from "../lib/store.svelte";
   import Choices from "../components/Choices.svelte";
   import Connection from "../components/Connection.svelte";
+  import Content from "../components/Content.svelte";
   import Icon from "../components/Icon.svelte";
   import LanguageList from "../components/LanguageList.svelte";
   import SceneCard from "../components/SceneCard.svelte";
@@ -35,7 +36,7 @@
   onselect={(id) => (tab = id)}
 />
 
-<div class="content">
+<Content {tab}>
   <div class="narrow">
     <SceneCard>
       <div class="panel">
@@ -139,7 +140,7 @@
       </div>
     </SceneCard>
   </div>
-</div>
+</Content>
 
 <style>
   .panel {

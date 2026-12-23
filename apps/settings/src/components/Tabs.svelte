@@ -17,12 +17,26 @@
 
 <style>
   .tabs {
+    position: relative;
     display: flex;
     gap: 24px;
   }
+  /* One line for all tabs. It slides to the selected one. */
+  .tabs::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: anchor(left);
+    width: anchor-size(width);
+    height: 2px;
+    background: var(--text);
+    position-anchor: --selected-tab;
+    transition:
+      left 0.28s cubic-bezier(0.3, 0.7, 0.2, 1),
+      width 0.28s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
   button {
-    padding: 8px 0 10px;
-    border-bottom: 2px solid transparent;
+    padding: 8px 0 12px;
     font-family: var(--head);
     font-size: 18px;
     font-weight: 600;
@@ -32,6 +46,6 @@
     color: #cfe9ff;
   }
   [aria-selected="true"] {
-    border-color: var(--text);
+    anchor-name: --selected-tab;
   }
 </style>
