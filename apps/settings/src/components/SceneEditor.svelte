@@ -1,0 +1,266 @@
+<script lang="ts">
+  import type { MusicEntry, Trigger } from "../lib/api";
+  import type { Store } from "../lib/store.svelte";
+  import { fileName, hintOf, keyOf, labelOf } from "../lib/triggers";
+  import Icon from "./Icon.svelte";
+  import Slider from "./Slider.svelte";
+  import Switch from "./Switch.svelte";
+
+  const { store, trigger }: { store: Store; trigger: Trigger } = $props();
+  const t = $derived(store.t);
+  const scene = $derived(store.scene(trigger));
+  const previewing = $derived(
+    !!store.status?.previewing &&
+      !!store.status.scene &&
+      keyOf(store.status.scene) === keyOf(trigger),
+  );
+  let entries = $state<Record<string, MusicEntry>>({});
+
+  $effect(() => {
+    const music = $state.snapshot(scene?.music ?? []);
+    if (!music.length) return;
+    void store.api.inspect(music).then((found) => {
+      entries = { ...entries, ...Object.fromEntries(found.map((entry) => [entry.path, entry])) };
+    });
+  });
+
+  async function add(pick: Promise<string[]>): Promise<void> {
+    const picked = await pick;
+    if (!picked.length) return;
+    store.edit(trigger, (scene) => {
+      scene.music.push(...picked.filter((path) => !scene.music.includes(path)));
+    });
+  }
+
+  function isMissing(path: string): boolean {
+    return entries[path]?.tracks === 0;
+  }
+
+  function detailOf(path: string): string {
+    const entry = entries[path];
+    if (!entry) return "";
+    if (!entry.tracks) return t("editor.missing");
+    return entry.folder ? t("editor.folder", { count: entry.tracks }) : "";
+  }
+</script>
+
+<svelte:window
+  onkeydown={(event) => {
+    if (event.key === "Escape") store.editing = null;
+  }}
+/>
+
+<aside aria-label={labelOf(trigger, t)}>
+  <header>
+    <div>
+      <h2>{labelOf(trigger, t)}</h2>
+      <p class="muted">{hintOf(trigger, t)}</p>
+    </div>
+    <button class="close" aria-label={t("editor.close")} onclick={() => (store.editing = null)}>
+      <Icon name="close" />
+    </button>
+  </header>
+
+  <div class="add">
+    <button class="cut button quiet" onclick={() => add(store.api.pickFiles(t("editor.addFiles")))}>
+      <Icon name="file" />{t("editor.addFiles")}
+    </button>
+    <button class="cut button quiet" onclick={() => add(store.api.pickFolder(t("editor.addFolder")))}>
+      <Icon name="folder" />{t("editor.addFolder")}
+    </button>
+  </div>
+
+  {#if scene?.music.length}
+    <ul>
+      {#each scene.music as path (path)}
+        <li title={path}>
+          <Icon name={isMissing(path) ? "warning" : entries[path]?.folder ? "folder" : "file"} />
+          <span class="entry">
+            <span class="file">{fileName(path)}</span>
+            {#if detailOf(path)}<span class={["detail", { missing: isMissing(path) }]}>{detailOf(path)}</span>{/if}
+          </span>
+          <button
+            aria-label={t("editor.remove", { name: fileName(path) })}
+            onclick={() =>
+              store.edit(trigger, (scene) => {
+                scene.music = scene.music.filter((other) => other !== path);
+              })}
+          >
+            <Icon name="close" size={14} />
+          </button>
+        </li>
+      {/each}
+    </ul>
+
+    <div class="options">
+      <Switch
+        checked={scene.enabled}
+        label={t("editor.enabled")}
+        onchange={(enabled) => store.edit(trigger, (scene) => (scene.enabled = enabled))}
+      />
+      <Switch
+        checked={scene.shuffle}
+        label={t("editor.shuffle")}
+        onchange={(shuffle) => store.edit(trigger, (scene) => (scene.shuffle = shuffle))}
+      />
+      <div class="volume">
+        <span>{t("editor.volume")}</span>
+        <Slider
+          value={scene.volume}
+          label={t("editor.volume")}
+          onchange={(volume) => store.edit(trigger, (scene) => (scene.volume = volume))}
+        />
+        <span class="percent">{Math.round(scene.volume * 100)} %</span>
+      </div>
+    </div>
+  {:else}
+    <div class="empty">
+      <h3>{t("editor.empty")}</h3>
+      <p class="muted">{t("editor.emptyHint")}</p>
+    </div>
+  {/if}
+
+  <footer>
+    {#if previewing}
+      <button class="cut button" onclick={() => store.ask({ command: "stop_preview" })}>
+        <Icon name="stop" />{t("editor.stop")}
+      </button>
+    {:else if scene?.music.length}
+      <button class="cut button" onclick={() => store.preview(trigger)}>
+        <Icon name="play" />{t("editor.preview")}
+      </button>
+    {/if}
+    {#if trigger.kind === "mission_title"}
+      <button class="link danger" onclick={() => store.remove(trigger)}>{t("editor.deleteRule")}</button>
+    {/if}
+  </footer>
+</aside>
+
+<style>
+  aside {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 384px;
+    padding: 28px 24px 24px;
+    background: var(--panel);
+    border-left: 1px solid var(--line-strong);
+    box-shadow: -18px 0 40px #04101799;
+    animation: enter 0.16s ease-out;
+  }
+  @keyframes enter {
+    from {
+      transform: translateX(32px);
+      opacity: 0;
+    }
+  }
+  header {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  h2 {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+  }
+  .close {
+    align-self: start;
+    padding: 6px;
+    color: var(--text-2);
+  }
+  .close:hover {
+    color: var(--text);
+  }
+  .add {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  ul {
+    flex: 0 1 auto;
+    min-height: 60px;
+    overflow-y: auto;
+    list-style: none;
+    border-block: 1px solid var(--line);
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 4px 2px;
+    color: var(--text-2);
+  }
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+  li :global(svg) {
+    flex: none;
+  }
+  li button {
+    padding: 8px;
+    color: var(--text-3);
+  }
+  li button:hover {
+    color: var(--bad);
+  }
+  .entry {
+    flex: 1;
+    min-width: 0;
+  }
+  .file,
+  .detail {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .file {
+    color: var(--text);
+  }
+  .detail {
+    font-size: 12px;
+  }
+  .missing {
+    color: var(--warn);
+  }
+  .options {
+    display: grid;
+    gap: 14px;
+  }
+  .volume {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text-2);
+  }
+  .percent {
+    width: 48px;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .empty {
+    display: grid;
+    gap: 6px;
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px dashed var(--line-strong);
+    border-radius: 6px;
+  }
+  .empty h3 {
+    font-size: 18px;
+  }
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+  }
+</style>

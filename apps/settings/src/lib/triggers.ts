@@ -1,0 +1,67 @@
+import type { Config, Scene, Trigger } from "./api";
+import type { Translate } from "./i18n";
+
+/** A text that is equal for equal triggers. */
+export function keyOf(trigger: Trigger): string {
+  switch (trigger.kind) {
+    case "place":
+    case "jurisdiction":
+      return `${trigger.kind}:${trigger.place.id}:${trigger.place.name}`;
+    case "mission":
+      return `mission:${trigger.category}`;
+    case "mission_title":
+      return `mission_title:${trigger.text}`;
+    case "activity":
+      return `activity:${trigger.activity}`;
+    default:
+      return trigger.kind;
+  }
+}
+
+export function sceneOf(config: Config, trigger: Trigger): Scene | undefined {
+  const key = keyOf(trigger);
+  return config.scenes.find((scene) => keyOf(scene.trigger) === key);
+}
+
+export function newScene(trigger: Trigger): Scene {
+  return { trigger, enabled: true, music: [], shuffle: true, volume: 1 };
+}
+
+export function labelOf(trigger: Trigger, t: Translate): string {
+  switch (trigger.kind) {
+    case "place":
+      return trigger.place.name;
+    case "jurisdiction":
+      return trigger.place.name;
+    case "mission":
+      return t(`mission.${trigger.category}`);
+    case "mission_title":
+      return `“${trigger.text}”`;
+    case "activity":
+      return t(`activity.${trigger.activity}`);
+    default:
+      return t(`situation.${trigger.kind}`);
+  }
+}
+
+/** The explanation below the name, if there is one. */
+export function hintOf(trigger: Trigger, t: Translate): string {
+  switch (trigger.kind) {
+    case "place":
+      return t("hint.place");
+    case "jurisdiction":
+      return t("hint.jurisdiction");
+    case "mission":
+      return t("hint.mission");
+    case "mission_title":
+      return t("hint.mission_title");
+    case "activity":
+      return t("hint.activity");
+    default:
+      return t(`hint.${trigger.kind}`);
+  }
+}
+
+export function fileName(path: string): string {
+  return path.split(/[\\/]/).filter(Boolean).at(-1) ?? path;
+}
