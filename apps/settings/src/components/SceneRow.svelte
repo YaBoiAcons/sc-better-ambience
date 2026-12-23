@@ -26,7 +26,7 @@
 >
   <span class="name">
     <span class="title">
-      {label ?? labelOf(trigger, t)}{#if note}<span class="note">{note}</span>{/if}
+      {label ?? labelOf(trigger, t)}{#if note}{" "}<span class="note">{note}</span>{/if}
     </span>
     {#if detail}<span class="detail">{detail}</span>{/if}
   </span>
@@ -85,7 +85,7 @@
     font-weight: 600;
   }
   .note {
-    margin-left: 8px;
+    margin-left: 4px;
     font-weight: 400;
   }
   .note,
