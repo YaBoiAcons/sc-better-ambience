@@ -1,0 +1,66 @@
+# --- Build output ---------------------------------------------------------
+/target/
+/dist/
+**/node_modules/
+/apps/settings/dist/
+/apps/settings/src-tauri/target/
+/apps/settings/src-tauri/gen/
+/apps/settings/src-tauri/binaries/
+*.tsbuildinfo
+*.pdb
+*.exe
+*.msi
+*.zip
+
+# --- Generated during packaging -------------------------------------------
+/licenses/THIRD_PARTY_*
+
+# --- User data: never belongs in the repository ---------------------------
+# Music
+*.mp3
+*.flac
+*.ogg
+*.wav
+*.m4a
+*.aac
+# Star Citizen files and telemetry recordings
+Game.log
+Game Build*.log
+user.cfg
+*.capture
+*.p4k
+# Local app data written during development
+/.verse-ambience/
+places.json
+passphrase.bin
+
+# --- Secrets --------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+
+# --- Local notes and tooling ----------------------------------------------
+*.local
+*.local.*
+/internal/
+/notes/
+/plans/
+/.claude/
+CLAUDE.md
+AGENTS.md
+
+# --- Logs -----------------------------------------------------------------
+*.log
+
+# --- Editors and operating systems ----------------------------------------
+.vscode/
+.idea/
+*.swp
+*.user
+Thumbs.db
+desktop.ini
+.DS_Store
