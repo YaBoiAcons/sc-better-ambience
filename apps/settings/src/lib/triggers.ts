@@ -24,7 +24,14 @@ export function sceneOf(config: Config, trigger: Trigger): Scene | undefined {
 }
 
 export function newScene(trigger: Trigger): Scene {
-  return { trigger, enabled: true, music: [], shuffle: true, volume: 1 };
+  // The same default as `Scene::is_combat_only` on the Rust side.
+  const combat_only =
+    trigger.kind === "mission" && ["bounty", "combat"].includes(trigger.category);
+  return { trigger, enabled: true, music: [], shuffle: true, volume: 1, combat_only };
+}
+
+export function isContract(trigger: Trigger): boolean {
+  return ["mission", "mission_title", "any_mission"].includes(trigger.kind);
 }
 
 export function labelOf(trigger: Trigger, t: Translate): string {

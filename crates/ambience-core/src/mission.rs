@@ -3,6 +3,8 @@
 //! The game sends the title and the current objective of the tracked contract, but no category.
 //! The texts are matched against keywords instead. A title counts more than an objective, because
 //! objectives of any contract can mention travel, packages or hostiles.
+//!
+//! The objective also tells when a contract turns into a fight.
 
 use serde::{Deserialize, Serialize};
 
@@ -179,6 +181,54 @@ pub fn classify(title: &str, objective: &str) -> MissionCategory {
     best.0
 }
 
+/// Beginnings of words that ask for a fight, in English, German, French, Spanish and Italian.
+#[rustfmt::skip]
+const FIGHT: &[&str] = &[
+    "neutrali", "elimin", "defeat", "defend", "protect", "kill",
+    "beseitig", "besieg", "verteidig", "schutz", "schütz", "beschütz", "töte",
+    "élimin", "vaincre", "vainque", "défend", "protég", "protèg", "tuer", "tuez",
+    "derrot", "defiend", "proteg", "protej", "mata",
+    "sconfigg", "difend", "uccid",
+];
+
+/// Beginnings of words that ask for a fight only together with one of [`ENEMIES`].
+#[rustfmt::skip]
+const CLEAR: &[&str] = &[
+    "clear", "destroy", "surviv", "engage", "remain", "left",
+    "säuber", "räum", "zerstör", "vernicht", "überleb", "verbleib", "übrig",
+    "nettoy", "débarrass", "détrui", "restant",
+    "limpi", "despej", "destru", "sobreviv",
+    "cancell", "ripuli", "distrugg", "sopravviv", "rimanent", "rimast",
+];
+
+#[rustfmt::skip]
+const ENEMIES: &[&str] = &[
+    "hostile", "enem", "attacker", "ambush", "pirate", "outlaw", "target",
+    "feind", "gegner", "angreifer", "hinterhalt", "pirat", "ziel",
+    "ennemi", "assaillant", "embuscade", "cible",
+    "hostil", "atacante", "emboscada", "objetivo",
+    "ostil", "nemic", "aggressor", "imboscata", "bersagli",
+];
+
+/// Whether an objective asks the player to fight, such as "Neutralize Target".
+///
+/// The word that asks for it comes first, or last in German ("Ziel neutralisieren"). Anywhere
+/// else it only describes the way there: "Locate criminals and neutralize any encountered".
+pub fn is_fight(objective: &str) -> bool {
+    const LABELS: &[&str] = &["optional", "optionnel", "opcional", "opzionale", "facoltativo"];
+    let objective = searchable(objective);
+    // The end may be a counter, as in "Hostiles Remaining: 3".
+    let words: Vec<&str> = objective
+        .trim_end_matches(|c: char| c.is_numeric() || c == ' ')
+        .split_whitespace()
+        .skip_while(|word| LABELS.contains(word))
+        .collect();
+    let any = |word: &str, starts: &[&str]| starts.iter().any(|start| word.starts_with(start));
+    let (Some(first), Some(last)) = (words.first(), words.last()) else { return false };
+    let asks_for = |starts| any(first, starts) || any(last, starts);
+    asks_for(FIGHT) || (asks_for(CLEAR) && words.iter().any(|word| any(word, ENEMIES)))
+}
+
 /// Lower case with every separator as a space and a space at both ends.
 fn searchable(text: &str) -> String {
     let mut out = String::with_capacity(text.len() + 2);
@@ -241,6 +291,47 @@ mod tests {
     #[test]
     fn the_objective_decides_when_the_title_says_nothing() {
         assert_eq!(classify("A Favour", "Defeat hostile ships"), MissionCategory::Combat);
+    }
+
+    #[test]
+    fn fights_are_told_from_the_way_there() {
+        for fight in [
+            "Neutralize Target",
+            "Neutralize Example Name",
+            "Defeat Hostile Ships",
+            "Eliminate the Ambushers",
+            "Protect the Ship",
+            "Defend Site",
+            "Clear ArcCorp Security Post 033 of All Hostiles",
+            "Hostiles Remaining: 5",
+            "OPTIONAL: Neutralize Ace Pilot Before They Escape",
+            "Ziel neutralisieren",
+            "Verteidige die Tranquility",
+            "Éliminer les hostiles",
+            "Ennemis restants : 4",
+            "Neutraliza el objetivo",
+            "Difendi il sito",
+            "Unità ostili rimanenti: 3/5",
+        ] {
+            assert!(is_fight(fight), "{fight}");
+        }
+        for calm in [
+            "",
+            "Go to an asteroid mining base to find the Target.",
+            "Scan for all targets",
+            "Prepare to Engage Targets",
+            "Locate CrimeStat rated criminals and neutralize any encountered. Criminals part of \
+             paid contract work do not qualify.",
+            "Patrol the designated area to clear it of any hostiles.",
+            "Exterminate Kopion on Hurston",
+            "Destroy Server Racks",
+            "Deliver 3/5 SCU of Processed Food to Pyro System",
+            "Localiser la cible",
+            "Ir a la zona de patrulla",
+            "Raggiungi il bersaglio",
+        ] {
+            assert!(!is_fight(calm), "{calm}");
+        }
     }
 
     #[test]

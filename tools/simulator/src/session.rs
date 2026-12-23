@@ -4,7 +4,7 @@ use std::time::Duration;
 
 use sc_telemetry_proto::v1::{
     ActorContract, ActorFrame, ActorLocation, ActorLocomotionState, ActorOperatorMode, ActorState,
-    ContractDetails, GameFrame, GameState, LocationName, QuantumTravelState,
+    ContractDetails, ContractObjective, GameFrame, GameState, LocationName, QuantumTravelState,
     TelemetryStreamResponse, VehicleAnnunciator, VehicleFlight, VehicleFlightInstruments,
     VehicleFrame, VehicleQuantumTravel, VehicleState, vehicle_annunciator::AnnunciatorState,
 };
@@ -44,17 +44,8 @@ pub fn steps() -> Vec<Step> {
             state(&mut frame).operator_mode = Some(ActorOperatorMode::Mining.into());
             frame
         }),
-        step("hauling contract", {
-            let mut frame = flying(DEEP_SPACE, |_| {});
-            state(&mut frame).tracked_contract = Some(ActorContract {
-                revision: 1,
-                details: Some(ContractDetails {
-                    title: "Small Cargo Haul".into(),
-                    ..Default::default()
-                }),
-            });
-            frame
-        }),
+        step("bounty, on the way", hunting(1, "Go to a wreck site to find the Target.", 0)),
+        step("bounty, target found", hunting(2, "Neutralize Target", 1)),
         step(
             "under attack",
             flying(DEEP_SPACE, |vehicle| {
@@ -101,6 +92,21 @@ fn flying(
     let mut vehicle = VehicleState::default();
     change(&mut vehicle);
     frame.vehicle = Some(VehicleFrame { state: Some(vehicle) });
+    frame
+}
+
+fn hunting(revision: u32, objective: &str, objectives_completed: u32) -> TelemetryStreamResponse {
+    let mut frame = flying(DEEP_SPACE, |_| {});
+    state(&mut frame).tracked_contract = Some(ActorContract {
+        revision,
+        details: Some(ContractDetails {
+            title: "Bounty: Example Name".into(),
+            current_objective: Some(ContractObjective { text: objective.into() }),
+            objectives_completed,
+            objectives_total: objectives_completed + 1,
+            ..Default::default()
+        }),
+    });
     frame
 }
 

@@ -120,11 +120,29 @@ pub struct Scene {
     /// 0.0 to 1.0, multiplied with the master volume.
     #[serde(default = "full_volume")]
     pub volume: f32,
+    /// Contract music that waits for the fight. Not set means the default of the trigger.
+    #[serde(default)]
+    pub combat_only: Option<bool>,
 }
 
 impl Scene {
     pub fn new(trigger: Trigger, music: Vec<PathBuf>) -> Self {
-        Self { trigger, enabled: true, music, shuffle: true, volume: 1.0 }
+        Self { trigger, enabled: true, music, shuffle: true, volume: 1.0, combat_only: None }
+    }
+
+    /// Whether the scene plays only during a fight. Contracts that are about fighting do so by
+    /// default, because their music would otherwise start on the way there.
+    pub fn is_combat_only(&self) -> bool {
+        let fight = matches!(
+            self.trigger,
+            Trigger::Mission { category: MissionCategory::Bounty | MissionCategory::Combat }
+        );
+        self.trigger.group() == Some(Group::Mission) && self.combat_only.unwrap_or(fight)
+    }
+
+    /// The group whose priority applies to this scene.
+    pub fn group(&self) -> Option<Group> {
+        if self.is_combat_only() { Some(Group::Combat) } else { self.trigger.group() }
     }
 
     pub fn is_playable(&self) -> bool {
@@ -210,6 +228,7 @@ impl Config {
         let mut seen = HashSet::new();
         self.scenes.retain_mut(|scene| {
             scene.volume = unit(scene.volume);
+            scene.combat_only = Some(scene.is_combat_only());
             let usable = match &scene.trigger {
                 Trigger::MissionTitle { text } => !text.trim().is_empty(),
                 Trigger::Place { place } | Trigger::Jurisdiction { place } => {
@@ -299,6 +318,27 @@ mod tests {
         };
         let text = serde_json::to_string(&config).expect("serialises");
         assert_eq!(serde_json::from_str::<Config>(&text).expect("parses"), config);
+    }
+
+    #[test]
+    fn only_contracts_can_wait_for_the_fight() {
+        let mission = |category| Trigger::Mission { category };
+        let scene = |trigger, combat_only| Scene { combat_only, ..Scene::new(trigger, vec![]) };
+        let mut config = Config {
+            scenes: vec![
+                scene(mission(MissionCategory::Bounty), None),
+                scene(mission(MissionCategory::Combat), Some(false)),
+                scene(mission(MissionCategory::Hauling), None),
+                scene(Trigger::AnyMission, Some(true)),
+                scene(Trigger::Cockpit, Some(true)),
+            ],
+            ..Config::default()
+        };
+        config.normalize();
+        let stored: Vec<_> = config.scenes.iter().map(|scene| scene.combat_only).collect();
+        assert_eq!(stored, [true, false, false, true, false].map(Some));
+        assert_eq!(config.scenes[0].group(), Some(Group::Combat));
+        assert_eq!(config.scenes[1].group(), Some(Group::Mission));
     }
 
     #[test]

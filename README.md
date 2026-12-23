@@ -40,7 +40,8 @@ Switch on **Start with Windows and wait for the game** if you never want to thin
 
 - Verse Ambience plays music files that you have on your computer: MP3, FLAC, OGG, WAV, M4A and AAC. It doesn't contain any music. Spotify, Apple Music and other streaming services don't work, and neither do copy-protected files.
 - The game doesn't say what kind of contract you have. Verse Ambience guesses it from the English or German title and description. If it's wrong, create a rule for the title.
-- Combat music starts when you shoot, get hit or get a missile warning. An enemy who is only close by isn't noticed.
+- Combat music starts when you shoot, get hit or get a missile warning. It also starts when you have arrived and your contract tells you to fight, for example "Neutralize Target". An enemy who is only close by isn't noticed.
+- Music for bounty and combat contracts waits for that moment, so you hear your cockpit radio or the music of the place on the way there. You can turn this off for each contract type.
 - New places in the game may be missing from the list at first. Visit them once and they appear under **Visited**.
 - After big game updates, it can take a new version of Verse Ambience until everything works again.
 

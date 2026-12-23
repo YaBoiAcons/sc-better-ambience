@@ -40,7 +40,8 @@ Schalte **Mit Windows starten und auf das Spiel warten** ein, wenn du nie wieder
 
 - Verse Ambience spielt Musikdateien ab, die auf deinem Computer liegen: MP3, FLAC, OGG, WAV, M4A und AAC. Es enthält selbst keine Musik. Spotify, Apple Music und andere Streamingdienste funktionieren nicht, kopiergeschützte Dateien auch nicht.
 - Das Spiel verrät nicht, welche Art von Auftrag du hast. Verse Ambience errät sie aus dem deutschen oder englischen Titel und der Beschreibung. Liegt es falsch, lege eine Regel für den Titel an.
-- Kampfmusik beginnt, wenn du schießt, getroffen wirst oder eine Raketenwarnung bekommst. Ein Gegner, der nur in der Nähe ist, wird nicht bemerkt.
+- Kampfmusik beginnt, wenn du schießt, getroffen wirst oder eine Raketenwarnung bekommst. Sie beginnt auch, wenn du angekommen bist und dein Auftrag einen Kampf verlangt, zum Beispiel „Neutralize Target“. Ein Gegner, der nur in der Nähe ist, wird nicht bemerkt.
+- Die Musik für Kopfgeld- und Kampfaufträge wartet auf diesen Moment. Auf dem Weg dorthin hörst du dein Cockpit-Radio oder die Musik des Ortes. Du kannst das für jede Auftragsart abschalten.
 - Neue Orte im Spiel fehlen anfangs vielleicht in der Liste. Besuche sie einmal, dann stehen sie unter **Besucht**.
 - Nach großen Spiel-Updates kann es eine neue Version von Verse Ambience brauchen, bis alles wieder funktioniert.
 

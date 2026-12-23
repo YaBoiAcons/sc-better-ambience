@@ -88,6 +88,7 @@ export const en = {
   "card.many": "{count} entries",
   "card.off": "Switched off",
   "card.playing": "Playing",
+  "card.combatOnly": "in combat",
 
   "editor.close": "Close",
   "editor.music": "Music",
@@ -100,6 +101,9 @@ export const en = {
   "editor.missing": "Not found or nothing to play",
   "editor.enabled": "Scene is active",
   "editor.shuffle": "Shuffle",
+  "editor.combatOnly": "Wait for the fight",
+  "editor.combatOnlyHint":
+    "The music starts when your objective is to fight or when shots are fired. On the way there, your other music plays.",
   "editor.volume": "Volume",
   "editor.preview": "Preview",
   "editor.stop": "Stop",
@@ -142,7 +146,7 @@ export const en = {
   "hint.activity": "While your seat is in this mode",
   "hint.dead": "From your death until you wake up",
   "hint.downed": "While you're down and wait for help",
-  "hint.combat": "While you shoot, get hit or get a missile warning",
+  "hint.combat": "Shots, hits, missile warnings, or a contract whose objective is to fight",
   "hint.quantum_travel": "From departure to arrival",
   "hint.cockpit": "While you sit at the controls or at a crew station",
   "hint.any_mission": "Contracts whose type has no music of its own",

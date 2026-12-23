@@ -1,6 +1,7 @@
 /** Made-up data for `npm run dev` in a normal browser. It is not part of the app. */
 
 import type { Api, CatalogPlace, Config, Place, Status, Trigger } from "./api";
+import { newScene } from "./triggers";
 
 const place = (name: string): Trigger => ({ kind: "place", place: { id: "", name } });
 const music = (...names: string[]) => names.map((name) => `C:\\Music\\${name}`);
@@ -41,10 +42,9 @@ const config: Config = {
     [place("Crusader"), music("Gas Giant.ogg")] as const,
     [{ kind: "cockpit" } as Trigger, music("Long Haul Radio")] as const,
     [{ kind: "combat" } as Trigger, music("Battle", "Boss.mp3", "missing.mp3")] as const,
+    [{ kind: "mission", category: "bounty" } as Trigger, music("Hunter.mp3")] as const,
     [{ kind: "mission", category: "mining" } as Trigger, music("Drill.mp3")] as const,
-  ].map(([trigger, files]) => ({
-    trigger, enabled: true, music: files, shuffle: true, volume: 1,
-  })),
+  ].map(([trigger, files]) => ({ ...newScene(trigger), music: files })),
 };
 
 export function demo(): Api {

@@ -94,6 +94,7 @@ export const de: Record<TextKey, string> = {
   "card.many": "{count} Einträge",
   "card.off": "Ausgeschaltet",
   "card.playing": "Läuft",
+  "card.combatOnly": "im Kampf",
 
   "editor.close": "Schließen",
   "editor.music": "Musik",
@@ -106,6 +107,9 @@ export const de: Record<TextKey, string> = {
   "editor.missing": "Nicht gefunden oder nichts abspielbar",
   "editor.enabled": "Szene ist aktiv",
   "editor.shuffle": "Zufällige Reihenfolge",
+  "editor.combatOnly": "Erst ab dem Kampf",
+  "editor.combatOnlyHint":
+    "Die Musik beginnt, wenn dein Ziel ein Kampf ist oder Schüsse fallen. Auf dem Weg dorthin läuft deine andere Musik.",
   "editor.volume": "Lautstärke",
   "editor.preview": "Vorschau",
   "editor.stop": "Stopp",
@@ -148,7 +152,7 @@ export const de: Record<TextKey, string> = {
   "hint.activity": "Solange dein Sitz in diesem Modus ist",
   "hint.dead": "Vom Tod bis zum Aufwachen",
   "hint.downed": "Solange du am Boden liegst und auf Hilfe wartest",
-  "hint.combat": "Wenn du schießt, getroffen wirst oder eine Raketenwarnung hast",
+  "hint.combat": "Schüsse, Treffer, Raketenwarnungen oder ein Auftrag, dessen Ziel ein Kampf ist",
   "hint.quantum_travel": "Vom Abflug bis zur Ankunft",
   "hint.cockpit": "Solange du am Steuer oder auf einem Crewplatz sitzt",
   "hint.any_mission": "Aufträge, deren Art keine eigene Musik hat",

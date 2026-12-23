@@ -77,9 +77,13 @@ impl Tracker {
     fn read_mission(&self) -> Option<Mission> {
         let details = self.contract.current()?.details.as_deref()?;
         let objective = details.current_objective.as_ref().map_or("", |o| o.text.as_str());
+        // Some contracts show "Neutralize Target" from the start, next to the way there. The fight
+        // begins when that first part is done.
+        let arrived = details.objectives_completed > 0 || details.objectives_total <= 1;
         Some(Mission {
             title: details.title.clone(),
             category: mission::classify(&details.title, objective),
+            fight: arrived && mission::is_fight(objective),
         })
     }
 
@@ -199,8 +203,9 @@ mod tests {
     use super::*;
     use ambience_core::mission::MissionCategory;
     use sc_telemetry_proto::v1::{
-        ActorContract, ActorLocation, ActorState, ActorVitals, ContractDetails, EventsFrame,
-        ForceFeedbackFrame, GameEvent, GameFrame, Gauge, VehicleAnnunciator, VehicleFrame,
+        ActorContract, ActorLocation, ActorState, ActorVitals, ContractDetails, ContractObjective,
+        EventsFrame, ForceFeedbackFrame, GameEvent, GameFrame, Gauge, VehicleAnnunciator,
+        VehicleFrame,
     };
 
     fn frame() -> TelemetryStreamResponse {
@@ -328,6 +333,31 @@ mod tests {
         assert_eq!(tracker.absorb(with_event(GameEventType::ActorDead), now).life, Life::Dead);
         assert_eq!(tracker.absorb(with_health(1.0), now).life, Life::Dead);
         assert_eq!(tracker.absorb(with_event(GameEventType::ActorRespawn), now).life, Life::Alive);
+    }
+
+    #[test]
+    fn a_contract_turns_into_a_fight_on_arrival() {
+        let fight = |objective: &str, objectives_completed, objectives_total| {
+            let mut input = frame();
+            actor(&mut input).tracked_contract = Some(ActorContract {
+                revision: 1,
+                details: Some(ContractDetails {
+                    title: "Neutralize UEE Threat".into(),
+                    current_objective: Some(ContractObjective { text: objective.into() }),
+                    objectives_completed,
+                    objectives_total,
+                    ..Default::default()
+                }),
+            });
+            let snapshot = Tracker::default().absorb(input, Instant::now());
+            snapshot.mission.expect("is tracked").fight
+        };
+        assert!(!fight("Go to an asteroid mining base to find the Target.", 0, 1));
+        assert!(!fight("Neutralize Target", 0, 2));
+        assert!(fight("Neutralize Target", 1, 2));
+        assert!(fight("Neutralize Target", 1, 3));
+        assert!(fight("Protect the Ship", 0, 1));
+        assert!(!fight("Return to Asteroid Mining Base", 1, 2));
     }
 
     #[test]
