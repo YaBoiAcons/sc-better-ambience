@@ -18,6 +18,7 @@ Star Citizen's music often stays silent or doesn't fit the moment. Verse Ambienc
 - **Your order:** if several things happen at once, you decide what matters most. For example, combat music goes before city music.
 - **Smooth changes:** songs fade into each other, and a song continues where it stopped when you come back.
 - **Light:** the player runs quietly in the background and uses only a few megabytes of memory. You can close the window at any time and the music goes on.
+- **Five languages:** English, German, French, Spanish and Italian.
 
 ## Install
 
@@ -50,7 +51,7 @@ You can share your own music set in the same way: open **Presets > Share your ow
 ## Good to know
 
 - Verse Ambience plays music files that you have on your computer: MP3, FLAC, OGG, WAV, M4A and AAC. It doesn't contain any music. Spotify, Apple Music and other streaming services don't work, and neither do copy-protected files.
-- The game doesn't say what kind of contract you have. Verse Ambience guesses it from the English or German title and description. If it's wrong, create a rule for the title.
+- The game doesn't say what kind of contract you have. Verse Ambience guesses it from the title and the current objective. This also works if you play with a German, French, Spanish or Italian community translation. If the guess is wrong, create a rule for the title.
 - Combat music starts when you shoot, get hit or get a missile warning. It also starts when you have arrived and your contract tells you to fight, for example "Neutralize Target". An enemy who is only close by isn't noticed.
 - Music for bounty and combat contracts waits for that moment, so you hear your cockpit radio or the music of the place on the way there. You can turn this off for each contract type.
 - New places in the game may be missing from the list at first. Visit them once and they appear under **Visited**.

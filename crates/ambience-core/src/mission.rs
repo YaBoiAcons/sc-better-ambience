@@ -27,143 +27,90 @@ pub enum MissionCategory {
 const TITLE_WEIGHT: usize = 3;
 const OBJECTIVE_WEIGHT: usize = 1;
 
-/// Keywords in lower case, English and German. On a tie the earlier category wins, so the more
-/// intense one comes first. A trailing or leading space makes a keyword match whole words only.
+/// Keywords in lower case, one line per language: English, German, French, Spanish, Italian. A
+/// word that several languages share stands only once. On a tie the earlier category wins, so the
+/// more intense one comes first. A space makes a keyword start or end with a whole word.
+#[rustfmt::skip]
 const KEYWORDS: &[(MissionCategory, &[&str])] = &[
-    (
-        MissionCategory::Bounty,
-        &[
-            "bounty",
-            "track down",
-            "put a stop to",
-            "cease and desist",
-            "gang leader",
-            "most wanted",
-            "kill target",
-            "kopfgeld",
-            "gesucht",
-            "zielperson",
-        ],
-    ),
-    (
-        MissionCategory::Combat,
-        &[
-            "hostile",
-            "reprisal",
-            "retake",
-            "eliminate",
-            "neutralize",
-            "neutralise",
-            "threat",
-            "attack",
-            "gauntlet",
-            "strike group",
-            "defend",
-            "security sweep",
-            "patrol",
-            "ambush",
-            "call to arms",
-            "criminal",
-            "establishing security",
-            "support ship",
-            "raid",
-            "assault",
-            "hijack",
-            "destroy",
-            "pirate",
-            "nine tails",
-            "combat",
-            "mercenary",
-            "feind",
-            "angriff",
-            "verteidig",
-            "eliminier",
-            "ausschalten",
-            "bedrohung",
-            "patrouille",
-            "überfall",
-            "kampf",
-            "söldner",
-            "pirat",
-        ],
-    ),
-    (
-        MissionCategory::Rescue,
-        &[
-            "distress",
-            "rescue",
-            "medical",
-            "evacuat",
-            "search and rescue",
-            "rettung",
-            "notruf",
-            "in not",
-            "evakuier",
-            "medizin",
-        ],
-    ),
-    (
-        MissionCategory::Salvage,
-        &["salvage", "wreck", "scrap", "ucm order", "derelict", "bergung", "wrack", "schrott"],
-    ),
-    (
-        MissionCategory::Mining,
-        &[
-            "mining",
-            "mine ",
-            "miner",
-            " ore ",
-            "mineral",
-            "refined",
-            "quantanium",
-            "harvest",
-            "bergbau",
-            "abbau",
-            " erz",
-            "raffinier",
-            "schürf",
-        ],
-    ),
-    (
-        MissionCategory::Racing,
-        &["racing", " race ", "time trial", "checkpoint run", "rennen", "zeitfahren"],
-    ),
-    (
-        MissionCategory::Delivery,
-        &["delivery", "deliver", "courier", "package", "parcel", "liefer", "paket", "kurier"],
-    ),
-    (
-        MissionCategory::Hauling,
-        &[
-            "haul",
-            "cargo",
-            "freight",
-            "supply",
-            "supplies",
-            "shipment",
-            "fracht",
-            "transport",
-            "ladung",
-            "versorgung",
-        ],
-    ),
-    (
-        MissionCategory::Investigation,
-        &[
-            "investigat",
-            "missing",
-            "locate",
-            "intel",
-            "data",
-            "dossier",
-            "search for",
-            "ermittl",
-            "vermisst",
-            "untersuch",
-            "daten",
-            "aufspüren",
-        ],
-    ),
+    (MissionCategory::Bounty, &[
+        "bounty", "track down", "put a stop to", "cease and desist", "gang leader", "most wanted",
+        "kill target", " wanted by ",
+        "kopfgeld", "zielperson",
+        " prime ", " primes ", " traque",
+        "recompensa", " se busca por ", "rastrea a",
+        " taglia ", " taglie ",
+    ]),
+    (MissionCategory::Combat, &[
+        "hostile", "reprisal", "retake", "eliminat", "neutrali", "threat", "attack", "gauntlet",
+        "strike group", "defend", "security sweep", "patrol", "ambush", "call to arms",
+        "criminal", "establishing security", "support ship", "raid", "assault", "hijack",
+        "destroy", "pirate", "nine tails", "combat", "mercenary",
+        "feind", "angriff", "verteidig", "eliminier", "ausschalten", "bedrohung", "patrouill",
+        "überfall", "kampf", "söldner", " pirat ",
+        "ennemi", "attaqu", "défend", "défense", "élimin", " eliminer", " eliminez", "menace",
+        "embuscade", "assaut", "détrui", "criminel", "mercenaire",
+        "hostil", "enemig", " ataque", " atac", "defiend", "defend", "defensa", " elimina ",
+        " eliminar ", "amenaza", "patrulla", "emboscada", "asalto", "destru", "mercenari",
+        " pirata ", " piratas ",
+        " ostil", "nemic", "attacc", "difend", "difes", "minacci", "pattugli", "imboscata",
+        "assalto", "distrugg", " pirati ",
+    ]),
+    (MissionCategory::Rescue, &[
+        "distress", "rescue", "medical", "evacuat", "search and rescue",
+        "rettung", "notruf", " in not ", "evakuier", "medizin",
+        "détresse", "secours", "sauvetage", "médic", "évacu",
+        "rescate", "rescat", "socorro", "auxilio", " apuros ", "evacua",
+        "soccors", "salvataggio", " medic", " difficoltà ",
+    ]),
+    (MissionCategory::Salvage, &[
+        "salvage", "wreck", "scrap", "ucm order", "derelict",
+        "bergung", "wrack", "schrott",
+        "recyclage", "recycleur", "épave", "ferraille",
+        "reciclad", "reciclaje", "chatarra", " pecio",
+        "relitt", "rottam", "recuperator",
+    ]),
+    (MissionCategory::Mining, &[
+        "mining", " mine ", " miner", " ore ", "mineral", "refined", "quantanium", "harvest",
+        "bergbau", "abbau", " erz", "raffinier", "schürf",
+        "minage", " minier", "raffiné", "récolte",
+        "minería", " refinad", "extracción", "cosecha",
+        "estrazion", " raffinat",
+    ]),
+    (MissionCategory::Racing, &[
+        "racing", " race ", "time trial", "checkpoint run",
+        "rennen", "zeitfahren",
+        " course de ", " de course ", " la course ", " courses ", "contre la montre",
+        " carrera ", " carreras ", "contrarreloj",
+        " gara ", " gare ", " corsa ", " corse ",
+    ]),
+    (MissionCategory::Delivery, &[
+        "deliver", "courier", "package", "parcel",
+        "liefer", "paket", "kurier",
+        "livraison", " livrer ", " livrez ", " colis ", "coursier",
+        "entrega", "paquete", "mensajer",
+        "consegn", " pacco ", " pacchi ", "corriere",
+    ]),
+    (MissionCategory::Hauling, &[
+        "haul", "cargo", "freight", "supply", "supplies", "shipment",
+        "fracht", "transport", "ladung", "versorgung",
+        " fret ", "cargaison", "marchandise", "approvisionnement", "ravitaillement",
+        " carga ", " cargas ", "cargamento", "suministro", "abastec", "mercancía", " envío",
+        " carico ", " carichi ", "trasport", "fornitur", "riforniment", "spedizion", " merce ",
+        " merci ",
+    ]),
+    (MissionCategory::Investigation, &[
+        "investigat", "missing", "locate", " intel ", " data ", "dossier", "search for",
+        "ermittl", "vermisst", "untersuch", "daten", "aufspüren",
+        "enquêt", " disparu", " localis", " données ", "renseignement",
+        " investiga", "desaparecid", " localiza", " datos ",
+        " indag", " scompars", " mancante ", " dati ", "rintracci", "localizz",
+    ]),
+    // Words with several meanings. They only count if nothing above fits as well: "cargo pilot
+    // wanted" is no bounty, and "recupero" stands for salvage as well as for picking things up.
+    (MissionCategory::Bounty, &[
+        " wanted ", " gesucht ", " recherché ", " se busca ", " ricercato ",
+    ]),
+    (MissionCategory::Salvage, &[" recupero "]),
 ];
 
 /// Returns the category whose keywords fit best, or [`MissionCategory::Other`].
@@ -280,6 +227,34 @@ mod tests {
         assert_eq!(classify("Kopfgeld: Beispielname", ""), MissionCategory::Bounty);
         assert_eq!(classify("Frachttransport nach Area18", ""), MissionCategory::Hauling);
         assert_eq!(classify("Bergung eines Wracks", ""), MissionCategory::Salvage);
+    }
+
+    #[test]
+    fn french_spanish_and_italian_titles_are_recognised() {
+        use MissionCategory::*;
+        for (title, expected) in [
+            ("Prime certifiée : Nom d'exemple", Bounty),
+            ("Éliminer un problème", Combat),
+            ("Droits de recyclage", Salvage),
+            ("Besoin de transporter une cargaison moyenne", Hauling),
+            ("Se busca: Nombre de ejemplo", Bounty),
+            ("Entrega de carga", Delivery),
+            ("Se necesita piloto de carga independiente", Hauling),
+            ("Asistencia médica", Rescue),
+            ("Ricercato: Nome di esempio", Bounty),
+            ("Lavoro di recupero: piccolo", Salvage),
+            ("Recupero carico a basso rischio", Hauling),
+            ("Sbandata", Other),
+        ] {
+            assert_eq!(classify(title, ""), expected, "{title}");
+        }
+    }
+
+    #[test]
+    fn words_with_several_meanings_give_way() {
+        assert_eq!(classify("Unabhängiger Frachtpilot gesucht", ""), MissionCategory::Hauling);
+        assert_eq!(classify("Efficient Miners Wanted", ""), MissionCategory::Mining);
+        assert_eq!(classify("Gesucht: Beispielname", ""), MissionCategory::Bounty);
     }
 
     #[test]

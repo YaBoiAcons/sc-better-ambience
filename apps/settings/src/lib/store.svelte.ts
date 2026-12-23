@@ -19,9 +19,10 @@ export class Store {
   editing = $state<Trigger | null>(null);
   busy = $state(false);
 
-  readonly t = $derived.by(() =>
-    translator(this.config.language === "system" ? this.setup.systemLanguage : this.config.language),
+  readonly language = $derived.by(() =>
+    this.config.language === "system" ? this.setup.systemLanguage : this.config.language,
   );
+  readonly t = $derived.by(() => translator(this.language));
 
   #saveTimer: ReturnType<typeof setTimeout> | undefined;
   #saving: Promise<unknown> = Promise.resolve();

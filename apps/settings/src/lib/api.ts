@@ -63,7 +63,7 @@ export interface Scene {
   combat_only: boolean;
 }
 
-export type Language = "system" | "en" | "de";
+export type Language = "system" | "en" | "de" | "es" | "fr" | "it";
 
 export interface Config {
   language: Language;

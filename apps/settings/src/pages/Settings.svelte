@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Group, Language } from "../lib/api";
+  import { languageNames } from "../lib/i18n";
   import type { Store } from "../lib/store.svelte";
   import Icon from "../components/Icon.svelte";
   import SceneCard from "../components/SceneCard.svelte";
@@ -102,7 +103,7 @@
           <div>
             <div class="spread">
               <span class="label">{t("settings.fade")}</span>
-              <span>{t("settings.seconds", { value: (store.config.fade_ms / 1000).toFixed(1) })}</span>
+              <span>{t("settings.seconds", { value: store.config.fade_ms / 1000 })}</span>
             </div>
             <Slider
               value={store.config.fade_ms}
@@ -127,8 +128,9 @@
               }}
             >
               <option value="system">{t("settings.languageSystem")}</option>
-              <option value="en">English</option>
-              <option value="de">Deutsch</option>
+              {#each languageNames as [code, name] (code)}
+                <option value={code} lang={code}>{name}</option>
+              {/each}
             </select>
           </div>
         {:else if tab === "priority"}

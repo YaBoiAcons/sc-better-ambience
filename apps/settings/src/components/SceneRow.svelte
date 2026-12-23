@@ -76,9 +76,8 @@
     display: block;
   }
   .title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
     color: var(--text-2);
   }
   .filled .title {
@@ -86,7 +85,7 @@
     font-weight: 600;
   }
   .note {
-    margin-left: 4px;
+    display: inline-block;
     font-weight: 400;
   }
   .note,

@@ -43,7 +43,7 @@ export function labelOf(trigger: Trigger, t: Translate): string {
     case "mission":
       return t(`mission.${trigger.category}`);
     case "mission_title":
-      return `“${trigger.text}”`;
+      return t("quote", { text: trigger.text });
     case "activity":
       return t(`activity.${trigger.activity}`);
     default:

@@ -1,4 +1,6 @@
 export const en = {
+  "quote": "“{text}”",
+
   "nav.places": "Places",
   "nav.missions": "Missions",
   "nav.situations": "Situations",

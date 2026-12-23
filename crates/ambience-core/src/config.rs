@@ -157,6 +157,9 @@ pub enum Language {
     System,
     En,
     De,
+    Es,
+    Fr,
+    It,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

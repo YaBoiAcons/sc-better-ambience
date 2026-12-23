@@ -1,6 +1,8 @@
 import type { TextKey } from "./i18n";
 
 export const de: Record<TextKey, string> = {
+  "quote": "„{text}“",
+
   "nav.places": "Orte",
   "nav.missions": "Missionen",
   "nav.situations": "Situationen",
