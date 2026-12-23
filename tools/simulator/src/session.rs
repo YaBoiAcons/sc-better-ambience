@@ -1,0 +1,116 @@
+//! The story that the simulator tells.
+
+use std::time::Duration;
+
+use sc_telemetry_proto::v1::{
+    ActorContract, ActorFrame, ActorLocation, ActorLocomotionState, ActorOperatorMode, ActorState,
+    ContractDetails, GameFrame, GameState, LocationName, QuantumTravelState,
+    TelemetryStreamResponse, VehicleAnnunciator, VehicleFlight, VehicleFlightInstruments,
+    VehicleFrame, VehicleQuantumTravel, VehicleState, vehicle_annunciator::AnnunciatorState,
+};
+
+/// The frame interval of the real game.
+pub const INTERVAL: Duration = Duration::from_millis(50);
+
+pub struct Step {
+    pub name: &'static str,
+    pub frame: TelemetryStreamResponse,
+}
+
+const HURSTON: &[(&str, &str)] = &[("Stanton", "Stanton"), ("Stanton1", "Hurston")];
+const LORVILLE: &[(&str, &str)] =
+    &[("Stanton", "Stanton"), ("Stanton1", "Hurston"), ("Stanton1_Lorville", "Lorville")];
+const DEEP_SPACE: &[(&str, &str)] = &[("Stanton", "Stanton")];
+
+pub fn steps() -> Vec<Step> {
+    let step = |name, frame| Step { name, frame };
+    vec![
+        step("main menu", game(GameState::FrontEnd)),
+        step("loading", game(GameState::Loading)),
+        step("on foot in Lorville", on_foot(LORVILLE)),
+        step("flying over Hurston", flying(HURSTON, |vehicle| air(vehicle, 0.8))),
+        step("flying in space", flying(DEEP_SPACE, |_| {})),
+        step(
+            "quantum travel",
+            flying(DEEP_SPACE, |vehicle| {
+                vehicle.quantum_travel = Some(VehicleQuantumTravel {
+                    state: QuantumTravelState::Traveling.into(),
+                    ..Default::default()
+                });
+            }),
+        ),
+        step("mining", {
+            let mut frame = flying(DEEP_SPACE, |_| {});
+            state(&mut frame).operator_mode = Some(ActorOperatorMode::Mining.into());
+            frame
+        }),
+        step("hauling contract", {
+            let mut frame = flying(DEEP_SPACE, |_| {});
+            state(&mut frame).tracked_contract = Some(ActorContract {
+                revision: 1,
+                details: Some(ContractDetails {
+                    title: "Small Cargo Haul".into(),
+                    ..Default::default()
+                }),
+            });
+            frame
+        }),
+        step(
+            "under attack",
+            flying(DEEP_SPACE, |vehicle| {
+                vehicle.annunciators = Some(VehicleAnnunciator {
+                    hit: AnnunciatorState::MajorFlashing.into(),
+                    ..Default::default()
+                });
+            }),
+        ),
+    ]
+}
+
+fn game(state: GameState) -> TelemetryStreamResponse {
+    TelemetryStreamResponse {
+        game: Some(GameFrame { state: state.into(), ..Default::default() }),
+        ..Default::default()
+    }
+}
+
+fn on_foot(places: &[(&str, &str)]) -> TelemetryStreamResponse {
+    let hierarchy = places
+        .iter()
+        .map(|(id, name)| LocationName { id: (*id).into(), display_name: (*name).into() })
+        .collect();
+    TelemetryStreamResponse {
+        actor: Some(ActorFrame {
+            state: Some(ActorState {
+                locomotion: ActorLocomotionState::OnFoot.into(),
+                location: Some(ActorLocation { hierarchy, ..Default::default() }),
+                ..Default::default()
+            }),
+            ..Default::default()
+        }),
+        ..game(GameState::InGame)
+    }
+}
+
+fn flying(
+    places: &[(&str, &str)],
+    change: impl FnOnce(&mut VehicleState),
+) -> TelemetryStreamResponse {
+    let mut frame = on_foot(places);
+    state(&mut frame).locomotion = ActorLocomotionState::Seated.into();
+    let mut vehicle = VehicleState::default();
+    change(&mut vehicle);
+    frame.vehicle = Some(VehicleFrame { state: Some(vehicle) });
+    frame
+}
+
+fn air(vehicle: &mut VehicleState, atmospheric_density: f32) {
+    vehicle.flight = Some(VehicleFlight {
+        instruments: Some(VehicleFlightInstruments { atmospheric_density, ..Default::default() }),
+        ..Default::default()
+    });
+}
+
+fn state(frame: &mut TelemetryStreamResponse) -> &mut ActorState {
+    frame.actor.get_or_insert_default().state.get_or_insert_default()
+}

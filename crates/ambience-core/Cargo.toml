@@ -1,0 +1,20 @@
+[package]
+name = "ambience-core"
+description = "Scenes, rules, settings and local messaging shared by the Verse Ambience programs."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+] }
+
+[lints]
+workspace = true
