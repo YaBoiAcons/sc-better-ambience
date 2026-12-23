@@ -1,10 +1,10 @@
 name: CI
 
+# Pushes have no run of their own. They would skip the rules and the installer, and GitHub counts a
+# skipped check as passed.
 on:
   pull_request:
     branches: [develop, main]
-  push:
-    branches: [develop]
 
 permissions:
   contents: read
@@ -16,7 +16,6 @@ concurrency:
 jobs:
   rules:
     name: Rules
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Only develop may be merged into main
