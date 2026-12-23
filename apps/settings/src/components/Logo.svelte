@@ -4,7 +4,7 @@
   const wave = "M4 62h74l8-18 11 44 12-66 12 78 10-50 6 12h99";
 </script>
 
-<svg width="76" height="38" viewBox="0 0 240 120" fill="none" role="img" aria-label="Better Ambience">
+<svg width="74" height="37" viewBox="0 0 240 120" fill="none" role="img" aria-label="Better Ambience">
   <mask {id}>
     <path fill="#fff" d="M0 0h240v120H0z" />
     <path d={wave} stroke="#000" stroke-width="14" stroke-linejoin="round" />
@@ -17,11 +17,3 @@
   </g>
   <path d={wave} stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
 </svg>
-
-<style>
-  svg {
-    flex: none;
-    /* The window can also be moved by the logo. */
-    pointer-events: none;
-  }
-</style>
