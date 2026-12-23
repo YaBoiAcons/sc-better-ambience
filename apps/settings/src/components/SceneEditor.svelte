@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { fly } from "svelte/transition";
   import type { MusicEntry, Trigger } from "../lib/api";
+  import { lasting } from "../lib/motion";
   import type { Store } from "../lib/store.svelte";
   import { fileName, hintOf, isContract, keyOf, labelOf } from "../lib/triggers";
   import Icon from "./Icon.svelte";
@@ -25,9 +27,11 @@
   });
 
   async function add(pick: Promise<string[]>): Promise<void> {
+    // The editor may show another scene by the time the files are chosen.
+    const target = trigger;
     const picked = await pick;
     if (!picked.length) return;
-    store.edit(trigger, (scene) => {
+    store.edit(target, (scene) => {
       scene.music.push(...picked.filter((path) => !scene.music.includes(path)));
     });
   }
@@ -50,7 +54,7 @@
   }}
 />
 
-<aside aria-label={labelOf(trigger, t)}>
+<aside data-editing aria-label={labelOf(trigger, t)} transition:fly={{ x: 32, duration: lasting(160) }}>
   <header>
     <div>
       <h2>{labelOf(trigger, t)}</h2>
@@ -161,13 +165,6 @@
     background: var(--panel);
     border-left: 1px solid var(--line-strong);
     box-shadow: -18px 0 40px #04101799;
-    animation: enter 0.16s ease-out;
-  }
-  @keyframes enter {
-    from {
-      transform: translateX(32px);
-      opacity: 0;
-    }
   }
   header {
     display: flex;
