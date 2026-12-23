@@ -1,4 +1,4 @@
-//! Shared logic of Verse Ambience.
+//! Shared logic of Better Ambience.
 //!
 //! This crate knows nothing about the game's network protocol, audio output or user interface:
 //!
@@ -23,8 +23,8 @@ pub mod secret;
 pub mod snapshot;
 mod store;
 
-/// The version of this build. Release builds set `VERSE_AMBIENCE_VERSION`.
-pub const VERSION: &str = match option_env!("VERSE_AMBIENCE_VERSION") {
+/// The version of this build. Release builds set `BETTER_AMBIENCE_VERSION`.
+pub const VERSION: &str = match option_env!("BETTER_AMBIENCE_VERSION") {
     Some(version) => version,
     None => env!("CARGO_PKG_VERSION"),
 };

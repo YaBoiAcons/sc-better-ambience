@@ -191,7 +191,7 @@ async function native(): Promise<Api> {
   const { getCurrentWindow } = await import("@tauri-apps/api/window");
   const { open, save } = await import("@tauri-apps/plugin-dialog");
   const extensions = await invoke<string[]>("audio_extensions");
-  const presets = [{ name: "Verse Ambience", extensions: ["json"] }];
+  const presets = [{ name: "Better Ambience", extensions: ["json"] }];
   return {
     load: () => invoke("load"),
     visited: () => invoke("visited"),

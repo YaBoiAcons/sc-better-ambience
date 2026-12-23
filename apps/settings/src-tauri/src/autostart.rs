@@ -11,7 +11,7 @@ use windows_sys::Win32::{
 
 const KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 /// The uninstaller removes the same value, see `installer-hooks.nsh`.
-const VALUE: &str = "Verse Ambience";
+const VALUE: &str = "Better Ambience";
 
 pub fn is_enabled() -> bool {
     let (key, value) = (wide(KEY), wide(VALUE));

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds Verse Ambience and puts the installer into the "dist" folder.
+    Builds Better Ambience and puts the installer into the "dist" folder.
 .DESCRIPTION
     Missing build tools are installed with winget, after asking you.
 .PARAMETER Version
@@ -82,9 +82,9 @@ function Save-JavaScriptLicenses {
 Install-MissingTools
 
 # Build files take several gigabytes, so they stay out of folders that are synchronised or backed up.
-if (-not $env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR = Join-Path $env:TEMP 'verse-ambience-build' }
+if (-not $env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR = Join-Path $env:TEMP 'better-ambience-build' }
 $target = Join-Path $env:CARGO_TARGET_DIR 'release'
-$env:VERSE_AMBIENCE_VERSION = $Version
+$env:BETTER_AMBIENCE_VERSION = $Version
 # Keeps the name of your Windows account out of the programs.
 $env:CARGO_ENCODED_RUSTFLAGS = "--remap-path-prefix=$env:USERPROFILE=~"
 
@@ -92,10 +92,10 @@ Push-Location $root
 try {
     Write-Host 'Building the background player ...'
     Invoke-Native 'cargo' @('build', '--release', '--locked', '--package', 'ambience-service')
-    $service = Join-Path $target 'verse-ambience-service.exe'
+    $service = Join-Path $target 'better-ambience-service.exe'
     New-Item -ItemType Directory -Force (Join-Path $tauri 'binaries') | Out-Null
     # Tauri expects the target name in the file name and removes it in the installer.
-    Copy-Item $service (Join-Path $tauri 'binaries\verse-ambience-service-x86_64-pc-windows-msvc.exe')
+    Copy-Item $service (Join-Path $tauri 'binaries\better-ambience-service-x86_64-pc-windows-msvc.exe')
 
     Write-Host 'Building the settings app and the installer ...'
     Set-Location $settings
@@ -108,13 +108,13 @@ try {
 finally { Pop-Location }
 
 if (Test-Path $dist) { Remove-Item $dist -Recurse -Force }
-$portable = Join-Path $dist 'Verse Ambience'
+$portable = Join-Path $dist 'Better Ambience'
 New-Item -ItemType Directory -Force $portable | Out-Null
-Copy-Item (Join-Path $target "bundle\nsis\Verse Ambience_${Version}_x64-setup.exe") `
-    (Join-Path $dist "Verse-Ambience-$Version-setup.exe")
-Copy-Item $service, (Join-Path $target 'verse-ambience.exe') $portable
+Copy-Item (Join-Path $target "bundle\nsis\Better Ambience_${Version}_x64-setup.exe") `
+    (Join-Path $dist "Better-Ambience-$Version-setup.exe")
+Copy-Item $service, (Join-Path $target 'better-ambience.exe') $portable
 Copy-Item (Join-Path $root 'licenses') $portable -Recurse
-Compress-Archive $portable (Join-Path $dist "Verse-Ambience-$Version-portable.zip")
+Compress-Archive $portable (Join-Path $dist "Better-Ambience-$Version-portable.zip")
 Remove-Item $portable -Recurse -Force
 
 Write-Host ''

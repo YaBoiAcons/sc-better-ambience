@@ -82,7 +82,7 @@ jobs:
         run: |
           # Tauri wants the bundled service to exist. Its content doesn't matter here.
           mkdir -p binaries
-          touch binaries/verse-ambience-service-x86_64-pc-windows-msvc.exe
+          touch binaries/better-ambience-service-x86_64-pc-windows-msvc.exe
           cargo fmt --check
           cargo clippy --all-targets --locked -- -D warnings
 

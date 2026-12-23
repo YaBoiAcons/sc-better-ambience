@@ -1,6 +1,6 @@
 [package]
 name = "ambience-core"
-description = "Scenes, rules, settings and local messaging shared by the Verse Ambience programs."
+description = "Scenes, rules, settings and local messaging shared by the Better Ambience programs."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

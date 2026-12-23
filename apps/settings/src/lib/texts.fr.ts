@@ -18,7 +18,7 @@ export const fr: Record<TextKey, string> = {
   "title.missions": "Une musique\npar contrat",
   "title.situations": "Une musique\npar situation",
   "title.presets": "Préréglages\nmusicaux",
-  "title.settings": "Configurer\nVerse Ambience",
+  "title.settings": "Configurer\nBetter Ambience",
 
   "player.title": "Lecteur en arrière-plan",
   "player.start": "Démarrer le lecteur",
@@ -50,29 +50,29 @@ export const fr: Record<TextKey, string> = {
     "Impossible de lire «\u00a0{name}\u00a0». Le fichier a été ignoré.",
 
   "failure.settings_unreadable":
-    "Le fichier de configuration est endommagé, rien n'a donc été enregistré. Réparez ou supprimez config.json dans %APPDATA%\\Verse Ambience.",
+    "Le fichier de configuration est endommagé, rien n'a donc été enregistré. Réparez ou supprimez config.json dans %APPDATA%\\Better Ambience.",
   "failure.not_saved":
     "Impossible d'enregistrer les réglages. Vérifiez l'espace disque disponible.",
   "failure.invalid_passphrase":
     "Cela ne ressemble pas à une phrase secrète. Copiez-la dans le jeu avec le bouton «\u00a0Game Telemetry Passphrase\u00a0».",
   "failure.service_missing":
-    "Le lecteur en arrière-plan est introuvable. Réinstallez Verse Ambience.",
+    "Le lecteur en arrière-plan est introuvable. Réinstallez Better Ambience.",
   "failure.service_not_started": "Le lecteur en arrière-plan n'a pas démarré. Réessayez.",
   "failure.autostart_failed": "Windows a refusé la modification. Réessayez.",
   "failure.preset_unreadable":
-    "Ce fichier n'est pas un préréglage ou provient d'une version plus récente de Verse Ambience.",
+    "Ce fichier n'est pas un préréglage ou provient d'une version plus récente de Better Ambience.",
   "failure.preset_empty":
     "Il n'y a encore rien à partager. Ajoutez d'abord de la musique à au moins une scène.",
   "failure.preset_not_saved":
     "Impossible d'enregistrer le préréglage à cet endroit. Choisissez un autre dossier.",
   "failure.link_not_opened": "Impossible d'ouvrir le lien dans votre navigateur.",
 
-  "welcome.title": "Bienvenue dans Verse Ambience",
+  "welcome.title": "Bienvenue dans Better Ambience",
   "welcome.step": "Étape {step} sur {steps}",
   "welcome.languageHint":
     "Choisissez votre langue. Vous pourrez la modifier plus tard dans les options.",
   "welcome.connectHint":
-    "Le jeu indique à Verse Ambience où vous êtes et ce que vous faites. La configuration ne se fait qu'une fois, maintenant ou plus tard dans les options.",
+    "Le jeu indique à Better Ambience où vous êtes et ce que vous faites. La configuration ne se fait qu'une fois, maintenant ou plus tard dans les options.",
   "welcome.next": "Suivant",
   "welcome.back": "Retour",
   "welcome.skip": "Passer pour l'instant",
@@ -124,7 +124,7 @@ export const fr: Record<TextKey, string> = {
   "presets.content": "Morceaux\u00a0: {songs} · Scènes\u00a0: {scenes}",
   "presets.step1": "Procurez-vous les morceaux",
   "presets.step1Hint":
-    "Verse Ambience ne contient aucune musique et n'en télécharge pas. Placez les morceaux dans un dossier. Les sous-dossiers sont acceptés.",
+    "Better Ambience ne contient aucune musique et n'en télécharge pas. Placez les morceaux dans un dossier. Les sous-dossiers sont acceptés.",
   "presets.openLink": "Ouvrir la playlist sur {site}",
   "presets.step2": "Choisissez le dossier",
   "presets.step2Hint": "Les morceaux sont reconnus à leur nom de fichier.",
@@ -247,7 +247,7 @@ export const fr: Record<TextKey, string> = {
   "settings.down": "Descendre {name}",
   "settings.privacy": "Vos données",
   "settings.privacyText":
-    "Tout reste sur cet ordinateur. Verse Ambience n'a ni serveur, ni compte, ni pistage. L'application lit uniquement la télémétrie que le jeu met à disposition sur votre propre ordinateur et ne contrôle jamais le jeu.",
+    "Tout reste sur cet ordinateur. Better Ambience n'a ni serveur, ni compte, ni pistage. L'application lit uniquement la télémétrie que le jeu met à disposition sur votre propre ordinateur et ne contrôle jamais le jeu.",
   "settings.visited": "Lieux visités enregistrés, sans date ni heure\u00a0: {count}",
   "settings.visitedNone": "Aucun lieu visité n'est enregistré.",
   "settings.visitedClear": "Oublier les lieux visités",

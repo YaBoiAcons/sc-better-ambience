@@ -1,6 +1,6 @@
 [package]
 name = "ambience-simulator"
-description = "Plays a fake game session, so Verse Ambience can be tried without the game."
+description = "Plays a fake game session, so Better Ambience can be tried without the game."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -1,4 +1,4 @@
-//! The settings app of Verse Ambience.
+//! The settings app of Better Ambience.
 //!
 //! It edits the settings file and talks to the background service. The service is a separate
 //! program, so closing this window never stops the music.

@@ -15,7 +15,7 @@ use windows_sys::Win32::{
     System::Threading::{CREATE_NEW_PROCESS_GROUP, DETACHED_PROCESS},
 };
 
-const EXECUTABLE: &str = "verse-ambience-service.exe";
+const EXECUTABLE: &str = "better-ambience-service.exe";
 
 /// The service lies next to this program.
 pub fn executable() -> io::Result<PathBuf> {
