@@ -58,8 +58,7 @@ h3 {
 }
 
 button,
-input,
-select {
+input {
   font: inherit;
   color: inherit;
 }
@@ -196,21 +195,6 @@ button {
 .field:focus {
   outline: none;
   border-color: var(--accent);
-}
-
-select.field {
-  appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%),
-    linear-gradient(-45deg, transparent 50%, var(--accent) 50%);
-  background-position:
-    calc(100% - 18px) 17px,
-    calc(100% - 13px) 17px;
-  background-size: 5px 5px;
-  background-repeat: no-repeat;
-}
-
-select.field option {
-  background: var(--panel);
 }
 
 .label {

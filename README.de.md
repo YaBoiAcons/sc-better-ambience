@@ -18,7 +18,7 @@ Die Musik in Star Citizen bleibt oft stumm oder passt nicht zum Moment. Verse Am
 - **Deine Reihenfolge:** Passiert mehreres gleichzeitig, bestimmst du, was wichtiger ist. Zum Beispiel geht Kampfmusik vor Stadtmusik.
 - **Weiche Übergänge:** Die Lieder blenden ineinander über. Kommst du zurück, läuft ein Lied dort weiter, wo es aufgehört hat.
 - **Sparsam:** Der Player läuft unauffällig im Hintergrund und braucht nur wenige Megabyte Speicher. Du kannst das Fenster jederzeit schließen, die Musik läuft weiter.
-- **Fünf Sprachen:** Deutsch, Englisch, Französisch, Spanisch und Italienisch.
+- **Fünf Sprachen:** Deutsch, Englisch, Französisch, Spanisch und Italienisch. Die App startet in der Sprache von Windows. Ändern kannst du sie unter **Optionen > Sprache**.
 
 ## Installieren
 

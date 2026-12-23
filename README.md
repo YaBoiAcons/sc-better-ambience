@@ -18,7 +18,7 @@ Star Citizen's music often stays silent or doesn't fit the moment. Verse Ambienc
 - **Your order:** if several things happen at once, you decide what matters most. For example, combat music goes before city music.
 - **Smooth changes:** songs fade into each other, and a song continues where it stopped when you come back.
 - **Light:** the player runs quietly in the background and uses only a few megabytes of memory. You can close the window at any time and the music goes on.
-- **Five languages:** English, German, French, Spanish and Italian.
+- **Five languages:** English, German, French, Spanish and Italian. The app starts in the language of Windows, and you can change it under **Settings > Language**.
 
 ## Install
 

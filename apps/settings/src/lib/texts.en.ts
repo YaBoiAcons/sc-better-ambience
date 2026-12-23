@@ -70,6 +70,7 @@ export const en = {
   "tab.connection": "Connection",
   "tab.playback": "Playback",
   "tab.priority": "Priority",
+  "tab.language": "Language",
   "tab.about": "About",
 
   "place.system": "Star system",
@@ -210,7 +211,6 @@ export const en = {
   "settings.addressHint": "Change it only if you changed the telemetry port in the game.",
   "settings.fade": "Crossfade between scenes",
   "settings.seconds": "{value} s",
-  "settings.language": "Language",
   "settings.languageSystem": "Same as Windows",
   "settings.priorityHint": "If several situations apply at once, the upper one wins.",
   "settings.up": "Move {name} up",

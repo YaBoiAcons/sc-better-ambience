@@ -83,6 +83,7 @@ export const es: Record<TextKey, string> = {
   "tab.connection": "Conexión",
   "tab.playback": "Reproducción",
   "tab.priority": "Prioridad",
+  "tab.language": "Idioma",
   "tab.about": "Acerca de",
 
   "place.system": "Sistema estelar",
@@ -229,7 +230,6 @@ export const es: Record<TextKey, string> = {
     "Cámbiala solo si has cambiado el puerto de la telemetría en el juego.",
   "settings.fade": "Fundido cruzado entre escenas",
   "settings.seconds": "{value}\u00a0s",
-  "settings.language": "Idioma",
   "settings.languageSystem": "Idioma de Windows",
   "settings.priorityHint":
     "Si coinciden varias situaciones, gana la que está más arriba.",
