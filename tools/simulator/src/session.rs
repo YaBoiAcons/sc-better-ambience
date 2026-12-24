@@ -5,8 +5,8 @@ use std::time::Duration;
 use sc_telemetry_proto::v1::{
     ActorContract, ActorFrame, ActorLocation, ActorLocomotionState, ActorOperatorMode, ActorState,
     ContractDetails, ContractObjective, GameFrame, GameState, LocationName, QuantumTravelState,
-    TelemetryStreamResponse, VehicleAnnunciator, VehicleFlight, VehicleFlightInstruments,
-    VehicleFrame, VehicleQuantumTravel, VehicleState, vehicle_annunciator::AnnunciatorState,
+    TelemetryStreamResponse, VehicleFlight, VehicleFlightInstruments, VehicleFrame,
+    VehicleQuantumTravel, VehicleShields, VehicleState,
 };
 
 /// The frame interval of the real game.
@@ -14,7 +14,20 @@ pub const INTERVAL: Duration = Duration::from_millis(50);
 
 pub struct Step {
     pub name: &'static str,
-    pub frame: TelemetryStreamResponse,
+    frame: TelemetryStreamResponse,
+    under_fire: bool,
+}
+
+impl Step {
+    /// The frame after this share of the step.
+    pub fn frame_at(&self, share: f32) -> TelemetryStreamResponse {
+        let mut frame = self.frame.clone();
+        if let Some(vehicle) = frame.vehicle.as_mut().and_then(|vehicle| vehicle.state.as_mut()) {
+            let level = if self.under_fire { 1.0 - share } else { 1.0 };
+            vehicle.shields = Some(VehicleShields { level, ..Default::default() });
+        }
+        frame
+    }
 }
 
 const HURSTON: &[(&str, &str)] = &[("Stanton", "Stanton"), ("Stanton1", "Hurston")];
@@ -23,7 +36,7 @@ const LORVILLE: &[(&str, &str)] =
 const DEEP_SPACE: &[(&str, &str)] = &[("Stanton", "Stanton")];
 
 pub fn steps() -> Vec<Step> {
-    let step = |name, frame| Step { name, frame };
+    let step = |name, frame| Step { name, frame, under_fire: false };
     vec![
         step("main menu", game(GameState::FrontEnd)),
         step("loading", game(GameState::Loading)),
@@ -46,15 +59,7 @@ pub fn steps() -> Vec<Step> {
         }),
         step("bounty, on the way", hunting(1, "Go to a wreck site to find the Target.", 0)),
         step("bounty, target found", hunting(2, "Neutralize Target", 1)),
-        step(
-            "under attack",
-            flying(DEEP_SPACE, |vehicle| {
-                vehicle.annunciators = Some(VehicleAnnunciator {
-                    hit: AnnunciatorState::MajorFlashing.into(),
-                    ..Default::default()
-                });
-            }),
-        ),
+        Step { name: "under attack", frame: flying(DEEP_SPACE, |_| {}), under_fire: true },
     ]
 }
 

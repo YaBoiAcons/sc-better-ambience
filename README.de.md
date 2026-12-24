@@ -53,7 +53,7 @@ Genauso kannst du deine eigene Auswahl teilen: Öffne **Presets > Eigenes teilen
 
 - Better Ambience spielt Musikdateien ab, die auf deinem Computer liegen: MP3, FLAC, OGG, WAV, M4A und AAC. Es enthält selbst keine Musik. Spotify, Apple Music und andere Streamingdienste funktionieren nicht, kopiergeschützte Dateien auch nicht.
 - Das Spiel verrät nicht, welche Art von Auftrag du hast. Better Ambience errät sie aus dem Titel und dem aktuellen Ziel. Das klappt auch, wenn du mit einer deutschen, französischen, spanischen oder italienischen Community-Übersetzung spielst. Liegt es falsch, lege eine Regel für den Titel an.
-- Kampfmusik beginnt, wenn du schießt, getroffen wirst oder eine Raketenwarnung bekommst. Sie beginnt auch, wenn du angekommen bist und dein Auftrag einen Kampf verlangt, zum Beispiel „Neutralize Target“. Ein Gegner, der nur in der Nähe ist, wird nicht bemerkt.
+- Kampfmusik beginnt, wenn du getroffen wirst, dein Schiff Schilde verliert oder Schaden nimmt, du eine Raketenwarnung bekommst oder Täuschkörper abwirfst. Sie beginnt auch, wenn du angekommen bist und dein Auftrag einen Kampf verlangt, zum Beispiel „Neutralize Target“. Ein Gegner, der nur in der Nähe ist, wird nicht bemerkt. Deine eigenen Schüsse auch nicht, denn das Spiel meldet sie noch nicht.
 - Die Musik für Kopfgeld- und Kampfaufträge wartet auf diesen Moment. Auf dem Weg dorthin hörst du dein Cockpit-Radio oder die Musik des Ortes. Du kannst das für jede Auftragsart abschalten.
 - Neue Orte im Spiel fehlen anfangs vielleicht in der Liste. Besuche sie einmal, dann stehen sie unter **Besucht**.
 - Nach großen Spiel-Updates kann es eine neue Version von Better Ambience brauchen, bis alles wieder funktioniert.

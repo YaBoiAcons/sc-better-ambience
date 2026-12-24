@@ -13,12 +13,14 @@ use sc_telemetry_proto::v1::{
     vehicle_annunciator::AnnunciatorState,
 };
 
+use crate::ship::Ship;
+
 /// A fight counts as over when nothing has happened for this long.
 const COMBAT_HOLD: Duration = Duration::from_secs(25);
 /// Losing this share of health within one frame on foot counts as being attacked. Hunger,
 /// bleeding and suffocation drain health far more slowly.
 const HIT_HEALTH_LOSS: f32 = 0.04;
-/// Weapon recoil above this value counts as firing.
+/// Weapon recoil above this value counts as firing. Star Citizen 5.0 doesn't fill it yet.
 const GUNFIRE_THRESHOLD: f32 = 0.02;
 /// Air density in kg/m³ from which a vehicle counts as flying in an atmosphere.
 const ATMOSPHERE_DENSITY: f32 = 0.01;
@@ -32,6 +34,7 @@ pub struct Tracker {
     combat_until: Option<Instant>,
     life: Life,
     health: Option<f32>,
+    ship: Option<Ship>,
     lowest_health_while_downed: f32,
 }
 
@@ -49,11 +52,12 @@ impl Tracker {
             self.combat_until = None;
             self.life = Life::Alive;
             self.health = None;
+            self.ship = None;
             return Snapshot { session, ..Snapshot::default() };
         }
 
         self.follow_life(&frame);
-        if self.is_fighting(&frame) {
+        if self.is_fighting(&frame, now) {
             self.combat_until = Some(now + COMBAT_HOLD);
         }
 
@@ -113,26 +117,37 @@ impl Tracker {
         }
     }
 
-    fn is_fighting(&mut self, frame: &TelemetryStreamResponse) -> bool {
+    fn is_fighting(&mut self, frame: &TelemetryStreamResponse, now: Instant) -> bool {
         let health = health(frame);
         let lost = match (self.health, health) {
             (Some(before), Some(after)) => before - after,
             _ => 0.0,
         };
         self.health = health;
+
+        let vehicle = frame.vehicle.as_ref().and_then(|vehicle| vehicle.state.as_ref());
+        if vehicle.is_none() {
+            self.ship = None;
+        }
+        let attacked = vehicle.is_some_and(|vehicle| {
+            let ship = self.ship.get_or_insert_default();
+            ship.is_attacked(vehicle, frame.weapons.as_ref(), now)
+        });
         if self.life == Life::Dead {
             return false;
         }
 
-        let vehicle = frame.vehicle.as_ref().and_then(|vehicle| vehicle.state.as_ref());
         let warned = vehicle
             .and_then(|vehicle| vehicle.annunciators.as_ref())
             .is_some_and(|lamps| is_lit(lamps.hit()) || is_lit(lamps.misl()));
-        // Mining and salvage tools may report recoil as well.
-        let firing = activity(frame.actor.as_ref()).is_none()
+        // Mining and salvage tools may report recoil as well, and a bursting rock costs shields.
+        let working = activity(frame.actor.as_ref()).is_some();
+        let firing = !working
             && frame.force_feedback.as_ref().is_some_and(|f| f.gunfire > GUNFIRE_THRESHOLD);
+        // Nobody can shoot in an armistice zone, but ships bump into things there.
+        let attacked = attacked && !working && !in_armistice(frame);
         let wounded = vehicle.is_none() && lost >= HIT_HEALTH_LOSS;
-        warned || firing || wounded
+        warned || firing || attacked || wounded
     }
 }
 
@@ -147,6 +162,11 @@ fn is_lit(state: AnnunciatorState) -> bool {
 fn health(frame: &TelemetryStreamResponse) -> Option<f32> {
     let health = frame.actor.as_ref()?.vitals.as_ref()?.health.as_ref()?;
     (health.max > 0.0).then(|| health.current / health.max)
+}
+
+fn in_armistice(frame: &TelemetryStreamResponse) -> bool {
+    let state = frame.actor.as_ref().and_then(|actor| actor.state.as_ref());
+    state.and_then(|state| state.location.as_ref()).is_some_and(|location| location.armistice_zone)
 }
 
 fn activity(actor: Option<&ActorFrame>) -> Option<Activity> {
@@ -205,7 +225,7 @@ mod tests {
     use sc_telemetry_proto::v1::{
         ActorContract, ActorLocation, ActorState, ActorVitals, ContractDetails, ContractObjective,
         EventsFrame, ForceFeedbackFrame, GameEvent, GameFrame, Gauge, VehicleAnnunciator,
-        VehicleFrame,
+        VehicleFrame, VehicleShields,
     };
 
     fn frame() -> TelemetryStreamResponse {
@@ -310,6 +330,35 @@ mod tests {
         actor(&mut mining).operator_mode = Some(ActorOperatorMode::Mining.into());
         assert!(Tracker::default().absorb(firing, Instant::now()).in_combat);
         assert!(!Tracker::default().absorb(mining, Instant::now()).in_combat);
+    }
+
+    #[test]
+    fn falling_shields_are_a_fight_but_not_while_mining_or_in_an_armistice_zone() {
+        let fights = |change: &dyn Fn(&mut ActorState)| {
+            let mut tracker = Tracker::default();
+            let start = Instant::now();
+            let with_shields = |level| {
+                let mut input = frame();
+                change(actor(&mut input));
+                let shields = Some(VehicleShields { level, ..Default::default() });
+                let state = Some(VehicleState { shields, ..Default::default() });
+                input.vehicle = Some(VehicleFrame { state });
+                input
+            };
+            for seconds in [0, 9] {
+                let now = start + Duration::from_secs(seconds);
+                assert!(!tracker.absorb(with_shields(1.0), now).in_combat);
+            }
+            let hit = start + Duration::from_secs(10);
+            let fight = tracker.absorb(with_shields(0.8), hit).in_combat;
+            assert!(!tracker.absorb(with_shields(0.8), hit + COMBAT_HOLD).in_combat);
+            fight
+        };
+        assert!(fights(&|_| {}));
+        assert!(!fights(&|actor| actor.operator_mode = Some(ActorOperatorMode::Mining.into())));
+        assert!(!fights(&|actor| {
+            actor.location = Some(ActorLocation { armistice_zone: true, ..Default::default() });
+        }));
     }
 
     #[test]

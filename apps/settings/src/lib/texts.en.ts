@@ -155,7 +155,7 @@ export const en = {
   "editor.shuffle": "Shuffle",
   "editor.combatOnly": "Wait for the fight",
   "editor.combatOnlyHint":
-    "The music starts when your objective is to fight or when shots are fired. On the way there, your other music plays.",
+    "The music starts when your objective is to fight or when you come under fire. On the way there, your other music plays.",
   "editor.volume": "Volume",
   "editor.preview": "Preview",
   "editor.stop": "Stop",
@@ -198,7 +198,7 @@ export const en = {
   "hint.activity": "While your seat is in this mode",
   "hint.dead": "From your death until you wake up",
   "hint.downed": "While you're down and wait for help",
-  "hint.combat": "Shots, hits, missile warnings, or a contract whose objective is to fight",
+  "hint.combat": "Hits, missile warnings, or a contract whose objective is to fight",
   "hint.quantum_travel": "From departure to arrival",
   "hint.cockpit": "While you sit at the controls or at a crew station",
   "hint.any_mission": "Contracts whose type has no music of its own",
