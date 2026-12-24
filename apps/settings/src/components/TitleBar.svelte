@@ -94,6 +94,9 @@
     color: #cfe9ff;
     background: var(--active);
   }
+  .volume button:hover {
+    background: var(--bg);
+  }
   .window {
     width: 39px;
     height: 39px;

@@ -4,7 +4,7 @@
   const wave = "M4 62h74l8-18 11 44 12-66 12 78 10-50 6 12h99";
 </script>
 
-<svg width="66" height="33" viewBox="0 0 240 120" fill="none" role="img" aria-label="Better Ambience">
+<svg width="58" height="29" viewBox="0 0 240 120" fill="none" role="img" aria-label="Better Ambience">
   <mask {id}>
     <path fill="#fff" d="M0 0h240v120H0z" />
     <path d={wave} stroke="#000" stroke-width="14" stroke-linejoin="round" />
