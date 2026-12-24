@@ -47,7 +47,7 @@
   onselect={(id) => (tab = id)}
 />
 
-<Content {tab}>
+<Content {tab} tiles={tab === "categories"}>
   {#if tab === "categories"}
     <div class="columns">
       {#each categories as group (group[0])}

@@ -125,14 +125,23 @@
     color: var(--text-2);
     pointer-events: none;
   }
+  /* The first row is as high as the title of the side panel, so the cards start level with the player. */
   .page {
-    display: flex;
+    position: relative;
+    display: grid;
     flex: 1;
-    flex-direction: column;
+    grid-template: calc(var(--air) + 76px) minmax(0, 1fr) / minmax(0, 1fr);
     min-width: 0;
-    padding: calc(var(--air) - 4px) 0 0 36px;
+    padding-left: 36px;
   }
-  .page :global(.notice) {
-    margin-right: 36px;
+  .page > :global(.tabs) {
+    align-self: end;
+  }
+  /* A notice sits above the tabs and moves nothing. */
+  .page > :global(.notice) {
+    position: absolute;
+    right: 36px;
+    bottom: calc(100% - var(--air) - 22px);
+    left: 36px;
   }
 </style>
