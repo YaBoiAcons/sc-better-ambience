@@ -143,12 +143,15 @@ export interface Status {
   previewing: boolean;
   paused: boolean;
   track: string | null;
+  /** The current track with its folder. */
+  path: string | null;
   problem: Problem | null;
 }
 
 export type Request =
   | { command: "status" | "stop_preview" | "next_track" | "quit" }
-  | { command: "preview"; trigger: Trigger }
+  /** With a track, the preview begins there and goes on in the order of the list. */
+  | { command: "preview"; trigger: Trigger; track?: string }
   | { command: "set_paused"; paused: boolean };
 
 export interface MusicEntry {
@@ -180,6 +183,7 @@ export interface Api {
   setAutostart(enabled: boolean): Promise<void>;
   forgetPlaces(): Promise<void>;
   inspect(music: string[]): Promise<MusicEntry[]>;
+  tracks(folder: string): Promise<string[]>;
   pickFiles(title: string): Promise<string[]>;
   pickFolder(title: string): Promise<string[]>;
   readPreset(path: string): Promise<Preset>;
@@ -216,6 +220,7 @@ async function native(): Promise<Api> {
     setAutostart: (enabled) => invoke("set_autostart", { enabled }),
     forgetPlaces: () => invoke("forget_places"),
     inspect: (music) => invoke("inspect", { music }),
+    tracks: (folder) => invoke("tracks", { folder }),
     pickFiles: async (title) =>
       (await open({ title, multiple: true, filters: [{ name: "Audio", extensions }] })) ?? [],
     pickFolder: async (title) => {

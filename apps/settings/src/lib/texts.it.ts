@@ -36,7 +36,6 @@ export const it: Record<TextKey, string> = {
   "player.pause": "Pausa",
   "player.resume": "Riprendi",
   "player.next": "Brano successivo",
-  "player.stopPreview": "Interrompi l'anteprima",
 
   "connection.waiting_for_game": "In attesa di Star Citizen",
   "connection.passphrase_missing": "Passphrase mancante",
@@ -160,6 +159,8 @@ export const it: Record<TextKey, string> = {
   "editor.emptyHint": "Formati supportati: MP3, FLAC, OGG, WAV, M4A e AAC.",
   "editor.folder": "Cartella, brani: {count}",
   "editor.missing": "Non trovato o niente da riprodurre",
+  "editor.playTrack": "Riproduci {name}",
+  "editor.stopTrack": "Ferma {name}",
   "editor.enabled": "Scena attiva",
   "editor.shuffle": "Riproduzione casuale",
   "editor.combatOnly": "Attendi il combattimento",
@@ -167,7 +168,7 @@ export const it: Record<TextKey, string> = {
     "La musica parte quando il tuo obiettivo è combattere o quando iniziano gli spari. Durante il tragitto senti il resto della tua musica.",
   "editor.volume": "Volume",
   "editor.preview": "Ascolta",
-  "editor.stop": "Interrompi",
+  "editor.stop": "Ferma",
   "editor.deleteRule": "Elimina regola",
 
   "mission.bounty": "Caccia alle taglie",

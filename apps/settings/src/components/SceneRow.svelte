@@ -2,6 +2,7 @@
   import type { Trigger } from "../lib/api";
   import type { Store } from "../lib/store.svelte";
   import { keyOf, labelOf } from "../lib/triggers";
+  import Bars from "./Bars.svelte";
   import Icon from "./Icon.svelte";
 
   interface Props {
@@ -34,7 +35,7 @@
   </span>
   <span class={["state", { playing, off: scene && !scene.enabled }]}>
     {#if playing}
-      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>{t("card.playing")}
+      <Bars />{t("card.playing")}
     {:else if count > 0 && !scene?.enabled}
       {t("card.off")}
     {:else if count === 1}
@@ -116,29 +117,5 @@
   }
   .row:hover .none {
     display: inline;
-  }
-  .bars {
-    display: inline-flex;
-    align-items: end;
-    gap: 2px;
-    height: 12px;
-  }
-  .bars i {
-    width: 3px;
-    height: 100%;
-    background: var(--good);
-    transform-origin: bottom;
-    animation: beat 0.9s ease-in-out infinite alternate;
-  }
-  .bars i:nth-child(2) {
-    animation-delay: -0.5s;
-  }
-  .bars i:nth-child(3) {
-    animation-delay: -0.25s;
-  }
-  @keyframes beat {
-    from {
-      transform: scaleY(0.25);
-    }
   }
 </style>

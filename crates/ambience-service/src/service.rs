@@ -2,11 +2,12 @@
 
 use std::{
     future, io,
+    path::{Path, PathBuf},
     time::{Duration, Instant},
 };
 
 use ambience_core::{
-    config::{Config, Trigger},
+    config::{Config, Scene, Trigger},
     director::Director,
     ipc::{Connection, Problem, Request, Status},
     places::VisitedPlaces,
@@ -31,6 +32,14 @@ const CHECK_GAME_EVERY: Duration = Duration::from_secs(5);
 /// A preview ends when the settings app has not asked for this long, so it can't be left behind.
 const PREVIEW_TIMEOUT: Duration = Duration::from_secs(10);
 
+/// Music that the user listens to in the settings app.
+struct Preview {
+    trigger: Trigger,
+    /// The user picked a track from the list, so the next one is the one below it.
+    in_order: bool,
+    until: Instant,
+}
+
 struct Service<'a> {
     game: &'a str,
     config: Config,
@@ -42,7 +51,7 @@ struct Service<'a> {
     connection: Connection,
     snapshot: Snapshot,
     paused: bool,
-    preview: Option<(Trigger, Instant)>,
+    preview: Option<Preview>,
     settings_unreadable: bool,
 }
 
@@ -109,6 +118,10 @@ async fn wait_until(deadline: Option<Instant>) {
     }
 }
 
+fn name(track: &Path) -> Option<String> {
+    Some(track.file_name()?.to_string_lossy().into_owned())
+}
+
 impl Service<'_> {
     /// Looks after everything that has no event of its own.
     fn check(&mut self) {
@@ -122,7 +135,7 @@ impl Service<'_> {
             self.snapshot = Snapshot::default();
             self.direct();
         }
-        if self.preview.as_ref().is_some_and(|(_, until)| *until <= Instant::now()) {
+        if self.preview.as_ref().is_some_and(|preview| preview.until <= Instant::now()) {
             self.preview = None;
             self.apply();
         }
@@ -173,24 +186,48 @@ impl Service<'_> {
 
     fn wanted(&self) -> Option<&Trigger> {
         match &self.preview {
-            Some((trigger, _)) => Some(trigger),
+            Some(preview) => Some(&preview.trigger),
             None if self.paused => None,
             None => self.director.current(),
         }
     }
 
+    /// Music changes with a crossfade in the game. Whatever the user does by hand works at once.
     fn apply(&mut self) {
-        let scene = self
-            .wanted()
-            .and_then(|trigger| self.config.scene(trigger))
-            .filter(|scene| !scene.music.is_empty())
-            .cloned();
-        match scene {
-            Some(scene) => {
-                let fade = Duration::from_millis(self.config.fade_ms.into());
-                self.player.play(&scene, self.config.level_of(&scene), fade);
+        let fade = if self.preview.is_some() { 0 } else { self.config.fade_ms.into() };
+        self.switch(Duration::from_millis(fade));
+    }
+
+    fn switch(&mut self, fade: Duration) {
+        match self.scene() {
+            Some(scene) => self.player.play(&scene, self.config.level_of(&scene), fade),
+            None => self.player.stop(fade),
+        }
+    }
+
+    /// The scene that should play, if it has music.
+    fn scene(&self) -> Option<Scene> {
+        let scene = self.config.scene(self.wanted()?).filter(|scene| !scene.music.is_empty())?;
+        let in_order = self.preview.as_ref().is_some_and(|preview| preview.in_order);
+        Some(Scene { shuffle: scene.shuffle && !in_order, ..scene.clone() })
+    }
+
+    fn preview(&mut self, trigger: Trigger, track: Option<PathBuf>) {
+        let until = Instant::now() + PREVIEW_TIMEOUT;
+        self.preview = Some(Preview { trigger, in_order: track.is_some(), until });
+        match (self.scene(), track) {
+            (Some(scene), Some(track)) => {
+                self.player.play_track(&scene, self.config.level_of(&scene), &track);
             }
-            None => self.player.stop(),
+            _ => self.apply(),
+        }
+    }
+
+    fn stop_preview(&mut self) {
+        if self.preview.take().is_some() {
+            self.player.stop(Duration::ZERO);
+            // The music of the game comes back.
+            self.apply();
         }
     }
 
@@ -218,26 +255,23 @@ impl Service<'_> {
     fn handle(&mut self, request: Request) -> bool {
         match request {
             Request::Status => {
-                if let Some((_, until)) = &mut self.preview {
-                    *until = Instant::now() + PREVIEW_TIMEOUT;
+                if let Some(preview) = &mut self.preview {
+                    preview.until = Instant::now() + PREVIEW_TIMEOUT;
                 }
             }
             Request::Reload => {
                 self.reload();
                 self.check();
             }
-            Request::Preview { trigger } => {
-                self.preview = Some((trigger, Instant::now() + PREVIEW_TIMEOUT));
-                self.apply();
-            }
-            Request::StopPreview => {
-                self.preview = None;
-                self.apply();
-            }
+            Request::Preview { trigger, track } => self.preview(trigger, track),
+            Request::StopPreview => self.stop_preview(),
             Request::NextTrack => self.player.next_track(),
             Request::SetPaused { paused } => {
                 self.paused = paused;
-                self.apply();
+                if paused {
+                    self.preview = None;
+                }
+                self.switch(Duration::ZERO);
             }
             Request::ForgetPlaces => {
                 self.visited = VisitedPlaces::default();
@@ -251,7 +285,7 @@ impl Service<'_> {
     fn tray_state(&self) -> tray::State {
         tray::State {
             language: self.config.language,
-            track: self.player.track(),
+            track: self.player.track().and_then(name),
             paused: self.paused,
         }
     }
@@ -264,7 +298,8 @@ impl Service<'_> {
             scene: self.wanted().cloned(),
             previewing: self.preview.is_some(),
             paused: self.paused,
-            track: self.player.track(),
+            track: self.player.track().and_then(name),
+            path: self.player.track().map(Path::to_owned),
             problem: if self.settings_unreadable {
                 Some(Problem::UnreadableSettings)
             } else {

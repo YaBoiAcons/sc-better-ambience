@@ -7,7 +7,7 @@ use std::{
     path::Path,
     sync::{
         Arc,
-        atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering::Relaxed},
+        atomic::{AtomicU32, AtomicU64, Ordering::Relaxed},
     },
     time::Duration,
 };
@@ -55,7 +55,8 @@ pub fn open(path: &Path, start: Duration) -> io::Result<Decoder<BufReader<File>>
 #[derive(Clone)]
 pub struct Control {
     volume: Arc<AtomicU32>,
-    stopping: Arc<AtomicBool>,
+    /// How far the fade-out goes with every frame. Zero while the voice plays on.
+    fall: Arc<AtomicU32>,
     frames: Arc<AtomicU64>,
     rate: SampleRate,
 }
@@ -66,14 +67,20 @@ impl Control {
     }
 
     /// Fades out and then ends the voice.
-    pub fn stop(&self) {
-        self.stopping.store(true, Relaxed);
+    pub fn stop(&self, fade: Duration) {
+        self.fall.store(fade_step(fade, self.rate).to_bits(), Relaxed);
     }
 
     /// How much was played since the voice started.
     pub fn played(&self) -> Duration {
         Duration::from_secs_f64(self.frames.load(Relaxed) as f64 / f64::from(self.rate.get()))
     }
+}
+
+/// How far a fade of this length goes with every frame. Even without a fade, a few milliseconds
+/// prevent a click.
+fn fade_step(fade: Duration, rate: SampleRate) -> f32 {
+    1.0 / (fade.max(Duration::from_millis(10)).as_secs_f32() * rate.get() as f32)
 }
 
 /// Plays a source with a volume that changes smoothly, sample by sample.
@@ -109,19 +116,17 @@ impl<S: Source> Voice<S> {
         let rate = source.sample_rate();
         let control = Control {
             volume: Arc::new(AtomicU32::new(volume.to_bits())),
-            stopping: Arc::default(),
+            fall: Arc::default(),
             frames: Arc::default(),
             rate,
         };
-        // Even without a fade, a few milliseconds prevent a click.
-        let fade = fade.max(Duration::from_millis(10)).as_secs_f32();
         let voice = Self {
             id,
             source,
             control: control.clone(),
             events,
             level: 0.0,
-            step: 1.0 / (fade * rate.get() as f32),
+            step: fade_step(fade, rate),
             volume,
             gain: 0.0,
             channel: 0,
@@ -133,9 +138,9 @@ impl<S: Source> Voice<S> {
 
     /// Updates the gain at the start of a frame. Returns `false` once the fade-out is complete.
     fn begin_frame(&mut self) -> bool {
-        let stopping = self.control.stopping.load(Relaxed);
-        if stopping {
-            self.level -= self.step;
+        let fall = f32::from_bits(self.control.fall.load(Relaxed));
+        if fall > 0.0 {
+            self.level -= fall;
             if self.level <= 0.0 {
                 return false;
             }
@@ -254,11 +259,19 @@ mod tests {
         let (mut voice, control, mut events) = voice(10_000, 1.0, 100);
         let loud = voice.by_ref().take(1_000).last();
         assert_eq!(loud, Some(1.0));
-        control.stop();
+        control.stop(Duration::from_millis(200));
         let rest: Vec<_> = voice.collect();
-        assert!((190..=202).contains(&rest.len()), "{} samples", rest.len());
+        assert!((390..=402).contains(&rest.len()), "{} samples", rest.len());
         assert!(rest.last().expect("has samples").abs() < 0.05);
         assert_eq!(events.try_recv(), Ok(Event::Silenced { voice: 7 }));
+    }
+
+    #[test]
+    fn stopping_at_once_ignores_a_long_fade_in() {
+        let (mut voice, control, _events) = voice(10_000, 1.0, 1_000);
+        voice.by_ref().take(4_000).for_each(drop);
+        control.stop(Duration::ZERO);
+        assert!(voice.count() <= 22, "10 milliseconds against the click");
     }
 
     #[test]

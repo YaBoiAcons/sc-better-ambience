@@ -36,7 +36,6 @@ export const fr: Record<TextKey, string> = {
   "player.pause": "Pause",
   "player.resume": "Reprendre",
   "player.next": "Titre suivant",
-  "player.stopPreview": "Arrêter l'aperçu",
 
   "connection.waiting_for_game": "En attente de Star Citizen",
   "connection.passphrase_missing": "Phrase secrète manquante",
@@ -163,6 +162,8 @@ export const fr: Record<TextKey, string> = {
   "editor.emptyHint": "Formats pris en charge\u00a0: MP3, FLAC, OGG, WAV, M4A et AAC.",
   "editor.folder": "Dossier, titres\u00a0: {count}",
   "editor.missing": "Introuvable ou rien à lire",
+  "editor.playTrack": "Lire {name}",
+  "editor.stopTrack": "Arrêter {name}",
   "editor.enabled": "Scène active",
   "editor.shuffle": "Lecture aléatoire",
   "editor.combatOnly": "Attendre le combat",

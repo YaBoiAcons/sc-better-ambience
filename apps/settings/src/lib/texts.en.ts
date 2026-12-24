@@ -31,7 +31,6 @@ export const en = {
   "player.pause": "Pause",
   "player.resume": "Resume",
   "player.next": "Next track",
-  "player.stopPreview": "Stop preview",
 
   "connection.waiting_for_game": "Waiting for Star Citizen",
   "connection.passphrase_missing": "Passphrase missing",
@@ -150,6 +149,8 @@ export const en = {
   "editor.emptyHint": "MP3, FLAC, OGG, WAV, M4A and AAC files can be played.",
   "editor.folder": "Folder, {count} tracks",
   "editor.missing": "Not found or nothing to play",
+  "editor.playTrack": "Play {name}",
+  "editor.stopTrack": "Stop {name}",
   "editor.enabled": "Scene is active",
   "editor.shuffle": "Shuffle",
   "editor.combatOnly": "Wait for the fight",

@@ -132,10 +132,10 @@ export class Store {
     if (await this.attempt(() => this.api.setAutostart(enabled))) this.autostart = enabled;
   }
 
-  async preview(trigger: Trigger): Promise<void> {
+  async preview(trigger: Trigger, track?: string): Promise<void> {
     await this.flush();
     if (!this.status && !(await this.attempt(() => this.api.startService()))) return;
-    await this.ask({ command: "preview", trigger });
+    await this.ask({ command: "preview", trigger, track });
   }
 
   /** Leaves the background player behind, or ends it as well. */

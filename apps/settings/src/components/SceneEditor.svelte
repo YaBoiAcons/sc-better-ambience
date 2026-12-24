@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { fly } from "svelte/transition";
+  import { fly, slide } from "svelte/transition";
   import type { MusicEntry, Trigger } from "../lib/api";
   import { lasting } from "../lib/motion";
   import type { Store } from "../lib/store.svelte";
@@ -7,6 +7,7 @@
   import Icon from "./Icon.svelte";
   import Slider from "./Slider.svelte";
   import Switch from "./Switch.svelte";
+  import Track from "./Track.svelte";
 
   const { store, trigger }: { store: Store; trigger: Trigger } = $props();
   const t = $derived(store.t);
@@ -17,6 +18,13 @@
       keyOf(store.status.scene) === keyOf(trigger),
   );
   let entries = $state<Record<string, MusicEntry>>({});
+  /** The songs of the folders that are open. */
+  let folders = $state<Record<string, string[]>>({});
+
+  $effect(() => {
+    void keyOf(trigger);
+    folders = {};
+  });
 
   $effect(() => {
     const music = $state.snapshot(scene?.music ?? []);
@@ -33,6 +41,18 @@
     if (!picked.length) return;
     store.edit(target, (scene) => {
       scene.music.push(...picked.filter((path) => !scene.music.includes(path)));
+    });
+  }
+
+  async function toggle(folder: string): Promise<void> {
+    if (folders[folder]) delete folders[folder];
+    else folders[folder] = await store.api.tracks(folder);
+  }
+
+  function remove(path: string): void {
+    delete folders[path];
+    store.edit(trigger, (scene) => {
+      scene.music = scene.music.filter((other) => other !== path);
     });
   }
 
@@ -75,23 +95,46 @@
   </div>
 
   {#if scene?.music.length}
-    <ul>
+    {#snippet description(path: string)}
+      <span class="entry">
+        <span class="file">{fileName(path)}</span>
+        {#if detailOf(path)}<span class={["detail", { missing: isMissing(path) }]}>{detailOf(path)}</span>{/if}
+      </span>
+    {/snippet}
+    <ul class="music">
       {#each scene.music as path (path)}
-        <li title={path}>
-          <Icon name={isMissing(path) ? "warning" : entries[path]?.folder ? "folder" : "file"} />
-          <span class="entry">
-            <span class="file">{fileName(path)}</span>
-            {#if detailOf(path)}<span class={["detail", { missing: isMissing(path) }]}>{detailOf(path)}</span>{/if}
-          </span>
-          <button
-            aria-label={t("editor.remove", { name: fileName(path) })}
-            onclick={() =>
-              store.edit(trigger, (scene) => {
-                scene.music = scene.music.filter((other) => other !== path);
-              })}
-          >
-            <Icon name="close" size={14} />
-          </button>
+        <li>
+          <div class="row">
+            {#if isMissing(path)}
+              <span class="folder" title={path}><Icon name="warning" />{@render description(path)}</span>
+            {:else if entries[path]?.folder}
+              <button
+                class="folder"
+                title={path}
+                aria-expanded={path in folders}
+                onclick={() => toggle(path)}
+              >
+                <Icon name="folder" />{@render description(path)}
+                <Icon name={path in folders ? "up" : "down"} size={16} />
+              </button>
+            {:else}
+              <Track {store} {trigger} {path} />
+            {/if}
+            <button
+              class="remove"
+              aria-label={t("editor.remove", { name: fileName(path) })}
+              onclick={() => remove(path)}
+            >
+              <Icon name="close" size={14} />
+            </button>
+          </div>
+          {#if folders[path]}
+            <ul class="tracks" transition:slide={{ duration: lasting(180) }}>
+              {#each folders[path] as track (track)}
+                <li><Track {store} {trigger} path={track} /></li>
+              {/each}
+            </ul>
+          {/if}
         </li>
       {/each}
     </ul>
@@ -189,32 +232,56 @@
     gap: 10px;
   }
   ul {
+    list-style: none;
+  }
+  /* Grows with its songs until the editor is full, then it scrolls. */
+  .music {
     flex: 0 1 auto;
     min-height: 60px;
     overflow-y: auto;
-    list-style: none;
     border-block: 1px solid var(--line);
   }
-  li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 4px 2px;
-    color: var(--text-2);
-  }
-  li + li {
+  .music > li + li {
     border-top: 1px solid var(--line);
   }
-  li :global(svg) {
+  .row {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-2);
+  }
+  .folder {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 2px;
+    text-align: left;
+  }
+  button.folder:hover {
+    background: var(--accent-soft);
+  }
+  button.folder:focus-visible {
+    outline-offset: -2px;
+  }
+  .row :global(svg) {
     flex: none;
   }
-  li button {
+  .remove {
     padding: 8px;
     color: var(--text-3);
   }
-  li button:hover {
+  .remove:hover {
     color: var(--bad);
+  }
+  .tracks {
+    padding: 0 0 8px 16px;
+  }
+  .tracks li {
+    content-visibility: auto;
+    contain-intrinsic-height: auto 34px;
   }
   .entry {
     flex: 1;
