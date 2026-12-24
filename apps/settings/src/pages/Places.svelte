@@ -54,7 +54,7 @@
   onselect={ontab}
 />
 
-<Content {tab}>
+<Content {tab} tiles={!!system}>
   {#if system}
     <div class="columns">
       <SceneCard title={system.name} subtitle={t("place.system")}>

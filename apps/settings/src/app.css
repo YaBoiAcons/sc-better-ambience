@@ -18,7 +18,7 @@
   /* The navigation and the logo above it share this width. */
   --rail: 92px;
   /* Tall windows show more of the view above the content. */
-  --air: clamp(34px, calc(34px + (100vh - 660px) * 0.32), 116px);
+  --air: clamp(34px, calc(34px + (100vh - 660px) * 0.25), 104px);
   --head: "Blinker", "Segoe UI", sans-serif;
   color-scheme: dark;
   font-family: "Bai Jamjuree", "Segoe UI", sans-serif;
@@ -84,27 +84,26 @@ button {
   color: var(--bg);
 }
 
-/* Registered, so that scrolling can animate them. */
-@property --fade-top {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
+/*
+  Like in the RSI Launcher, a scroll bar only shows while the pointer is over the content.
+  The colour has to change on the element itself, otherwise the bar isn't painted again.
+*/
+* {
+  --thumb: transparent;
 }
 
-@property --fade-bottom {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
+:hover {
+  --thumb: #1c4a68;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border: 2px solid var(--bg);
-  border-radius: 5px;
+  background: var(--thumb);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
