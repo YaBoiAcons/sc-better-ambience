@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Store } from "./lib/store.svelte";
   import { keyOf } from "./lib/triggers";
-  import Backdrop from "./components/Backdrop.svelte";
+  import Backdrop, { type View } from "./components/Backdrop.svelte";
   import Notice from "./components/Notice.svelte";
   import Rail, { type Page } from "./components/Rail.svelte";
   import SceneEditor from "./components/SceneEditor.svelte";
@@ -19,7 +19,7 @@
   const version = $derived(store.setup.version);
   let page = $state<Page>("places");
   let place = $state("Stanton");
-  const tint = $derived(
+  const view = $derived<View>(
     page === "places" && place === "Pyro"
       ? "pyro"
       : page === "places" && place === "Nyx"
@@ -46,7 +46,7 @@
   {:else}
     <div class="body">
       <main>
-        <Backdrop {tint} />
+        <Backdrop {view} />
         <SidePanel {store} title={t(`title.${page}`)} />
         <div class="page">
           {#if store.failure}
@@ -118,7 +118,7 @@
     flex: 1;
     flex-direction: column;
     min-width: 0;
-    padding: 30px 0 0 36px;
+    padding: calc(var(--air) - 4px) 0 0 36px;
   }
   .page :global(.notice) {
     margin-right: 36px;

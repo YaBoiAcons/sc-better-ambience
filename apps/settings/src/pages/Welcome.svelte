@@ -21,7 +21,7 @@
 </script>
 
 <main>
-  <Backdrop tint="stanton" />
+  <Backdrop view="stanton" />
   {#key step}
     <div class="step">
       <p class="label">{t("welcome.step", { step, steps: 2 })}</p>

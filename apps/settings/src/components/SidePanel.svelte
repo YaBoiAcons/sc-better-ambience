@@ -80,7 +80,7 @@
     flex-direction: column;
     gap: 18px;
     width: 296px;
-    padding: 34px 0 28px 34px;
+    padding: var(--air) 0 28px 34px;
   }
   h1 {
     min-height: 76px;
