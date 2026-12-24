@@ -108,6 +108,21 @@ img {
   padding: 0;
 }
 
+.lang {
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.lang b {
+  color: #fff;
+}
+.top .lang a {
+  padding: 8px 4px;
+  color: inherit;
+}
+.top .lang a:hover {
+  color: var(--accent);
+}
+
 .hero {
   padding: clamp(56px, 9vw, 120px) var(--side) clamp(150px, 22vw, 300px);
   background: linear-gradient(#091d2800 60%, var(--bg) 98%), url(stanton.webp) 60% 0 / cover;
