@@ -32,12 +32,24 @@
 
 <style>
   nav {
+    position: absolute;
+    top: 0;
+    left: 0;
     display: flex;
-    flex: none;
     flex-direction: column;
-    width: 92px;
+    width: var(--rail);
     background: var(--bar);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 92px), 0 100%);
+  }
+  /* Below the last entry, the bar swings to the left edge of the window. */
+  nav::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    width: 92px;
+    height: 104px;
+    background: inherit;
+    clip-path: path("M0 0H92V10C92 26 84 34 72 41L22 70C9 78 2 88 0 104Z");
+    pointer-events: none;
   }
   button {
     display: flex;

@@ -13,7 +13,7 @@
 </script>
 
 <header data-tauri-drag-region>
-  <Logo />
+  <div class="logo"><Logo /></div>
   {#if !store.firstRun}
     <div class={["volume", { muted: store.config.muted }]}>
       <button
@@ -56,15 +56,24 @@
     align-items: center;
     flex: none;
     height: 54px;
-    padding: 0 8px 0 20px;
+    padding-right: 8px;
     background: var(--bar);
+  }
+  .logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--rail);
+    height: 100%;
+    /* The window can also be moved by the logo. */
+    pointer-events: none;
   }
   .volume {
     display: flex;
     align-items: center;
-    gap: 6px;
-    width: 136px;
-    margin-left: 18px;
+    gap: 4px;
+    width: 138px;
+    margin-left: 12px;
   }
   .muted :global(input) {
     opacity: 0.4;
@@ -73,8 +82,8 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
     border-radius: 4px;
     color: var(--accent);
     transition:
@@ -83,14 +92,15 @@
   }
   button:hover {
     color: #cfe9ff;
+    background: var(--active);
+  }
+  .volume button:hover {
+    background: var(--bg);
   }
   .window {
     width: 39px;
     height: 39px;
     margin-left: 7px;
-  }
-  .window:hover {
-    background: var(--active);
   }
   .first {
     margin-left: auto;

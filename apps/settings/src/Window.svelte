@@ -16,6 +16,7 @@
 
   const { store }: { store: Store } = $props();
   const t = $derived(store.t);
+  const version = $derived(store.setup.version);
   let page = $state<Page>("places");
   let place = $state("Stanton");
   const tint = $derived(
@@ -44,7 +45,6 @@
     <Welcome {store} />
   {:else}
     <div class="body">
-      <Rail {page} {t} onselect={open} />
       <main>
         <Backdrop {tint} />
         <SidePanel {store} title={t(`title.${page}`)} />
@@ -74,13 +74,16 @@
             <SceneEditor {store} trigger={store.editing} />
           {/key}
         {/if}
+        <Rail {page} {t} onselect={open} />
       </main>
     </div>
   {/if}
+  <p class="version" aria-label={t("settings.version", { version })}>{version}</p>
 </div>
 
 <style>
   .window {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -96,10 +99,19 @@
     display: flex;
     flex: 1;
     min-width: 0;
+    padding-left: var(--rail);
     overflow: hidden;
   }
   main > :global(.backdrop) {
     z-index: -1;
+  }
+  .version {
+    position: absolute;
+    bottom: 8px;
+    left: 12px;
+    font-size: 12px;
+    color: var(--text-2);
+    pointer-events: none;
   }
   .page {
     display: flex;
