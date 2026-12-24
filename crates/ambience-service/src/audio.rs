@@ -12,13 +12,14 @@ use std::{
     time::Duration,
 };
 
+use ambience_core::loudness::Loudness;
 use rodio::{ChannelCount, Decoder, Sample, SampleRate, Source, source::SeekError};
 use tokio::sync::mpsc::UnboundedSender;
 
 /// Large enough to bridge a short stall of the disk.
 const READ_BUFFER_BYTES: usize = 128 * 1024;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Event {
     /// The track played to its end.
     Ended { voice: u64 },
@@ -26,6 +27,8 @@ pub enum Event {
     Silenced { voice: u64 },
     /// The output device is gone or changed its format.
     DeviceLost,
+    /// The loudness of a track is known now.
+    Measured { track: u64, loudness: Loudness },
 }
 
 /// Opens an audio file. Files without a readable audio track give an error.

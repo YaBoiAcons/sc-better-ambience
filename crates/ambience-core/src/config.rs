@@ -1,11 +1,12 @@
 //! The settings: which music belongs to which situation.
 
-use std::{collections::HashSet, io, path::PathBuf};
+use std::{collections::HashSet, io, ops::RangeInclusive, path::PathBuf};
 
 use serde::{Deserialize, Serialize};
 use windows_sys::Win32::Globalization::GetUserDefaultUILanguage;
 
 use crate::{
+    loudness::Level,
     mission::MissionCategory,
     paths, places,
     snapshot::{Activity, Place},
@@ -14,6 +15,10 @@ use crate::{
 
 pub const DEFAULT_ADDRESS: &str = "127.0.0.1:2942";
 pub const MAX_FADE_MS: u32 = 15_000;
+/// Leaves most music enough room for its peaks, even at full volume.
+pub const DEFAULT_LOUDNESS: f32 = -16.0;
+const LOUDNESS: RangeInclusive<f32> = -22.0..=-10.0;
+const COMBAT_BOOST: RangeInclusive<f32> = 0.0..=10.0;
 
 /// The situation a scene stands for. Every situation has at most one scene.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -206,6 +211,12 @@ pub struct Config {
     pub volume: f32,
     /// Silences the music without forgetting the volume.
     pub muted: bool,
+    /// Brings all tracks to the same loudness.
+    pub even_loudness: bool,
+    /// That loudness in LUFS.
+    pub loudness: f32,
+    /// Extra loudness for the music of a fight, in decibels.
+    pub combat_boost: f32,
     /// Length of the crossfade between two scenes.
     pub fade_ms: u32,
     /// Which group wins when several apply, strongest first.
@@ -221,6 +232,9 @@ impl Default for Config {
             address: DEFAULT_ADDRESS.to_owned(),
             volume: 0.5,
             muted: false,
+            even_loudness: false,
+            loudness: DEFAULT_LOUDNESS,
+            combat_boost: 0.0,
             fade_ms: 3_000,
             priority: Group::DEFAULT_ORDER.to_vec(),
             scenes: Vec::new(),
@@ -245,15 +259,21 @@ impl Config {
         self.scenes.iter().find(|scene| &scene.trigger == trigger)
     }
 
-    /// The volume that a scene gets at the moment.
-    pub fn volume_of(&self, scene: &Scene) -> f32 {
-        if self.muted { 0.0 } else { scene.volume * self.volume }
+    /// How loud a scene plays at the moment.
+    pub fn level_of(&self, scene: &Scene) -> Level {
+        Level {
+            volume: if self.muted { 0.0 } else { scene.volume * self.volume },
+            target: self.even_loudness.then_some(self.loudness),
+            boost: if scene.group() == Some(Group::Combat) { self.combat_boost } else { 0.0 },
+        }
     }
 
     /// Brings hand-edited or outdated settings into a valid shape.
     pub fn normalize(&mut self) {
         self.volume = unit(self.volume);
         self.fade_ms = self.fade_ms.min(MAX_FADE_MS);
+        self.loudness = within(self.loudness, LOUDNESS, DEFAULT_LOUDNESS);
+        self.combat_boost = within(self.combat_boost, COMBAT_BOOST, 0.0);
         self.address = self.address.trim().to_owned();
         if self.address.is_empty() {
             self.address = DEFAULT_ADDRESS.to_owned();
@@ -288,7 +308,11 @@ impl Config {
 }
 
 fn unit(value: f32) -> f32 {
-    if value.is_finite() { value.clamp(0.0, 1.0) } else { 1.0 }
+    within(value, 0.0..=1.0, 1.0)
+}
+
+fn within(value: f32, range: RangeInclusive<f32>, otherwise: f32) -> f32 {
+    if value.is_finite() { value.clamp(*range.start(), *range.end()) } else { otherwise }
 }
 
 fn yes() -> bool {
@@ -309,6 +333,8 @@ mod tests {
             address: "  ".to_owned(),
             volume: 7.0,
             fade_ms: 999_999,
+            loudness: 3.0,
+            combat_boost: f32::NAN,
             priority: vec![Group::Place, Group::Place, Group::Combat],
             scenes: vec![
                 Scene::new(Trigger::Combat, vec!["first.mp3".into()]),
@@ -323,6 +349,8 @@ mod tests {
         assert_eq!(config.address, DEFAULT_ADDRESS);
         assert_eq!(config.volume, 1.0);
         assert_eq!(config.fade_ms, MAX_FADE_MS);
+        assert_eq!(config.loudness, *LOUDNESS.end());
+        assert_eq!(config.combat_boost, 0.0);
         assert_eq!(config.priority.len(), Group::DEFAULT_ORDER.len());
         assert_eq!(config.priority[0], Group::Life);
         assert!(position(&config, Group::Place) < position(&config, Group::Combat));
@@ -391,9 +419,28 @@ mod tests {
     fn mute_silences_every_scene() {
         let mut config = Config { volume: 0.5, ..Config::default() };
         let scene = Scene { volume: 0.5, ..Scene::new(Trigger::Combat, vec![]) };
-        assert_eq!(config.volume_of(&scene), 0.25);
+        assert_eq!(config.level_of(&scene).volume, 0.25);
         config.muted = true;
-        assert_eq!(config.volume_of(&scene), 0.0);
+        assert_eq!(config.level_of(&scene).volume, 0.0);
+    }
+
+    #[test]
+    fn only_the_music_of_a_fight_gets_the_boost() {
+        let config = Config { combat_boost: 4.0, ..Config::default() };
+        let boost = |trigger| config.level_of(&Scene::new(trigger, vec![])).boost;
+        assert_eq!(boost(Trigger::Combat), 4.0);
+        assert_eq!(boost(Trigger::Mission { category: MissionCategory::Bounty }), 4.0);
+        assert_eq!(boost(Trigger::Mission { category: MissionCategory::Hauling }), 0.0);
+        assert_eq!(boost(Trigger::Cockpit), 0.0);
+    }
+
+    #[test]
+    fn tracks_get_a_target_only_when_wanted() {
+        let scene = Scene::new(Trigger::Cockpit, vec![]);
+        let mut config = Config::default();
+        assert_eq!(config.level_of(&scene).target, None);
+        config.even_loudness = true;
+        assert_eq!(config.level_of(&scene).target, Some(DEFAULT_LOUDNESS));
     }
 
     #[test]

@@ -38,6 +38,9 @@ const config: Config = {
   address: "127.0.0.1:2942",
   volume: 0.5,
   muted: false,
+  even_loudness: false,
+  loudness: -16,
+  combat_boost: 0,
   fade_ms: 3000,
   priority: [
     "life", "combat", "travel", "activity", "cockpit", "mission", "place", "surroundings",

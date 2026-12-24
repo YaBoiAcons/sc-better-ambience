@@ -20,6 +20,10 @@ pub fn places_file() -> PathBuf {
     data_folder().join("places.json")
 }
 
+pub fn loudness_file() -> PathBuf {
+    data_folder().join("loudness.json")
+}
+
 pub fn passphrase_file() -> PathBuf {
     data_folder().join("passphrase.bin")
 }

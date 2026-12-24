@@ -13,11 +13,15 @@ use ambience_core::{
     config::{Scene, Trigger},
     ipc::Problem,
     library,
+    loudness::{Level, Loudness},
 };
 use rodio::{DeviceSinkBuilder, MixerDeviceSink, cpal::ErrorKind};
 use tokio::sync::mpsc::UnboundedSender;
 
-use crate::audio::{self, Control, Event, Voice};
+use crate::{
+    audio::{self, Control, Event, Voice},
+    meter::Meter,
+};
 
 /// A track that ends sooner than this probably could not be decoded.
 const SUSPICIOUSLY_SHORT: Duration = Duration::from_millis(500);
@@ -50,6 +54,11 @@ impl Playlist {
         self.shuffle == scene.shuffle && self.music == scene.music
     }
 
+    /// The track after the current one, as far as the order is known.
+    fn upcoming(&self) -> Option<&PathBuf> {
+        self.tracks.get(self.index + 1)
+    }
+
     fn advance(&mut self) {
         self.offset = Duration::ZERO;
         self.index += 1;
@@ -78,11 +87,30 @@ fn shuffle(tracks: &mut [PathBuf]) {
 struct Playing {
     trigger: Trigger,
     playlist: Playlist,
-    volume: f32,
+    level: Level,
     voice: Option<(u64, Control)>,
 }
 
+impl Playing {
+    /// The volume for the current track. A track that isn't measured yet counts as a typical one,
+    /// and [`Event::Measured`] corrects that a moment later.
+    fn volume(&self, meter: &mut Meter) -> f32 {
+        let mut loudness = None;
+        if self.level.target.is_some() {
+            loudness = meter.loudness(&self.playlist.tracks[self.playlist.index]);
+            // One after the other: the next track is measured while this one plays.
+            if loudness.is_some()
+                && let Some(track) = self.playlist.upcoming()
+            {
+                meter.loudness(track);
+            }
+        }
+        self.level.volume_for(loudness.unwrap_or(Loudness::TYPICAL))
+    }
+}
+
 pub struct Player {
+    meter: Meter,
     events: UnboundedSender<Event>,
     output: Option<MixerDeviceSink>,
     /// Voices that can still be heard, including those that fade out.
@@ -98,6 +126,7 @@ pub struct Player {
 impl Player {
     pub fn new(events: UnboundedSender<Event>) -> Self {
         Self {
+            meter: Meter::new(events.clone()),
             events,
             output: None,
             audible: Vec::new(),
@@ -122,15 +151,13 @@ impl Player {
     }
 
     /// Switches to a scene. If it already plays, only its volume is updated.
-    pub fn play(&mut self, scene: &Scene, volume: f32, fade: Duration) {
+    pub fn play(&mut self, scene: &Scene, level: Level, fade: Duration) {
         if let Some(playing) = &mut self.playing
             && playing.trigger == scene.trigger
             && playing.playlist.fits(scene)
         {
-            playing.volume = volume;
-            if let Some((_, control)) = &playing.voice {
-                control.set_volume(volume);
-            }
+            playing.level = level;
+            self.update_volume();
             return;
         }
         self.stop();
@@ -140,10 +167,18 @@ impl Player {
             .filter(|playlist| playlist.fits(scene))
             .unwrap_or_else(|| Playlist::new(scene));
         self.playing =
-            Some(Playing { trigger: scene.trigger.clone(), playlist, volume, voice: None });
+            Some(Playing { trigger: scene.trigger.clone(), playlist, level, voice: None });
         self.problem = None;
         self.failures = 0;
         self.start_track(fade);
+    }
+
+    fn update_volume(&mut self) {
+        if let Some(playing) = &self.playing
+            && let Some((_, control)) = &playing.voice
+        {
+            control.set_volume(playing.volume(&mut self.meter));
+        }
     }
 
     /// Fades the music out. The scene continues from the same position next time.
@@ -185,6 +220,10 @@ impl Player {
                 self.track_ended(voice);
             }
             Event::Silenced { voice } => self.audible.retain(|audible| *audible != voice),
+            Event::Measured { track, loudness } => {
+                self.meter.learn(track, loudness);
+                self.update_volume();
+            }
             Event::DeviceLost => {
                 self.output = None;
                 self.audible.clear();
@@ -235,8 +274,9 @@ impl Player {
                 return;
             };
             self.last_voice += 1;
+            let volume = playing.volume(&mut self.meter);
             let (voice, control) =
-                Voice::new(self.last_voice, source, playing.volume, fade, self.events.clone());
+                Voice::new(self.last_voice, source, volume, fade, self.events.clone());
             output.mixer().add(voice);
             self.audible.push(self.last_voice);
             playing.voice = Some((self.last_voice, control));
@@ -318,7 +358,8 @@ mod tests {
         let (events, _receiver) = tokio::sync::mpsc::unbounded_channel();
         let mut player = Player::new(events);
         let scene = Scene::new(Trigger::Combat, vec!["does-not-exist.mp3".into()]);
-        player.play(&scene, 1.0, Duration::ZERO);
+        let level = Level { volume: 1.0, target: None, boost: 0.0 };
+        player.play(&scene, level, Duration::ZERO);
         assert_eq!(player.problem(), Some(&Problem::NoPlayableTrack));
         assert_eq!(player.track(), None);
     }

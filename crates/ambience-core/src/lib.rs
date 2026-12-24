@@ -5,6 +5,7 @@
 //! - [`snapshot`] describes what the player is doing right now.
 //! - [`config`] holds the settings, including the scenes and their music.
 //! - [`director`] decides which scene should play for a snapshot.
+//! - [`loudness`] makes tracks equally loud.
 //! - [`mission`] guesses the kind of a contract from its texts.
 //! - [`places`] lists well-known places and remembers the ones the player visits.
 //! - [`preset`] shares scenes with other players and finds their songs in a folder.
@@ -15,13 +16,14 @@ pub mod config;
 pub mod director;
 pub mod ipc;
 pub mod library;
+pub mod loudness;
 pub mod mission;
 pub mod paths;
 pub mod places;
 pub mod preset;
 pub mod secret;
 pub mod snapshot;
-mod store;
+pub mod store;
 
 /// Asks the settings app to end. The player passes it on when the user quits from its icon.
 pub const QUIT_ARGUMENT: &str = "--quit";

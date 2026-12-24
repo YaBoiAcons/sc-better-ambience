@@ -74,6 +74,12 @@ export interface Config {
   address: string;
   volume: number;
   muted: boolean;
+  /** Brings all songs to the same loudness. */
+  even_loudness: boolean;
+  /** That loudness in LUFS. */
+  loudness: number;
+  /** Extra loudness in a fight, in decibels. */
+  combat_boost: number;
   fade_ms: number;
   priority: Group[];
   scenes: Scene[];

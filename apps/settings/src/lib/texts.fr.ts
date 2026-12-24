@@ -242,6 +242,16 @@ export const fr: Record<TextKey, string> = {
   "settings.address": "Adresse",
   "settings.addressHint":
     "À modifier uniquement si vous avez changé le port de la télémétrie dans le jeu.",
+  "settings.even": "Lire tous les morceaux au même volume",
+  "settings.evenHint":
+    "Chaque morceau est mesuré une seule fois, à sa première lecture. Vos fichiers restent inchangés.",
+  "settings.loudness": "Volume de tous les morceaux",
+  "settings.loudness.normal": "Normal",
+  "settings.combatBoost": "Musique plus forte au combat",
+  "settings.combatBoost.none": "Comme le reste",
+  "settings.combatBoostHint":
+    "Si le volume général est déjà presque au maximum, il ne reste guère de marge.",
+  "settings.decibels": "{value}\u00a0dB",
   "settings.fade": "Fondu enchaîné entre les scènes",
   "settings.seconds": "{value}\u00a0s",
   "settings.onClose": "À la fermeture de cette fenêtre",

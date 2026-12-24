@@ -223,6 +223,16 @@ export const en = {
   "settings.step4": "Paste it here. Leave Game Telemetry Actions off, it isn't needed.",
   "settings.address": "Address",
   "settings.addressHint": "Change it only if you changed the telemetry port in the game.",
+  "settings.even": "Play all songs equally loud",
+  "settings.evenHint":
+    "Each song is measured once, when it first plays. Your files stay as they are.",
+  "settings.loudness": "Loudness of all songs",
+  "settings.loudness.normal": "Normal",
+  "settings.combatBoost": "Louder music in combat",
+  "settings.combatBoost.none": "Same as the rest",
+  "settings.combatBoostHint":
+    "When the master volume is already near the top, there is hardly any room for more.",
+  "settings.decibels": "{value} dB",
   "settings.fade": "Crossfade between scenes",
   "settings.seconds": "{value} s",
   "settings.onClose": "When you close this window",
