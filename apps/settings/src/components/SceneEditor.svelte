@@ -56,6 +56,11 @@
     });
   }
 
+  /** An open folder keeps room for a few songs, however many entries there are. */
+  function roomFor(songs: string[] | undefined): number {
+    return Math.min(songs?.length ?? 0, 4);
+  }
+
   function isMissing(path: string): boolean {
     return entries[path]?.tracks === 0;
   }
@@ -80,7 +85,7 @@
       <h2>{labelOf(trigger, t)}</h2>
       <p class="muted">{hintOf(trigger, t)}</p>
     </div>
-    <button class="close" aria-label={t("editor.close")} onclick={() => (store.editing = null)}>
+    <button class="icon close" aria-label={t("editor.close")} onclick={() => (store.editing = null)}>
       <Icon name="close" />
     </button>
   </header>
@@ -103,7 +108,7 @@
     {/snippet}
     <ul class="music">
       {#each scene.music as path (path)}
-        <li>
+        <li class="cut box" style:--songs={roomFor(folders[path])}>
           <div class="row">
             {#if isMissing(path)}
               <span class="folder" title={path}><Icon name="warning" />{@render description(path)}</span>
@@ -121,7 +126,7 @@
               <Track {store} {trigger} {path} />
             {/if}
             <button
-              class="remove"
+              class="icon remove"
               aria-label={t("editor.remove", { name: fileName(path) })}
               onclick={() => remove(path)}
             >
@@ -219,12 +224,7 @@
     overflow-wrap: anywhere;
   }
   .close {
-    align-self: start;
-    padding: 6px;
-    color: var(--text-2);
-  }
-  .close:hover {
-    color: var(--text);
+    margin: -2px -6px 0 0;
   }
   .add {
     display: grid;
@@ -234,21 +234,35 @@
   ul {
     list-style: none;
   }
-  /* Grows with its songs until the editor is full, then it scrolls. */
+  /* Grows with its boxes until the editor is full. Then the songs of a folder scroll in their box. */
   .music {
+    display: flex;
     flex: 0 1 auto;
-    min-height: 60px;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 66px;
+    /* It ends at the line below, and its scroll bar lies beside the boxes. */
+    margin: 0 -12px -18px 0;
+    padding: 0 4px 18px 0;
     overflow-y: auto;
-    border-block: 1px solid var(--line);
+    scrollbar-gutter: stable;
   }
-  .music > li + li {
-    border-top: 1px solid var(--line);
+  .box {
+    --cut: 10px;
+    --edge: var(--line-strong);
+    --fill: var(--bg);
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: calc(48px + var(--songs) * 38px);
+    transition: min-height 0.18s;
   }
   .row {
     display: flex;
+    flex: none;
     align-items: center;
-    min-height: 44px;
-    color: var(--text-2);
+    height: 48px;
+    padding-right: 8px;
   }
   .folder {
     display: flex;
@@ -256,32 +270,43 @@
     align-items: center;
     gap: 12px;
     min-width: 0;
-    min-height: 44px;
-    padding: 4px 2px;
+    height: 100%;
+    padding: 0 12px 0 14px;
     text-align: left;
+    color: var(--text-2);
+    transition: color 0.15s;
   }
   button.folder:hover {
-    background: var(--accent-soft);
+    color: #cfe9ff;
   }
   button.folder:focus-visible {
-    outline-offset: -2px;
+    outline-offset: -4px;
   }
-  .row :global(svg) {
+  .folder :global(svg) {
     flex: none;
   }
+  /* The line keeps the two actions of a box apart. */
   .remove {
-    padding: 8px;
-    color: var(--text-3);
+    margin-left: 17px;
   }
-  .remove:hover {
-    color: var(--bad);
+  .remove::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 46px;
+    width: 1px;
+    height: 24px;
+    background: var(--line-strong);
   }
   .tracks {
-    padding: 0 0 8px 16px;
+    min-height: 0;
+    padding: 6px 0;
+    overflow-y: auto;
+    border-top: 1px solid var(--line);
   }
   .tracks li {
+    height: 36px;
     content-visibility: auto;
-    contain-intrinsic-height: auto 34px;
   }
   .entry {
     flex: 1;
@@ -305,7 +330,10 @@
   }
   .options {
     display: grid;
+    flex: none;
     gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
   }
   .explanation {
     margin: 4px 0 0 44px;

@@ -25,7 +25,7 @@
   onclick={() =>
     void (previewing ? store.ask({ command: "stop_preview" }) : store.preview(trigger, path))}
 >
-  <span class="sign">
+  <span class="icon">
     {#if playing}<Bars />{/if}
     <Icon name={previewing ? "stop" : "play"} size={14} />
   </span>
@@ -37,37 +37,19 @@
     display: flex;
     flex: 1;
     align-items: center;
-    gap: 12px;
+    gap: 6px;
     width: 100%;
     min-width: 0;
-    min-height: 34px;
-    padding: 4px 2px;
+    height: 100%;
+    padding: 0 12px 0 8px;
     text-align: left;
-    color: var(--text);
-  }
-  button:hover {
-    background: var(--accent-soft);
   }
   button:focus-visible {
-    outline-offset: -2px;
-  }
-  .sign {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 18px;
-    color: var(--text-3);
-  }
-  button:hover .sign {
-    color: var(--accent);
-  }
-  .playing {
-    font-weight: 600;
-    color: var(--good);
+    outline-offset: -4px;
   }
   /* The bars make room for the stop sign under the pointer. */
-  .playing:not(:hover) .sign :global(svg),
-  .playing:hover .sign :global(.bars) {
+  .playing:not(:hover) .icon :global(svg),
+  .playing:hover .icon :global(.bars) {
     display: none;
   }
   .name {
