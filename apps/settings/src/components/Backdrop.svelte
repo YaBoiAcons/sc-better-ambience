@@ -10,9 +10,9 @@
 
 <script lang="ts">
   import { fade } from "svelte/transition";
+  import { lasting } from "../lib/motion";
 
   const { view }: { view: View } = $props();
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let shown = $state<string>();
 
   // The old view stays until the new one is ready, so nothing flashes.
@@ -35,7 +35,7 @@
 <div class="backdrop" aria-hidden="true">
   {#key shown}
     {#if shown}
-      <img src={shown} alt="" draggable="false" transition:fade|global={{ duration: calm ? 0 : 450 }} />
+      <img src={shown} alt="" draggable="false" transition:fade|global={{ duration: lasting(450) }} />
     {/if}
   {/key}
 </div>

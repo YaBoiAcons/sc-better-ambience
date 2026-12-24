@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { Store } from "./lib/store.svelte";
-  import { keyOf } from "./lib/triggers";
   import Backdrop, { type View } from "./components/Backdrop.svelte";
   import Notice from "./components/Notice.svelte";
   import Rail, { type Page } from "./components/Rail.svelte";
@@ -19,6 +18,8 @@
   const version = $derived(store.setup.version);
   let page = $state<Page>("places");
   let place = $state("Stanton");
+  let content = $state<HTMLElement>();
+  let pressed = false;
   const view = $derived<View>(
     page === "places" && place === "Pyro"
       ? "pyro"
@@ -35,9 +36,22 @@
     page = next;
     store.editing = null;
   }
+
+  /** Whether this happened in the editor or on a row, which open and close it on their own. */
+  function isEditing(event: Event): boolean {
+    return event.composedPath().some((node) => node instanceof HTMLElement && "editing" in node.dataset);
+  }
+
+  /** Closes the editor after a click next to it, but not after a drag that began in it. */
+  function leaveEditor(event: MouseEvent): void {
+    if (content && event.composedPath().includes(content) && !pressed && !isEditing(event)) {
+      store.editing = null;
+    }
+  }
 </script>
 
 <svelte:document oncontextmenu={(event) => event.preventDefault()} />
+<svelte:window onpointerdown={(event) => (pressed = isEditing(event))} onclick={leaveEditor} />
 
 <div class="window">
   <TitleBar {store} />
@@ -45,7 +59,7 @@
     <Welcome {store} />
   {:else}
     <div class="body">
-      <main>
+      <main bind:this={content}>
         <Backdrop {view} />
         <SidePanel {store} title={t(`title.${page}`)} />
         <div class="page">
@@ -70,9 +84,7 @@
           {/if}
         </div>
         {#if store.editing}
-          {#key keyOf(store.editing)}
-            <SceneEditor {store} trigger={store.editing} />
-          {/key}
+          <SceneEditor {store} trigger={store.editing} />
         {/if}
         <Rail {page} {t} onselect={open} />
       </main>

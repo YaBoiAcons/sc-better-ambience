@@ -23,7 +23,8 @@
 
 <button
   class={["row", { filled: count > 0, open }]}
-  onclick={() => (store.editing = trigger)}
+  data-editing
+  onclick={() => (store.editing = open ? null : trigger)}
 >
   <span class="name">
     <span class="title">
