@@ -48,7 +48,7 @@ async fn run() -> Result<(), Box<dyn Error>> {
     let steps = session::steps();
     let frames = steps.iter().flat_map(|step| {
         let count = seconds * 1_000 / session::INTERVAL.as_millis() as usize;
-        std::iter::repeat_n(step.frame.clone(), count)
+        (0..count).map(move |index| step.frame_at(index as f32 / count as f32))
     });
     let game = MockServer::builder()
         .frames(frames)

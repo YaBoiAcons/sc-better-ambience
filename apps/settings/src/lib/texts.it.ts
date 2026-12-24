@@ -165,7 +165,7 @@ export const it: Record<TextKey, string> = {
   "editor.shuffle": "Riproduzione casuale",
   "editor.combatOnly": "Attendi il combattimento",
   "editor.combatOnlyHint":
-    "La musica parte quando il tuo obiettivo è combattere o quando iniziano gli spari. Durante il tragitto senti il resto della tua musica.",
+    "La musica parte quando il tuo obiettivo è combattere o quando ti sparano. Durante il tragitto senti il resto della tua musica.",
   "editor.volume": "Volume",
   "editor.preview": "Ascolta",
   "editor.stop": "Ferma",
@@ -209,7 +209,7 @@ export const it: Record<TextKey, string> = {
   "hint.dead": "Dalla tua morte al risveglio",
   "hint.downed": "Finché sei a terra e aspetti aiuto",
   "hint.combat":
-    "Spari, colpi subiti, allarmi missile o un contratto il cui obiettivo è combattere",
+    "Colpi subiti, allarmi missile o un contratto il cui obiettivo è combattere",
   "hint.quantum_travel": "Dalla partenza all'arrivo",
   "hint.cockpit": "Finché sei ai comandi o in una postazione dell'equipaggio",
   "hint.any_mission": "Contratti il cui tipo non ha una musica propria",

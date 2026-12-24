@@ -53,7 +53,7 @@ You can share your own music set in the same way: open **Presets > Share your ow
 
 - Better Ambience plays music files that you have on your computer: MP3, FLAC, OGG, WAV, M4A and AAC. It doesn't contain any music. Spotify, Apple Music and other streaming services don't work, and neither do copy-protected files.
 - The game doesn't say what kind of contract you have. Better Ambience guesses it from the title and the current objective. This also works if you play with a German, French, Spanish or Italian community translation. If the guess is wrong, create a rule for the title.
-- Combat music starts when you shoot, get hit or get a missile warning. It also starts when you have arrived and your contract tells you to fight, for example "Neutralize Target". An enemy who is only close by isn't noticed.
+- Combat music starts when you get hit, when your ship loses shields or takes damage, when you get a missile warning and when you launch countermeasures. It also starts when you have arrived and your contract tells you to fight, for example "Neutralize Target". An enemy who is only close by isn't noticed, and neither are your own shots, because the game doesn't report them yet.
 - Music for bounty and combat contracts waits for that moment, so you hear your cockpit radio or the music of the place on the way there. You can turn this off for each contract type.
 - New places in the game may be missing from the list at first. Visit them once and they appear under **Visited**.
 - After big game updates, it can take a new version of Better Ambience until everything works again.

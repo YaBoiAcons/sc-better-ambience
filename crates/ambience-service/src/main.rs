@@ -13,6 +13,7 @@ mod pipe;
 mod player;
 mod process;
 mod service;
+mod ship;
 mod telemetry;
 mod tracker;
 mod tray;
