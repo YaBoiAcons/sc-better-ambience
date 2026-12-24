@@ -5,7 +5,7 @@
  */
 
 import type { Api, CatalogPlace, Config, Place, Status, Trigger } from "./api";
-import { newScene } from "./triggers";
+import { fileName, newScene, sceneOf } from "./triggers";
 
 const place = (name: string): Trigger => ({ kind: "place", place: { id: "", name } });
 const music = (...names: string[]) => names.map((name) => `C:\\Music\\${name}`);
@@ -56,6 +56,20 @@ const config: Config = {
   ].map(([trigger, files]) => ({ ...newScene(trigger), music: files })),
 };
 
+const album = [
+  "Alarm in Sector Nine", "All Hands", "Black Sky Pursuit", "Boarding Party", "Burning Horizon",
+  "Close Quarters", "Countermeasures", "Evasive Pattern", "Hostile Contact", "Last Missile",
+  "No Way Out", "Red Alert", "Shields Down", "Weapons Free",
+].map((name) => `${name}.mp3`);
+
+/** The made-up songs behind the music entries of a scene. */
+function songsOf(trigger: Trigger): string[] {
+  const entries = sceneOf(config, trigger)?.music ?? [];
+  return entries
+    .filter((path) => !path.includes("missing"))
+    .flatMap((path) => (path.includes(".") ? [path] : album.map((name) => `${path}\\${name}`)));
+}
+
 export function demo(): Api {
   const places: Place[] = ["Stanton", "Hurston", "Lorville"].map((name) => ({ id: name, name }));
   let status: Status | null = {
@@ -66,8 +80,10 @@ export function demo(): Api {
     previewing: false,
     paused: false,
     track: "Industrial Dawn.mp3",
+    path: null,
     problem: null,
   };
+  const play = (path: string | undefined) => ({ track: path ? fileName(path) : null, path: path ?? null });
   const params = new URLSearchParams(location.search);
   const firstRun = params.has("first");
   const fresh = firstRun || params.has("fresh");
@@ -103,14 +119,21 @@ export function demo(): Api {
     ask: async (request) => {
       if (!status) return null;
       if (request.command === "quit") return (status = null);
+      const songs = status.scene ? songsOf(status.scene) : [];
       if (request.command === "set_paused") {
-        status = { ...status, paused: request.paused, track: request.paused ? null : "Song.mp3" };
+        status = { ...status, paused: request.paused, ...play(request.paused ? undefined : songs[0]) };
+      }
+      if (request.command === "next_track") {
+        const next = songs.indexOf(status.path ?? "") + 1;
+        status = { ...status, ...play(songs[next % songs.length]) };
       }
       if (request.command === "preview") {
-        status = { ...status, previewing: true, scene: request.trigger, track: "Preview.mp3" };
+        const { trigger, track = songsOf(request.trigger)[0] } = request;
+        status = { ...status, previewing: true, scene: trigger, ...play(track) };
       }
       if (request.command === "stop_preview") {
-        status = { ...status, previewing: false, scene: place("Lorville") };
+        const scene = place("Lorville");
+        status = { ...status, previewing: false, scene, ...play(songsOf(scene)[0]) };
       }
       return { ...status };
     },
@@ -119,7 +142,7 @@ export function demo(): Api {
         version: "0.1.0",
         connection: "waiting_for_game",
         snapshot: { session: "offline", places: [], mission: null },
-        scene: null, previewing: false, paused: false, track: null, problem: null,
+        scene: null, previewing: false, paused: false, track: null, path: null, problem: null,
       };
     },
     setAutostart: async () => {},
@@ -128,8 +151,9 @@ export function demo(): Api {
       entries.map((path) => ({
         path,
         folder: !path.includes("."),
-        tracks: path.includes("missing") ? 0 : path.includes(".") ? 1 : 14,
+        tracks: path.includes("missing") ? 0 : path.includes(".") ? 1 : album.length,
       })),
+    tracks: async (folder) => album.map((name) => `${folder}\\${name}`),
     pickFiles: async () => music("New Song.mp3"),
     pickFolder: async () => music("New Folder"),
     readPreset: async () => ({

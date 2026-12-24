@@ -6,6 +6,7 @@
 use std::{
     fs::OpenOptions,
     io::{self, BufRead, BufReader, Write},
+    path::PathBuf,
     thread,
     time::Duration,
 };
@@ -26,6 +27,9 @@ pub enum Request {
     /// Play a scene now, whatever happens in the game.
     Preview {
         trigger: Trigger,
+        /// Begins with this file and goes on in the order of the list.
+        #[serde(default)]
+        track: Option<PathBuf>,
     },
     StopPreview,
     NextTrack,
@@ -64,6 +68,8 @@ pub struct Status {
     pub paused: bool,
     /// File name of the current track without its folder.
     pub track: Option<String>,
+    /// The current track with its folder.
+    pub path: Option<PathBuf>,
     /// The last problem worth showing, for example a file that can't be played.
     pub problem: Option<Problem>,
 }

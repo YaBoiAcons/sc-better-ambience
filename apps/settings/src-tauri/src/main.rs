@@ -159,6 +159,12 @@ fn inspect(music: Vec<PathBuf>) -> Vec<MusicEntry> {
         .collect()
 }
 
+/// The audio files of a folder, in the order in which the player goes through them.
+#[tauri::command(async)]
+fn tracks(folder: PathBuf) -> Vec<PathBuf> {
+    library::tracks(&[folder])
+}
+
 #[tauri::command(async)]
 fn read_preset(path: PathBuf) -> Result<Preset, Failure> {
     preset::read(&path).map_err(|_| Failure::PresetUnreadable)
@@ -217,6 +223,7 @@ fn main() {
             set_autostart,
             forget_places,
             inspect,
+            tracks,
             read_preset,
             search_preset,
             save_preset,

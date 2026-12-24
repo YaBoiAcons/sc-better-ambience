@@ -17,6 +17,7 @@
   {#if !store.firstRun}
     <div class={["volume", { muted: store.config.muted }]}>
       <button
+        class="icon"
         title={mute}
         aria-label={mute}
         onclick={() => {
@@ -38,14 +39,19 @@
     </div>
   {/if}
   <button
-    class="window first"
+    class="icon window first"
     title={t("window.minimize")}
     aria-label={t("window.minimize")}
     onclick={() => store.api.minimize()}
   >
     <Icon name="minimize" size={16} />
   </button>
-  <button class="window" title={close} aria-label={close} onclick={() => store.api.close()}>
+  <button
+    class="icon window"
+    title={close}
+    aria-label={close}
+    onclick={() => store.api.close()}
+  >
     <Icon name="close" size={16} />
   </button>
 </header>
@@ -78,23 +84,7 @@
   .muted :global(input) {
     opacity: 0.4;
   }
-  button {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 4px;
-    color: var(--accent);
-    transition:
-      color 0.15s,
-      background 0.15s;
-  }
-  button:hover {
-    color: #cfe9ff;
-    background: var(--active);
-  }
-  .volume button:hover {
+  .volume .icon:hover {
     background: var(--bg);
   }
   .window {

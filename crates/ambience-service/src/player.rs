@@ -5,7 +5,7 @@
 use std::{
     collections::HashMap,
     hash::{BuildHasher, RandomState},
-    path::PathBuf,
+    path::{Path, PathBuf},
     time::Duration,
 };
 
@@ -52,6 +52,11 @@ impl Playlist {
 
     fn fits(&self, scene: &Scene) -> bool {
         self.shuffle == scene.shuffle && self.music == scene.music
+    }
+
+    fn select(&mut self, track: &Path) {
+        self.offset = Duration::ZERO;
+        self.index = self.tracks.iter().position(|other| other == track).unwrap_or(0);
     }
 
     /// The track after the current one, as far as the order is known.
@@ -114,7 +119,7 @@ pub struct Player {
     events: UnboundedSender<Event>,
     output: Option<MixerDeviceSink>,
     /// Voices that can still be heard, including those that fade out.
-    audible: Vec<u64>,
+    audible: Vec<(u64, Control)>,
     last_voice: u64,
     playing: Option<Playing>,
     /// Lets a scene continue where it was interrupted.
@@ -142,12 +147,11 @@ impl Player {
         self.problem.as_ref()
     }
 
-    /// File name of the current track.
-    pub fn track(&self) -> Option<String> {
+    /// The file that plays.
+    pub fn track(&self) -> Option<&Path> {
         let playing = self.playing.as_ref()?;
         playing.voice.as_ref()?;
-        let track = playing.playlist.tracks.get(playing.playlist.index)?;
-        Some(track.file_name()?.to_string_lossy().into_owned())
+        playing.playlist.tracks.get(playing.playlist.index).map(PathBuf::as_path)
     }
 
     /// Switches to a scene. If it already plays, only its volume is updated.
@@ -160,12 +164,24 @@ impl Player {
             self.update_volume();
             return;
         }
-        self.stop();
+        self.stop(fade);
         let playlist = self
             .interrupted
             .remove(&scene.trigger)
             .filter(|playlist| playlist.fits(scene))
             .unwrap_or_else(|| Playlist::new(scene));
+        self.start(scene, playlist, level, fade);
+    }
+
+    /// Plays one track of a scene at once and goes on with the tracks behind it.
+    pub fn play_track(&mut self, scene: &Scene, level: Level, track: &Path) {
+        self.stop(Duration::ZERO);
+        let mut playlist = Playlist::new(scene);
+        playlist.select(track);
+        self.start(scene, playlist, level, Duration::ZERO);
+    }
+
+    fn start(&mut self, scene: &Scene, playlist: Playlist, level: Level, fade: Duration) {
         self.playing =
             Some(Playing { trigger: scene.trigger.clone(), playlist, level, voice: None });
         self.problem = None;
@@ -182,11 +198,16 @@ impl Player {
     }
 
     /// Fades the music out. The scene continues from the same position next time.
-    pub fn stop(&mut self) {
+    ///
+    /// Without a fade it is silent at once, so earlier music that still fades out ends as well.
+    pub fn stop(&mut self, fade: Duration) {
+        if fade.is_zero() {
+            self.audible.iter().for_each(|(_, control)| control.stop(fade));
+        }
         let Some(mut playing) = self.playing.take() else { return };
         if let Some((_, control)) = &playing.voice {
             playing.playlist.offset += control.played();
-            control.stop();
+            control.stop(fade);
         }
         self.interrupted.insert(playing.trigger, playing.playlist);
     }
@@ -194,7 +215,7 @@ impl Player {
     pub fn next_track(&mut self) {
         let Some(playing) = &mut self.playing else { return };
         if let Some((_, control)) = playing.voice.take() {
-            control.stop();
+            control.stop(Duration::ZERO);
         }
         playing.playlist.advance();
         self.failures = 0;
@@ -216,10 +237,10 @@ impl Player {
     pub fn handle(&mut self, event: Event) {
         match event {
             Event::Ended { voice } => {
-                self.audible.retain(|audible| *audible != voice);
+                self.forget_voice(voice);
                 self.track_ended(voice);
             }
-            Event::Silenced { voice } => self.audible.retain(|audible| *audible != voice),
+            Event::Silenced { voice } => self.forget_voice(voice),
             Event::Measured { track, loudness } => {
                 self.meter.learn(track, loudness);
                 self.update_volume();
@@ -238,6 +259,10 @@ impl Player {
         if self.audible.is_empty() {
             self.output = None;
         }
+    }
+
+    fn forget_voice(&mut self, voice: u64) {
+        self.audible.retain(|(audible, _)| *audible != voice);
     }
 
     fn track_ended(&mut self, voice: u64) {
@@ -278,7 +303,7 @@ impl Player {
             let (voice, control) =
                 Voice::new(self.last_voice, source, volume, fade, self.events.clone());
             output.mixer().add(voice);
-            self.audible.push(self.last_voice);
+            self.audible.push((self.last_voice, control.clone()));
             playing.voice = Some((self.last_voice, control));
             if self.problem == Some(Problem::NoAudioDevice) {
                 self.problem = None;
@@ -310,6 +335,8 @@ fn open_output(events: &UnboundedSender<Event>) -> Option<MixerDeviceSink> {
 
 #[cfg(test)]
 mod tests {
+    use rodio::source::SineWave;
+
     use super::*;
 
     fn playlist(names: &[&str], shuffle: bool) -> Playlist {
@@ -336,6 +363,17 @@ mod tests {
     }
 
     #[test]
+    fn a_picked_track_is_followed_by_the_one_below_it() {
+        let mut playlist = playlist(&["a", "b", "c"], false);
+        playlist.select(Path::new("b"));
+        assert_eq!(playlist.tracks[playlist.index], Path::new("b"));
+        playlist.advance();
+        assert_eq!(playlist.tracks[playlist.index], Path::new("c"));
+        playlist.select(Path::new("gone"));
+        assert_eq!(playlist.index, 0);
+    }
+
+    #[test]
     fn a_shuffled_playlist_plays_everything_and_never_repeats_at_once() {
         let mut playlist = playlist(&["a", "b", "c"], true);
         let mut last = None;
@@ -351,6 +389,21 @@ mod tests {
             round.sort();
             assert_eq!(round, ["a", "b", "c"].map(PathBuf::from));
         }
+    }
+
+    #[test]
+    fn stopping_without_a_fade_also_ends_music_that_fades_out() {
+        let (events, _receiver) = tokio::sync::mpsc::unbounded_channel();
+        let mut player = Player::new(events.clone());
+        let long = Duration::from_secs(10);
+        let (mut voice, control) = Voice::new(1, SineWave::new(440.0), 1.0, Duration::ZERO, events);
+        voice.by_ref().take(1_000).for_each(drop);
+        control.stop(long);
+        player.audible.push((1, control));
+        player.stop(long);
+        assert_eq!(voice.by_ref().take(5_000).count(), 5_000, "it still fades out");
+        player.stop(Duration::ZERO);
+        assert!(voice.take(5_000).count() < 1_000);
     }
 
     #[test]

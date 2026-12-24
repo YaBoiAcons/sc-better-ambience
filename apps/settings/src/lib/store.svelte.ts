@@ -28,6 +28,7 @@ export class Store {
 
   #saveTimer: ReturnType<typeof setTimeout> | undefined;
   #saving: Promise<unknown> = Promise.resolve();
+  #asking: Promise<unknown> = Promise.resolve();
   #leaving: Promise<void> | undefined;
 
   constructor(
@@ -113,14 +114,17 @@ export class Store {
     }
   }
 
+  /** Asks the player. Requests run one after the other, so an old answer never replaces a new one. */
   async ask(request: Request): Promise<void> {
-    this.status = await this.api.ask($state.snapshot(request));
+    const answer = this.#asking.then(() => this.api.ask($state.snapshot(request)));
+    this.#asking = answer.catch(() => {});
+    this.status = await answer;
   }
 
   async togglePlayer(): Promise<void> {
     this.busy = true;
     if (this.status) {
-      await this.api.ask({ command: "quit" });
+      await this.ask({ command: "quit" });
       this.status = null;
     } else if (await this.attempt(() => this.api.startService())) {
       await this.ask({ command: "status" });
@@ -132,10 +136,10 @@ export class Store {
     if (await this.attempt(() => this.api.setAutostart(enabled))) this.autostart = enabled;
   }
 
-  async preview(trigger: Trigger): Promise<void> {
+  async preview(trigger: Trigger, track?: string): Promise<void> {
     await this.flush();
     if (!this.status && !(await this.attempt(() => this.api.startService()))) return;
-    await this.ask({ command: "preview", trigger });
+    await this.ask({ command: "preview", trigger, track });
   }
 
   /** Leaves the background player behind, or ends it as well. */
@@ -163,12 +167,11 @@ export class Store {
 
   async #poll(): Promise<void> {
     if (!this.busy) {
-      const status = await this.api.ask({ command: "status" });
-      const places = JSON.stringify(status?.snapshot.places);
-      if (status && places !== JSON.stringify(this.status?.snapshot.places)) {
+      const places = JSON.stringify(this.status?.snapshot.places);
+      await this.ask({ command: "status" });
+      if (this.status && places !== JSON.stringify(this.status.snapshot.places)) {
         this.visited = await this.api.visited();
       }
-      if (!this.busy) this.status = status;
     }
     setTimeout(() => void this.#poll(), STATUS_INTERVAL_MS);
   }

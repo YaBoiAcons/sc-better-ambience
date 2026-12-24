@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { fly } from "svelte/transition";
+  import { fly, slide } from "svelte/transition";
   import type { MusicEntry, Trigger } from "../lib/api";
   import { lasting } from "../lib/motion";
   import type { Store } from "../lib/store.svelte";
@@ -7,6 +7,7 @@
   import Icon from "./Icon.svelte";
   import Slider from "./Slider.svelte";
   import Switch from "./Switch.svelte";
+  import Track from "./Track.svelte";
 
   const { store, trigger }: { store: Store; trigger: Trigger } = $props();
   const t = $derived(store.t);
@@ -17,6 +18,13 @@
       keyOf(store.status.scene) === keyOf(trigger),
   );
   let entries = $state<Record<string, MusicEntry>>({});
+  /** The songs of the folders that are open. */
+  let folders = $state<Record<string, string[]>>({});
+
+  $effect(() => {
+    void keyOf(trigger);
+    folders = {};
+  });
 
   $effect(() => {
     const music = $state.snapshot(scene?.music ?? []);
@@ -34,6 +42,23 @@
     store.edit(target, (scene) => {
       scene.music.push(...picked.filter((path) => !scene.music.includes(path)));
     });
+  }
+
+  async function toggle(folder: string): Promise<void> {
+    if (folders[folder]) delete folders[folder];
+    else folders[folder] = await store.api.tracks(folder);
+  }
+
+  function remove(path: string): void {
+    delete folders[path];
+    store.edit(trigger, (scene) => {
+      scene.music = scene.music.filter((other) => other !== path);
+    });
+  }
+
+  /** An open folder keeps room for a few songs, however many entries there are. */
+  function roomFor(songs: string[] | undefined): number {
+    return Math.min(songs?.length ?? 0, 4);
   }
 
   function isMissing(path: string): boolean {
@@ -60,7 +85,7 @@
       <h2>{labelOf(trigger, t)}</h2>
       <p class="muted">{hintOf(trigger, t)}</p>
     </div>
-    <button class="close" aria-label={t("editor.close")} onclick={() => (store.editing = null)}>
+    <button class="icon close" aria-label={t("editor.close")} onclick={() => (store.editing = null)}>
       <Icon name="close" />
     </button>
   </header>
@@ -75,23 +100,46 @@
   </div>
 
   {#if scene?.music.length}
-    <ul>
+    {#snippet description(path: string)}
+      <span class="entry">
+        <span class="file">{fileName(path)}</span>
+        {#if detailOf(path)}<span class={["detail", { missing: isMissing(path) }]}>{detailOf(path)}</span>{/if}
+      </span>
+    {/snippet}
+    <ul class="music">
       {#each scene.music as path (path)}
-        <li title={path}>
-          <Icon name={isMissing(path) ? "warning" : entries[path]?.folder ? "folder" : "file"} />
-          <span class="entry">
-            <span class="file">{fileName(path)}</span>
-            {#if detailOf(path)}<span class={["detail", { missing: isMissing(path) }]}>{detailOf(path)}</span>{/if}
-          </span>
-          <button
-            aria-label={t("editor.remove", { name: fileName(path) })}
-            onclick={() =>
-              store.edit(trigger, (scene) => {
-                scene.music = scene.music.filter((other) => other !== path);
-              })}
-          >
-            <Icon name="close" size={14} />
-          </button>
+        <li class="cut box" style:--songs={roomFor(folders[path])}>
+          <div class="row">
+            {#if isMissing(path)}
+              <span class="folder" title={path}><Icon name="warning" />{@render description(path)}</span>
+            {:else if entries[path]?.folder}
+              <button
+                class="folder"
+                title={path}
+                aria-expanded={path in folders}
+                onclick={() => toggle(path)}
+              >
+                <Icon name="folder" />{@render description(path)}
+                <Icon name={path in folders ? "up" : "down"} size={16} />
+              </button>
+            {:else}
+              <Track {store} {trigger} {path} />
+            {/if}
+            <button
+              class="icon remove"
+              aria-label={t("editor.remove", { name: fileName(path) })}
+              onclick={() => remove(path)}
+            >
+              <Icon name="close" size={14} />
+            </button>
+          </div>
+          {#if folders[path]}
+            <ul class="tracks" transition:slide={{ duration: lasting(180) }}>
+              {#each folders[path] as track (track)}
+                <li><Track {store} {trigger} path={track} /></li>
+              {/each}
+            </ul>
+          {/if}
         </li>
       {/each}
     </ul>
@@ -176,12 +224,7 @@
     overflow-wrap: anywhere;
   }
   .close {
-    align-self: start;
-    padding: 6px;
-    color: var(--text-2);
-  }
-  .close:hover {
-    color: var(--text);
+    margin: -2px -6px 0 0;
   }
   .add {
     display: grid;
@@ -189,32 +232,81 @@
     gap: 10px;
   }
   ul {
-    flex: 0 1 auto;
-    min-height: 60px;
-    overflow-y: auto;
     list-style: none;
-    border-block: 1px solid var(--line);
   }
-  li {
+  /* Grows with its boxes until the editor is full. Then the songs of a folder scroll in their box. */
+  .music {
     display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 66px;
+    /* It ends at the line below, and its scroll bar lies beside the boxes. */
+    margin: 0 -12px -18px 0;
+    padding: 0 4px 18px 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+  .box {
+    --cut: 10px;
+    --edge: var(--line-strong);
+    --fill: var(--bg);
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: calc(48px + var(--songs) * 38px);
+    transition: min-height 0.18s;
+  }
+  .row {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 48px;
+    padding-right: 8px;
+  }
+  .folder {
+    display: flex;
+    flex: 1;
     align-items: center;
     gap: 12px;
-    min-height: 44px;
-    padding: 4px 2px;
+    min-width: 0;
+    height: 100%;
+    padding: 0 12px 0 14px;
+    text-align: left;
     color: var(--text-2);
+    transition: color 0.15s;
   }
-  li + li {
-    border-top: 1px solid var(--line);
+  button.folder:hover {
+    color: #cfe9ff;
   }
-  li :global(svg) {
+  button.folder:focus-visible {
+    outline-offset: -4px;
+  }
+  .folder :global(svg) {
     flex: none;
   }
-  li button {
-    padding: 8px;
-    color: var(--text-3);
+  /* The line keeps the two actions of a box apart. */
+  .remove {
+    margin-left: 17px;
   }
-  li button:hover {
-    color: var(--bad);
+  .remove::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 46px;
+    width: 1px;
+    height: 24px;
+    background: var(--line-strong);
+  }
+  .tracks {
+    min-height: 0;
+    padding: 6px 0;
+    overflow-y: auto;
+    border-top: 1px solid var(--line);
+  }
+  .tracks li {
+    height: 36px;
+    content-visibility: auto;
   }
   .entry {
     flex: 1;
@@ -238,7 +330,10 @@
   }
   .options {
     display: grid;
+    flex: none;
     gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
   }
   .explanation {
     margin: 4px 0 0 44px;

@@ -28,10 +28,11 @@
       {:else}
         <p class="scene none">{t("player.nothing")}</p>
       {/if}
-      <div class="controls">
+      <!-- These belong to the music that is previewed in the editor, so they leave it open. -->
+      <div class="controls" data-editing>
         {#if status.previewing}
           <button class="link" onclick={() => store.ask({ command: "stop_preview" })}>
-            <Icon name="stop" size={16} />{t("player.stopPreview")}
+            <Icon name="stop" size={16} />{t("editor.stop")}
           </button>
         {:else}
           <button
@@ -41,11 +42,11 @@
             <Icon name={status.paused ? "play" : "pause"} size={16} />
             {t(status.paused ? "player.resume" : "player.pause")}
           </button>
-          {#if status.track}
-            <button class="link" onclick={() => store.ask({ command: "next_track" })}>
-              <Icon name="next" size={16} />{t("player.next")}
-            </button>
-          {/if}
+        {/if}
+        {#if status.track}
+          <button class="link" onclick={() => store.ask({ command: "next_track" })}>
+            <Icon name="next" size={16} />{t("player.next")}
+          </button>
         {/if}
       </div>
     {:else}

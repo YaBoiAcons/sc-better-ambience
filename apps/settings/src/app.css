@@ -194,6 +194,26 @@ button {
   color: var(--bad);
 }
 
+/* A button that is only an icon. Inside a larger button it is the part that lights up. */
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  color: var(--accent);
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.icon:hover,
+button:hover > .icon {
+  color: #cfe9ff;
+  background: var(--active);
+}
+
 .field {
   width: 100%;
   height: 40px;
