@@ -111,10 +111,10 @@ if (Test-Path $dist) { Remove-Item $dist -Recurse -Force }
 $portable = Join-Path $dist 'Better Ambience'
 New-Item -ItemType Directory -Force $portable | Out-Null
 Copy-Item (Join-Path $target "bundle\nsis\Better Ambience_${Version}_x64-setup.exe") `
-    (Join-Path $dist "Better-Ambience-$Version-setup.exe")
+    (Join-Path $dist "Better-Ambience-setup.exe")
 Copy-Item $service, (Join-Path $target 'better-ambience.exe') $portable
 Copy-Item (Join-Path $root 'licenses') $portable -Recurse
-Compress-Archive $portable (Join-Path $dist "Better-Ambience-$Version-portable.zip")
+Compress-Archive $portable (Join-Path $dist "Better-Ambience-portable.zip")
 Remove-Item $portable -Recurse -Force
 
 Write-Host ''
