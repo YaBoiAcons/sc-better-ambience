@@ -239,6 +239,16 @@ export const it: Record<TextKey, string> = {
   "settings.address": "Indirizzo",
   "settings.addressHint":
     "Modificalo solo se hai cambiato la porta della telemetria nel gioco.",
+  "settings.even": "Riproduci tutti i brani allo stesso volume",
+  "settings.evenHint":
+    "Ogni brano viene misurato una sola volta, quando suona per la prima volta. I tuoi file restano invariati.",
+  "settings.loudness": "Volume di tutti i brani",
+  "settings.loudness.normal": "Normale",
+  "settings.combatBoost": "Musica più alta in combattimento",
+  "settings.combatBoost.none": "Come il resto",
+  "settings.combatBoostHint":
+    "Se il volume generale è già quasi al massimo, resta poco margine per salire.",
+  "settings.decibels": "{value}\u00a0dB",
   "settings.fade": "Dissolvenza incrociata tra le scene",
   "settings.seconds": "{value}\u00a0s",
   "settings.onClose": "Quando chiudi questa finestra",

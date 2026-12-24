@@ -188,7 +188,7 @@ impl Service<'_> {
         match scene {
             Some(scene) => {
                 let fade = Duration::from_millis(self.config.fade_ms.into());
-                self.player.play(&scene, self.config.volume_of(&scene), fade);
+                self.player.play(&scene, self.config.level_of(&scene), fade);
             }
             None => self.player.stop(),
         }

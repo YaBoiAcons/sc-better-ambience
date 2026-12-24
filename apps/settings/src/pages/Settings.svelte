@@ -8,12 +8,20 @@
   import LanguageList from "../components/LanguageList.svelte";
   import SceneCard from "../components/SceneCard.svelte";
   import Slider from "../components/Slider.svelte";
+  import Switch from "../components/Switch.svelte";
   import Tabs from "../components/Tabs.svelte";
 
   const { store }: { store: Store } = $props();
   const t = $derived(store.t);
   const tabs = ["connection", "playback", "priority", "window", "language", "about"] as const;
   let tab = $state<(typeof tabs)[number]>("connection");
+  /** The loudness in LUFS that is called normal. */
+  const NORMAL = -16;
+
+  function decibels(value: number, none: string): string {
+    if (!value) return none;
+    return t("settings.decibels", { value: `${value > 0 ? "+" : "−"}${Math.abs(value)}` });
+  }
 
   async function forgetPlaces(): Promise<void> {
     if (await store.attempt(() => store.api.forgetPlaces())) store.visited = [];
@@ -57,6 +65,55 @@
             <p class="hint">{t("settings.addressHint")}</p>
           </div>
         {:else if tab === "playback"}
+          <div>
+            <Switch
+              checked={store.config.even_loudness}
+              label={t("settings.even")}
+              onchange={(even) => {
+                store.config.even_loudness = even;
+                store.changed();
+              }}
+            />
+            <p class="hint">{t("settings.evenHint")}</p>
+          </div>
+          {#if store.config.even_loudness}
+            <div>
+              <div class="spread">
+                <span class="label">{t("settings.loudness")}</span>
+                <span>
+                  {decibels(store.config.loudness - NORMAL, t("settings.loudness.normal"))}
+                </span>
+              </div>
+              <Slider
+                value={store.config.loudness}
+                label={t("settings.loudness")}
+                min={NORMAL - 6}
+                max={NORMAL + 6}
+                step={1}
+                onchange={(loudness) => {
+                  store.config.loudness = loudness;
+                  store.changed();
+                }}
+              />
+            </div>
+          {/if}
+          <div>
+            <div class="spread">
+              <span class="label">{t("settings.combatBoost")}</span>
+              <span>{decibels(store.config.combat_boost, t("settings.combatBoost.none"))}</span>
+            </div>
+            <Slider
+              value={store.config.combat_boost}
+              label={t("settings.combatBoost")}
+              max={10}
+              step={1}
+              onchange={(boost) => {
+                store.config.combat_boost = boost;
+                store.changed();
+              }}
+            />
+            <p class="hint">{t("settings.combatBoostHint")}</p>
+          </div>
           <div>
             <div class="spread">
               <span class="label">{t("settings.fade")}</span>

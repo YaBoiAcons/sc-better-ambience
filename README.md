@@ -17,6 +17,7 @@ Star Citizen's music often stays silent or doesn't fit the moment. Better Ambien
 - **Presets:** use a music set that somebody else put together, or share your own.
 - **Your order:** if several things happen at once, you decide what matters most. For example, combat music goes before city music.
 - **Smooth changes:** songs fade into each other, and a song continues where it stopped when you come back.
+- **Even loudness:** if you like, all songs play equally loud, no matter how loud the files are. You decide how loud that is, and combat music can be a bit louder. Both are under **Settings > Playback**.
 - **Light:** the player runs quietly in the background and uses only a few megabytes of memory. When you close the window, the music goes on and an icon stays next to the clock. Click it to open the window again, or right-click it to pause, skip a song or quit.
 - **Five languages:** English, German, French, Spanish and Italian. The app starts in the language of Windows, and you can change it under **Settings > Language**.
 
@@ -63,7 +64,7 @@ Everything stays on your computer. Better Ambience has no account, no ads, no tr
 
 It reads what the game itself offers to other programs on your computer: where you are, what you're doing and which contract you track. It never controls the game, never changes game files and never looks into the game's memory.
 
-It stores your settings, the names of the places you visited (without date or time) and the passphrase, which is encrypted for your Windows account. You find all of it in `%APPDATA%\Better Ambience`. You can remove the visited places and the passphrase in the settings, and delete the folder after you uninstall the app.
+It stores your settings, the names of the places you visited (without date or time), how loud your songs are (without their names) and the passphrase, which is encrypted for your Windows account. You find all of it in `%APPDATA%\Better Ambience`. You can remove the visited places and the passphrase in the settings, and delete the folder after you uninstall the app.
 
 ## Build it yourself
 

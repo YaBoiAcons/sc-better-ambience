@@ -1,13 +1,14 @@
 //! The background process of Better Ambience.
 //!
 //! It waits for the game, follows the telemetry service and plays the matching music. Everything
-//! runs on one thread; an audio thread exists only while music plays, and another one waits for
-//! clicks on the icon next to the clock. The process never opens the game process, never reads game
+//! runs on one thread; an audio thread exists only while music plays, another one waits for clicks on
+//! the icon next to the clock, and a third one measures the loudness of new tracks. The process never opens the game process, never reads game
 //! memory and never sends anything to the game.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod audio;
+mod meter;
 mod pipe;
 mod player;
 mod process;

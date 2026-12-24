@@ -236,6 +236,16 @@ export const de: Record<TextKey, string> = {
   "settings.address": "Adresse",
   "settings.addressHint":
     "Nur ändern, wenn du im Spiel den Port der Telemetrie geändert hast.",
+  "settings.even": "Alle Songs gleich laut abspielen",
+  "settings.evenHint":
+    "Jeder Song wird beim ersten Abspielen einmal gemessen. Deine Dateien bleiben unverändert.",
+  "settings.loudness": "Lautstärke aller Songs",
+  "settings.loudness.normal": "Normal",
+  "settings.combatBoost": "Lautere Musik im Kampf",
+  "settings.combatBoost.none": "Wie sonst auch",
+  "settings.combatBoostHint":
+    "Steht die Gesamtlautstärke schon fast ganz oben, ist kaum noch Platz für mehr.",
+  "settings.decibels": "{value} dB",
   "settings.fade": "Überblendung zwischen Szenen",
   "settings.seconds": "{value} s",
   "settings.onClose": "Wenn du dieses Fenster schließt",

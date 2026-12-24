@@ -14,8 +14,8 @@ use windows_sys::Win32::{
     },
 };
 
-/// Lets the game go first whenever the processor is busy. Only the main thread steps back: the audio
-/// thread needs little time, but needs it punctually.
+/// Lets the game go first whenever the processor is busy. All threads step back except the audio
+/// thread, which needs little time, but needs it punctually.
 pub fn lower_priority() {
     // SAFETY: the pseudo handle of the current thread is always valid.
     unsafe {

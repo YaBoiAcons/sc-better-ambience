@@ -17,6 +17,7 @@ Die Musik in Star Citizen bleibt oft stumm oder passt nicht zum Moment. Better A
 - **Presets:** Nutze eine Musikauswahl, die jemand anderes zusammengestellt hat, oder teile deine eigene.
 - **Deine Reihenfolge:** Passiert mehreres gleichzeitig, bestimmst du, was wichtiger ist. Zum Beispiel geht Kampfmusik vor Stadtmusik.
 - **Weiche Übergänge:** Die Lieder blenden ineinander über. Kommst du zurück, läuft ein Lied dort weiter, wo es aufgehört hat.
+- **Gleiche Lautstärke:** Auf Wunsch laufen alle Songs gleich laut, egal wie laut die Dateien sind. Du bestimmst, wie laut das ist, und Kampfmusik darf etwas lauter sein. Beides findest du unter **Optionen > Wiedergabe**.
 - **Sparsam:** Der Player läuft unauffällig im Hintergrund und braucht nur wenige Megabyte Speicher. Schließt du das Fenster, läuft die Musik weiter und ein Symbol bleibt neben der Uhr. Ein Klick darauf öffnet das Fenster wieder. Mit einem Rechtsklick kannst du pausieren, einen Titel überspringen oder alles beenden.
 - **Fünf Sprachen:** Deutsch, Englisch, Französisch, Spanisch und Italienisch. Die App startet in der Sprache von Windows. Ändern kannst du sie unter **Optionen > Sprache**.
 
@@ -63,7 +64,7 @@ Alles bleibt auf deinem Computer. Better Ambience hat kein Konto, keine Werbung,
 
 Es liest, was das Spiel selbst anderen Programmen auf deinem Computer anbietet: wo du bist, was du machst und welchen Auftrag du verfolgst. Es steuert das Spiel nie, ändert keine Spieldateien und schaut nicht in den Speicher des Spiels.
 
-Gespeichert werden deine Einstellungen, die Namen der besuchten Orte (ohne Datum und Uhrzeit) und die Passphrase, verschlüsselt für dein Windows-Konto. Du findest alles in `%APPDATA%\Better Ambience`. Die besuchten Orte und die Passphrase kannst du in den Optionen entfernen. Den Ordner kannst du nach dem Deinstallieren löschen.
+Gespeichert werden deine Einstellungen, die Namen der besuchten Orte (ohne Datum und Uhrzeit), die Lautstärke deiner Songs (ohne ihre Namen) und die Passphrase, verschlüsselt für dein Windows-Konto. Du findest alles in `%APPDATA%\Better Ambience`. Die besuchten Orte und die Passphrase kannst du in den Optionen entfernen. Den Ordner kannst du nach dem Deinstallieren löschen.
 
 ## Selbst bauen
 
