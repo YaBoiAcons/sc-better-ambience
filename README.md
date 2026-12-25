@@ -2,11 +2,11 @@
 
 **English** · [Deutsch](README.de.md)
 
-**Your own music for Star Citizen, matched to what you're doing.**
+**Music for Star Citizen that fits what you're doing.**
 
 ![The Better Ambience window with planets, cities and moons that can each have their own music](docs/screenshot.png)
 
-Better Ambience plays your own music files and changes them with the game: one song for Lorville, another for microTech, a different one for quantum travel or a fight. It runs in the background while you play.
+Better Ambience plays music that fits the game, for example for locations, missions or situations such as combat. It runs in the background while you play.
 
 ## What it can do
 
@@ -35,22 +35,21 @@ Open the [latest release](https://github.com/YaBoiAcons/sc-ambient-sounds/releas
 - `Better-Ambience-setup.exe` installs the app.
 - `Better-Ambience-portable.zip` runs without installing. Unpack it and open `better-ambience.exe`.
 
-Windows may show a blue warning, because the files aren't signed with a paid certificate. Choose **More info**, then **Run anyway**.
-
 ### Build it yourself
 
-You need an internet connection, about 15 GB of free space and these free tools:
+Requirements:
 
+- About 15 GB of free space and an internet connection
 - [Rust](https://rustup.rs)
 - [Node.js](https://nodejs.org) (LTS)
 - [Protocol Buffers compiler](https://protobuf.dev/installation/)
 - [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with **Desktop development with C++**
 
-You don't have to get them yourself. The build finds out what is missing and asks before it installs anything.
+The build script checks these requirements and installs missing tools on request.
 
-1. Click **Code > Download ZIP** at the top of this page and unpack the file.
-2. Open the unpacked folder, right-click an empty spot and choose **Open in Terminal**.
-3. Run this command:
+1. Download the source code with **Code > Download ZIP** and unpack it.
+2. Right-click in the unpacked folder and choose **Open in Terminal**.
+3. Start the build:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
@@ -69,7 +68,6 @@ The first build takes about ten minutes. You then find the setup file in the `di
 
 - Better Ambience contains no music. It plays MP3, FLAC, OGG, WAV, M4A and AAC files from your computer. Streaming services and copy-protected files don't work.
 - Combat music starts when you get hit, lose shields, get a missile warning or launch countermeasures. The game doesn't report your own shots or enemies close by.
-- The game doesn't say what type a contract has, so the app guesses it from the title and the objective. If it's wrong, create a rule for the title.
 - After big game updates, it can take a new version until everything works again.
 
 ## Your data
