@@ -76,14 +76,14 @@ Der erste Bau dauert etwa zehn Minuten. Danach findest du die Setup-Datei im Ord
 
 Alles bleibt auf deinem Computer: kein Konto, keine Werbung, kein Tracking. Better Ambience liest nur, was das Spiel selbst anderen Programmen anbietet. Es steuert das Spiel nie, ändert keine Spieldateien und schaut nicht in seinen Speicher.
 
-Deine Einstellungen und die Namen besuchter Orte liegen in `%APPDATA%\Better Ambience`. Dort liegt auch die Passphrase, verschlüsselt für dein Windows-Konto.
+Deine Einstellungen, die Namen besuchter Orte und die Lautstärke deiner Songs liegen in `%APPDATA%\Better Ambience`. Dort liegt auch die Passphrase, verschlüsselt für dein Windows-Konto. Die Orte und die Passphrase kannst du in den Optionen entfernen, und den Ordner kannst du nach dem Deinstallieren löschen.
 
 ## Hilfe
 
-Etwas funktioniert nicht, oder du hast eine Idee? [Öffne ein Issue](https://github.com/YaBoiAcons/sc-ambient-sounds/issues), gerne auf Deutsch. Issues sind öffentlich, schreibe also bitte keine Passphrase und nichts Privates hinein.
+Etwas funktioniert nicht, oder du hast eine Idee oder eine Frage zu deinen Daten? [Öffne ein Issue](https://github.com/YaBoiAcons/sc-ambient-sounds/issues), gerne auf Deutsch. Issues sind öffentlich, schreibe also bitte keine Passphrase und nichts Privates hinein.
 
 ## Rechtliches
 
-Dieses Projekt ist inoffiziell. Es wird von Roberts Space Industries und Cloud Imperium Games weder empfohlen noch unterstützt. Star Citizen ist eine Marke von Cloud Imperium Games.
+Dieses Projekt ist inoffiziell und unabhängig. Es wird von Roberts Space Industries und Cloud Imperium Games weder empfohlen noch unterstützt. Star Citizen ist eine Marke von Cloud Imperium Games.
 
 Better Ambience ist kostenlos und nutzt das offizielle [Star Citizen SDK](https://github.com/cig-oss/starcitizen-sdk). Im Ordner [licenses](licenses) steht, welche Software und Schriften enthalten sind.
