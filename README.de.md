@@ -80,8 +80,10 @@ Deine Einstellungen, die Namen besuchter Orte und die Lautstärke deiner Songs l
 
 Etwas funktioniert nicht, oder du hast eine Idee oder eine Frage zu deinen Daten? [Öffne ein Issue](https://github.com/YaBoiAcons/sc-ambient-sounds/issues), gerne auf Deutsch. Issues sind öffentlich, schreibe also bitte keine Passphrase und nichts Privates hinein.
 
-## Rechtliches
+## Lizenz und Rechtliches
+
+Du darfst den Code von Better Ambience frei nutzen, ändern und weitergeben. Er steht unter der [MIT-Lizenz](LICENSE), die nur verlangt, dass der Urheberhinweis erhalten bleibt.
+
+Für Software und Schriften von anderen gelten deren eigene Bedingungen, die im Ordner [licenses](licenses) stehen. Eine davon ist für eigene Versionen wichtig: Das offizielle [Star Citizen SDK](https://github.com/cig-oss/starcitizen-sdk) darf nur für Star Citizen genutzt werden, und alles, was damit gebaut ist, muss kostenlos und werbefrei sein. Seine [Bedingungen](licenses/STAR_CITIZEN_SDK_LICENSE.txt) gelten, solange deine Version es enthält.
 
 Dieses Projekt ist inoffiziell und unabhängig. Es wird von Roberts Space Industries und Cloud Imperium Games weder empfohlen noch unterstützt. Star Citizen ist eine Marke von Cloud Imperium Games.
-
-Better Ambience ist kostenlos und nutzt das offizielle [Star Citizen SDK](https://github.com/cig-oss/starcitizen-sdk). Im Ordner [licenses](licenses) steht, welche Software und Schriften enthalten sind.
