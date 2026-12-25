@@ -1,6 +1,5 @@
 # --- Build output ---------------------------------------------------------
 /target/
-/dist/
 **/node_modules/
 /apps/settings/dist/
 /apps/settings/src-tauri/target/
