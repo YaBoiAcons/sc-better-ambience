@@ -55,7 +55,7 @@ Das Build-Skript prüft diese Voraussetzungen und installiert fehlende Werkzeuge
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-Der erste Build dauert etwa zehn Minuten. Danach findest du die Setup-Datei im Ordner `dist`.
+Der erste Build dauert etwa zehn Minuten. Danach liegen `Better-Ambience-setup.exe` und `Better-Ambience-portable.zip` im selben Ordner.
 
 ## Einrichten
 

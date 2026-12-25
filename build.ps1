@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds Better Ambience and puts the installer into the "dist" folder.
+    Builds Better Ambience and puts the setup file and the portable version next to this script.
 .DESCRIPTION
     Missing build tools are installed with winget, after asking you.
 .PARAMETER Version
@@ -14,7 +14,8 @@ $ProgressPreference = 'SilentlyContinue'
 $root = $PSScriptRoot
 $settings = Join-Path $root 'apps\settings'
 $tauri = Join-Path $settings 'src-tauri'
-$dist = Join-Path $root 'dist'
+$setup = Join-Path $root 'Better-Ambience-setup.exe'
+$zip = Join-Path $root 'Better-Ambience-portable.zip'
 
 function Invoke-Native([string]$Program, [string[]]$Arguments) {
     & $Program @Arguments
@@ -107,15 +108,15 @@ try {
 }
 finally { Pop-Location }
 
-if (Test-Path $dist) { Remove-Item $dist -Recurse -Force }
-$portable = Join-Path $dist 'Better Ambience'
+$portable = Join-Path $env:CARGO_TARGET_DIR 'portable\Better Ambience'
+if (Test-Path $portable) { Remove-Item $portable -Recurse -Force }
 New-Item -ItemType Directory -Force $portable | Out-Null
-Copy-Item (Join-Path $target "bundle\nsis\Better Ambience_${Version}_x64-setup.exe") `
-    (Join-Path $dist "Better-Ambience-setup.exe")
 Copy-Item $service, (Join-Path $target 'better-ambience.exe') $portable
 Copy-Item (Join-Path $root 'licenses') $portable -Recurse
-Compress-Archive $portable (Join-Path $dist "Better-Ambience-portable.zip")
-Remove-Item $portable -Recurse -Force
+Compress-Archive $portable $zip -Force
+Copy-Item (Join-Path $target "bundle\nsis\Better Ambience_${Version}_x64-setup.exe") $setup -Force
 
 Write-Host ''
-Write-Host "Done. The installer is in $dist"
+Write-Host 'Done. These files are ready:'
+Write-Host "  $setup"
+Write-Host "  $zip"

@@ -7,7 +7,7 @@ function Assert([bool]$Condition, [string]$What) {
     Write-Host "ok: $What"
 }
 
-$setup = Get-Item (Join-Path $PSScriptRoot '..\..\dist\*-setup.exe')
+$setup = Get-Item (Join-Path $PSScriptRoot '..\..\Better-Ambience-setup.exe')
 $folder = Join-Path $env:LOCALAPPDATA 'Better Ambience'
 
 $process = Start-Process $setup -ArgumentList '/S' -PassThru -Wait
