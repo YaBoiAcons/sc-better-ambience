@@ -123,8 +123,12 @@ img {
 }
 
 .hero {
+  --view: url(hero.webp);
   padding: clamp(56px, 9vw, 120px) var(--side) clamp(150px, 22vw, 300px);
-  background: linear-gradient(#091d2800 60%, var(--bg) 98%), url(stanton.webp) 60% 0 / cover;
+  background:
+    linear-gradient(#091d2800 60%, var(--bg) 98%),
+    linear-gradient(90deg, #091d28b3, #091d2800 62%),
+    var(--view) 60% 40% / cover;
 }
 .hero p {
   max-width: 25em;
@@ -167,7 +171,7 @@ section > p {
   margin-top: 14px;
   color: var(--text-2);
 }
-.systems,
+.views,
 .points,
 .steps {
   display: grid;
@@ -176,30 +180,38 @@ section > p {
   padding: 0;
   list-style: none;
 }
-.systems {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+.views,
+.points {
+  grid-template-columns: repeat(3, 1fr);
 }
-.systems li {
+.views li {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 230px;
-  padding: 20px;
-  background: linear-gradient(#0000 35%, #04121ce0), var(--view) 50% / cover;
+  min-height: 340px;
+  padding: 24px;
+  background: linear-gradient(#04121c00 calc(100% - 240px), #04121ce6 calc(100% - 90px)), var(--view) 50% / cover;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
 }
-.stanton {
-  --view: url(stanton.webp);
+.views p {
+  margin-top: 4px;
+  color: #dbe9f2;
 }
-.pyro {
-  --view: url(pyro.webp);
+.place {
+  --view: url(place.webp);
 }
-.nyx {
-  --view: url(nyx.webp);
+.mission {
+  --view: url(mission.webp);
+}
+.combat {
+  --view: url(combat.webp);
 }
 .points {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 28px 40px;
+  margin-top: 48px;
+  row-gap: 28px;
+}
+.points li {
+  padding-right: 24px;
 }
 .points p,
 .steps p {
@@ -268,12 +280,21 @@ footer p + p {
   margin-top: 10px;
 }
 
+@media (max-width: 860px) {
+  .views,
+  .points {
+    grid-template-columns: 1fr;
+  }
+  .views li {
+    min-height: 300px;
+  }
+}
 @media (max-width: 600px) {
   .top {
     gap: 18px;
   }
   .hero {
-    background-position: 72% 0;
+    background-position: 96% 0;
   }
   .download {
     display: block;

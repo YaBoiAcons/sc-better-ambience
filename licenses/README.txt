@@ -9,4 +9,4 @@ their own terms.
 - Rust and JavaScript libraries: the THIRD_PARTY files. They are created when a release is built.
 
 The pictures of planets, ships and places in the app and on the website were generated for this
-project with the image model Krea 2. They show no content of Star Citizen.
+project with the image model Krea 2 and enlarged with SeedVR2. They show no content of Star Citizen.
