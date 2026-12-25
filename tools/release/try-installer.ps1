@@ -12,7 +12,8 @@ $folder = Join-Path $env:LOCALAPPDATA 'Better Ambience'
 
 $process = Start-Process $setup -ArgumentList '/S' -PassThru -Wait
 Assert ($process.ExitCode -eq 0) 'the setup finishes'
-foreach ($file in 'better-ambience.exe', 'better-ambience-service.exe', 'licenses\STAR_CITIZEN_SDK_LICENSE.txt',
+foreach ($file in 'better-ambience.exe', 'better-ambience-service.exe', 'licenses\BETTER_AMBIENCE_LICENSE.txt',
+    'licenses\STAR_CITIZEN_SDK_LICENSE.txt',
     'licenses\THIRD_PARTY_RUST_player.html', 'licenses\THIRD_PARTY_RUST_settings.html',
     'licenses\THIRD_PARTY_JAVASCRIPT.txt') {
     Assert (Test-Path (Join-Path $folder $file)) "$file is installed"

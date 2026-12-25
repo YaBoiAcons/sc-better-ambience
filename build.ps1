@@ -113,6 +113,7 @@ if (Test-Path $portable) { Remove-Item $portable -Recurse -Force }
 New-Item -ItemType Directory -Force $portable | Out-Null
 Copy-Item $service, (Join-Path $target 'better-ambience.exe') $portable
 Copy-Item (Join-Path $root 'licenses') $portable -Recurse
+Copy-Item (Join-Path $root 'LICENSE') (Join-Path $portable 'licenses\BETTER_AMBIENCE_LICENSE.txt')
 Compress-Archive $portable $zip -Force
 Copy-Item (Join-Path $target "bundle\nsis\Better Ambience_${Version}_x64-setup.exe") $setup -Force
 

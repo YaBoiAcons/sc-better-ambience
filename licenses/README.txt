@@ -1,4 +1,6 @@
-Better Ambience contains the software and fonts below. They belong to their authors.
+Better Ambience itself is available under the MIT License: BETTER_AMBIENCE_LICENSE.txt, or LICENSE
+in the source code. It contains the software and fonts below. They belong to their authors and keep
+their own terms.
 
 - Star Citizen SDK (telemetry client): STAR_CITIZEN_SDK_LICENSE.txt and
   STAR_CITIZEN_SDK_NOTICE.txt. Used without changes.
