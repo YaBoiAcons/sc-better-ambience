@@ -1,43 +1,9 @@
-<script lang="ts" module>
-  import nyx from "../assets/backdrops/nyx.webp";
-  import pyro from "../assets/backdrops/pyro.webp";
-  import stanton from "../assets/backdrops/stanton.webp";
-
-  /** Own artwork, one view for each star system: see tools/backdrops. */
-  const views = { stanton, pyro, nyx };
-  export type View = keyof typeof views;
-</script>
-
 <script lang="ts">
-  import { fade } from "svelte/transition";
-  import { lasting } from "../lib/motion";
-
-  const { view }: { view: View } = $props();
-  let shown = $state<string>();
-
-  // The old view stays until the new one is ready, so nothing flashes.
-  $effect(() => {
-    const image = new Image();
-    let current = true;
-    image.src = views[view];
-    void image
-      .decode()
-      .catch(() => {})
-      .then(() => {
-        if (current) shown = image.src;
-      });
-    return () => {
-      current = false;
-    };
-  });
+  import backdrop from "../assets/backdrop.webp";
 </script>
 
 <div class="backdrop" aria-hidden="true">
-  {#key shown}
-    {#if shown}
-      <img src={shown} alt="" draggable="false" transition:fade|global={{ duration: lasting(450) }} />
-    {/if}
-  {/key}
+  <img src={backdrop} alt="" draggable="false" />
 </div>
 
 <style>
