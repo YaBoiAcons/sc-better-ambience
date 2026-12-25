@@ -244,6 +244,9 @@ section > p {
 .note {
   margin-top: 24px;
 }
+.note b {
+  white-space: nowrap;
+}
 
 details {
   max-width: 800px;
@@ -291,7 +294,11 @@ footer p + p {
 }
 @media (max-width: 600px) {
   .top {
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+  .top .jump {
+    display: none;
   }
   .hero {
     background-position: 96% 0;
