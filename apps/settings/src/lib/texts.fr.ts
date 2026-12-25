@@ -67,7 +67,6 @@ export const fr: Record<TextKey, string> = {
     "Il n'y a encore rien à partager. Ajoutez d'abord de la musique à au moins une scène.",
   "failure.preset_not_saved":
     "Impossible d'enregistrer le préréglage à cet endroit. Choisissez un autre dossier.",
-  "failure.link_not_opened": "Impossible d'ouvrir le lien dans votre navigateur.",
 
   "welcome.title": "Bienvenue dans Better Ambience",
   "welcome.step": "Étape {step} sur {steps}",
@@ -122,27 +121,21 @@ export const fr: Record<TextKey, string> = {
   "titles.current": "Contrat suivi\u00a0: {title}",
 
   "presets.intro":
-    "Un préréglage associe les morceaux d'une playlist à des lieux, des contrats et des situations. Il vous suffit d'avoir ces morceaux sous forme de fichiers sur votre ordinateur.",
+    "Un préréglage associe des morceaux à des lieux, des contrats et des situations. Ceux que vous possédez sous forme de fichiers sont placés dans les bonnes scènes, les autres sont simplement ignorés.",
   "presets.openFile": "Ouvrir un préréglage",
   "presets.content": "Morceaux\u00a0: {songs} · Scènes\u00a0: {scenes}",
-  "presets.step1": "Procurez-vous les morceaux",
+  "presets.step1": "Choisissez votre dossier de musique",
   "presets.step1Hint":
-    "Better Ambience ne contient aucune musique et n'en télécharge pas. Placez les morceaux dans un dossier. Les sous-dossiers sont acceptés.",
-  "presets.openLink": "Ouvrir la playlist sur {site}",
-  "presets.step2": "Choisissez le dossier",
-  "presets.step2Hint": "Les morceaux sont reconnus à leur nom de fichier.",
+    "Les morceaux sont reconnus à leur nom de fichier. Les sous-dossiers sont pris en compte.",
   "presets.chooseFolder": "Choisir un dossier",
   "presets.found": "Morceaux trouvés\u00a0: {found} sur {songs}",
-  "presets.missing": "Introuvables\u00a0: {count}",
-  "presets.step3": "Appliquez le préréglage",
+  "presets.step2": "Appliquez le préréglage",
   "presets.replace": "Retirer d'abord ma musique actuelle de toutes les scènes",
   "presets.apply": "Appliquer",
   "presets.applied": "C'est fait. Le préréglage est utilisé dès que le lecteur fonctionne.",
   "presets.shareIntro":
     "Transformez vos scènes en un petit fichier destiné aux autres joueurs. Il contient les titres des morceaux et les scènes, mais ni musique ni dossiers de votre ordinateur.",
   "presets.name": "Nom",
-  "presets.link": "Lien vers la playlist (facultatif)",
-  "presets.linkInvalid": "Saisissez un lien complet commençant par https://.",
   "presets.save": "Enregistrer le préréglage",
   "presets.saved": "Préréglage enregistré",
 

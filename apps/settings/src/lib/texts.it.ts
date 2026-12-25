@@ -65,7 +65,6 @@ export const it: Record<TextKey, string> = {
   "failure.preset_empty":
     "Non c'è ancora nulla da condividere. Aggiungi prima della musica ad almeno una scena.",
   "failure.preset_not_saved": "Impossibile salvare il preset qui. Scegli un'altra cartella.",
-  "failure.link_not_opened": "Impossibile aprire il link nel browser.",
 
   "welcome.title": "Ti diamo il benvenuto in Better Ambience",
   "welcome.step": "Passaggio {step} di {steps}",
@@ -119,27 +118,21 @@ export const it: Record<TextKey, string> = {
   "titles.current": "Contratto seguito: {title}",
 
   "presets.intro":
-    "Un preset assegna i brani di una playlist a luoghi, contratti e situazioni. Ti basta avere i brani come file sul tuo computer.",
+    "Un preset assegna i brani a luoghi, contratti e situazioni. Quelli che hai come file finiscono nelle scene giuste, gli altri vengono semplicemente ignorati.",
   "presets.openFile": "Apri un preset",
   "presets.content": "Brani: {songs} · Scene: {scenes}",
-  "presets.step1": "Procurati i brani",
+  "presets.step1": "Scegli la cartella della tua musica",
   "presets.step1Hint":
-    "Better Ambience non contiene musica e non ne scarica. Metti i brani in una cartella. Le sottocartelle vanno bene.",
-  "presets.openLink": "Apri la playlist su {site}",
-  "presets.step2": "Scegli la cartella",
-  "presets.step2Hint": "I brani vengono riconosciuti dal nome del file.",
+    "I brani vengono riconosciuti dal nome del file. Sono incluse anche le sottocartelle.",
   "presets.chooseFolder": "Scegli cartella",
   "presets.found": "Brani trovati: {found} su {songs}",
-  "presets.missing": "Non trovati: {count}",
-  "presets.step3": "Applica il preset",
+  "presets.step2": "Applica il preset",
   "presets.replace": "Rimuovi prima la mia musica attuale da tutte le scene",
   "presets.apply": "Applica",
   "presets.applied": "Fatto. Il preset parte appena il lettore è attivo.",
   "presets.shareIntro":
     "Trasforma le tue scene in un piccolo file per altri giocatori. Contiene i titoli dei brani e le scene, ma non la musica né le cartelle del tuo computer.",
   "presets.name": "Nome",
-  "presets.link": "Link alla playlist (facoltativo)",
-  "presets.linkInvalid": "Inserisci un link completo che inizi con https://.",
   "presets.save": "Salva preset",
   "presets.saved": "Preset salvato",
 

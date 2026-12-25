@@ -159,7 +159,6 @@ export function demo(): Api {
     readPreset: async () => ({
       format: 1,
       name: "Deep Space Evening",
-      link: "https://www.example.com/playlist?list=demo",
       scenes: [
         { ...newScene({ kind: "cockpit" }), songs: ["Long Haul", "Night Shift"] },
         { ...newScene({ kind: "combat" }), songs: ["Battle Stations", "Red Alert"] },
@@ -168,10 +167,8 @@ export function demo(): Api {
     searchPreset: async () => ({
       scenes: [{ ...newScene({ kind: "cockpit" }), music: music("Long Haul.mp3") }],
       found: 3,
-      missing: ["Red Alert"],
     }),
     savePreset: async () => {},
-    openLink: async () => {},
     pickPreset: async () => "C:\\Music\\preset.json",
     pickPresetTarget: async () => "C:\\Music\\preset.json",
     minimize: async () => {},

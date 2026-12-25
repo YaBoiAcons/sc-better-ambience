@@ -69,11 +69,6 @@ export function hintOf(trigger: Trigger, t: Translate): string {
   }
 }
 
-/** The same rule as `is_web_link` on the Rust side. */
-export function isWebLink(link: string): boolean {
-  return /^https:\/\/(?=.*\.)[!-~]+$/.test(link) && !/["'<>\\]/.test(link);
-}
-
 export function fileName(path: string): string {
   return path.split(/[\\/]/).filter(Boolean).at(-1) ?? path;
 }

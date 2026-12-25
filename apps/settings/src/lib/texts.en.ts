@@ -55,7 +55,6 @@ export const en = {
     "This file isn't a preset, or it was made with a newer version of Better Ambience.",
   "failure.preset_empty": "There's nothing to share yet. Give at least one scene music first.",
   "failure.preset_not_saved": "The preset couldn't be saved there. Choose another folder.",
-  "failure.link_not_opened": "The link couldn't be opened in your browser.",
 
   "welcome.title": "Welcome to Better Ambience",
   "welcome.step": "Step {step} of {steps}",
@@ -109,27 +108,20 @@ export const en = {
   "titles.current": "Currently tracked: {title}",
 
   "presets.intro":
-    "A preset assigns the songs of a playlist to places, contracts and situations. You only need the songs as files on your computer.",
+    "A preset sorts songs into places, contracts and situations. The ones you have as files go to the right scenes, all others are left out.",
   "presets.openFile": "Open preset file",
   "presets.content": "Songs: {songs} · Scenes: {scenes}",
-  "presets.step1": "Get the songs",
-  "presets.step1Hint":
-    "Better Ambience contains no music and downloads none. Put the songs into one folder. Subfolders are fine.",
-  "presets.openLink": "Open the playlist on {site}",
-  "presets.step2": "Choose the folder",
-  "presets.step2Hint": "The songs are recognised by their file names.",
+  "presets.step1": "Choose your music folder",
+  "presets.step1Hint": "The songs are recognised by their file names. Subfolders are included.",
   "presets.chooseFolder": "Choose folder",
   "presets.found": "{found} of {songs} songs found",
-  "presets.missing": "Not found: {count}",
-  "presets.step3": "Use the preset",
+  "presets.step2": "Use the preset",
   "presets.replace": "Remove my current music from all scenes first",
   "presets.apply": "Use preset",
   "presets.applied": "Done. The preset plays whenever the player is running.",
   "presets.shareIntro":
     "Turn your current scenes into a small file for other players. It contains song titles and scenes, but no music and no folders of your computer.",
   "presets.name": "Name",
-  "presets.link": "Link to the playlist (optional)",
-  "presets.linkInvalid": "Enter a complete link that starts with https://.",
   "presets.save": "Save preset",
   "presets.saved": "Preset saved",
 

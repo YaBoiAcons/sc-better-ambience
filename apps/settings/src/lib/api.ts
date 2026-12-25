@@ -99,14 +99,12 @@ export interface VisitedPlace extends Place {
 export interface Preset {
   format: number;
   name: string;
-  link: string | null;
   scenes: (Omit<Scene, "music" | "enabled"> & { songs: string[] })[];
 }
 
 export interface PresetMatch {
   scenes: Scene[];
   found: number;
-  missing: string[];
 }
 
 export interface Setup {
@@ -169,8 +167,7 @@ export type Failure =
   | "autostart_failed"
   | "preset_unreadable"
   | "preset_empty"
-  | "preset_not_saved"
-  | "link_not_opened";
+  | "preset_not_saved";
 
 export interface Api {
   load(): Promise<Setup>;
@@ -188,8 +185,7 @@ export interface Api {
   pickFolder(title: string): Promise<string[]>;
   readPreset(path: string): Promise<Preset>;
   searchPreset(preset: Preset, folder: string): Promise<PresetMatch>;
-  savePreset(path: string, name: string, link: string): Promise<void>;
-  openLink(link: string): Promise<void>;
+  savePreset(path: string, name: string): Promise<void>;
   pickPreset(title: string): Promise<string | null>;
   pickPresetTarget(title: string, name: string): Promise<string | null>;
   minimize(): Promise<void>;
@@ -229,8 +225,7 @@ async function native(): Promise<Api> {
     },
     readPreset: (path) => invoke("read_preset", { path }),
     searchPreset: (preset, folder) => invoke("search_preset", { preset, folder }),
-    savePreset: (path, name, link) => invoke("save_preset", { path, name, link }),
-    openLink: (link) => invoke("open_link", { link }),
+    savePreset: (path, name) => invoke("save_preset", { path, name }),
     pickPreset: (title) => open({ title, filters: presets }),
     pickPresetTarget: (title, name) =>
       save({ title, filters: presets, defaultPath: `${toFileName(name)}.json` }),
