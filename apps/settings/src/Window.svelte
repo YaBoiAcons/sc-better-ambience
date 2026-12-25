@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Store } from "./lib/store.svelte";
-  import Backdrop, { type View } from "./components/Backdrop.svelte";
+  import Backdrop from "./components/Backdrop.svelte";
   import Notice from "./components/Notice.svelte";
   import Rail, { type Page } from "./components/Rail.svelte";
   import SceneEditor from "./components/SceneEditor.svelte";
@@ -20,13 +20,6 @@
   let place = $state("Stanton");
   let content = $state<HTMLElement>();
   let pressed = false;
-  const view = $derived<View>(
-    page === "places" && place === "Pyro"
-      ? "pyro"
-      : page === "places" && place === "Nyx"
-        ? "nyx"
-        : "stanton",
-  );
 
   $effect(() => {
     document.documentElement.lang = store.language;
@@ -60,7 +53,7 @@
   {:else}
     <div class="body">
       <main bind:this={content}>
-        <Backdrop {view} />
+        <Backdrop />
         <SidePanel {store} title={t(`title.${page}`)} />
         <div class="page">
           {#if store.failure}
