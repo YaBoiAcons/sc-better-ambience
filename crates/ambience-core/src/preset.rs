@@ -1,7 +1,7 @@
 //! Presets: ready-made assignments of songs to situations that players can share.
 //!
-//! A preset holds song titles and a link to the place where the songs are, but no audio and no
-//! paths. Whoever uses it has the songs already and only chooses their folder.
+//! A preset holds song titles, but no audio, no paths and nothing about where the songs come from.
+//! Whoever uses it chooses a folder, and the songs that are there go to their scenes.
 
 use std::{
     collections::BTreeSet,
@@ -19,7 +19,6 @@ use crate::{
 /// Raised when older versions can no longer understand the files.
 const FORMAT: u32 = 1;
 const MAX_FILE_BYTES: u64 = 1024 * 1024;
-const MAX_LINK_LENGTH: usize = 2_000;
 
 /// The presets that come with the app, as JSON.
 const BUILT_IN: &[&str] = &[];
@@ -28,9 +27,6 @@ const BUILT_IN: &[&str] = &[];
 pub struct Preset {
     format: u32,
     pub name: String,
-    /// Where the songs are, such as a playlist.
-    #[serde(default)]
-    pub link: Option<String>,
     pub scenes: Vec<PresetScene>,
 }
 
@@ -52,7 +48,6 @@ pub struct Match {
     /// Scenes with the files that were found. Scenes without any are left out.
     pub scenes: Vec<Scene>,
     pub found: usize,
-    pub missing: Vec<String>,
 }
 
 pub fn built_in() -> Vec<Preset> {
@@ -69,24 +64,13 @@ pub fn read(path: &Path) -> io::Result<Preset> {
 }
 
 fn parse(text: &str) -> Option<Preset> {
-    let mut preset: Preset = serde_json::from_str(text.trim_start_matches('\u{feff}')).ok()?;
-    if preset.format > FORMAT || preset.name.trim().is_empty() {
-        return None;
-    }
-    preset.link = preset.link.filter(|link| is_web_link(link));
-    Some(preset)
-}
-
-/// Only links that a browser opens, because the text can come from a stranger.
-pub fn is_web_link(link: &str) -> bool {
-    link.len() <= MAX_LINK_LENGTH
-        && link.strip_prefix("https://").is_some_and(|rest| rest.contains('.'))
-        && link.chars().all(|c| c.is_ascii_graphic() && !matches!(c, '"' | '\'' | '<' | '>' | '\\'))
+    let preset: Preset = serde_json::from_str(text.trim_start_matches('\u{feff}')).ok()?;
+    (preset.format <= FORMAT && !preset.name.trim().is_empty()).then_some(preset)
 }
 
 impl Preset {
     /// Describes the active scenes of the settings. Folders are listed song by song.
-    pub fn from_config(config: &Config, name: &str, link: &str) -> Self {
+    pub fn from_config(config: &Config, name: &str) -> Self {
         let scenes = config
             .scenes
             .iter()
@@ -100,31 +84,28 @@ impl Preset {
             })
             .filter(|scene| !scene.songs.is_empty())
             .collect();
-        let link = Some(link.trim().to_owned()).filter(|link| is_web_link(link));
-        Self { format: FORMAT, name: name.trim().to_owned(), link, scenes }
+        Self { format: FORMAT, name: name.trim().to_owned(), scenes }
     }
 
     pub fn save(&self, path: &Path) -> io::Result<()> {
         store::save(path, self)
     }
 
-    /// Looks for the songs in a folder and everything inside it.
+    /// Looks for the songs in a folder and everything inside it. Songs that aren't there are left
+    /// out.
     pub fn search(&self, folder: &Path) -> Match {
         let files: Vec<File> =
             library::tracks(&[folder.to_owned()]).into_iter().map(File::new).collect();
-        let (mut found, mut missing) = (BTreeSet::new(), BTreeSet::new());
+        let mut found = BTreeSet::new();
         let mut scenes = Vec::new();
         for wanted in &self.scenes {
             let mut music = Vec::new();
             for song in &wanted.songs {
-                match find(song, &files) {
-                    Some(file) => {
-                        found.insert(song);
-                        if !music.contains(&file.path) {
-                            music.push(file.path.clone());
-                        }
+                if let Some(file) = find(song, &files) {
+                    found.insert(song);
+                    if !music.contains(&file.path) {
+                        music.push(file.path.clone());
                     }
-                    None => _ = missing.insert(song),
                 }
             }
             if !music.is_empty() {
@@ -139,8 +120,7 @@ impl Preset {
         // The settings app expects complete scenes.
         let mut config = Config { scenes, ..Config::default() };
         config.normalize();
-        let missing = missing.into_iter().cloned().collect();
-        Match { scenes: config.scenes, found: found.len(), missing }
+        Match { scenes: config.scenes, found: found.len() }
     }
 }
 
@@ -248,7 +228,7 @@ mod tests {
             volume: 0.5,
             combat_only: None,
         };
-        Preset { format: FORMAT, name: "Test".to_owned(), link: None, scenes: vec![scene] }
+        Preset { format: FORMAT, name: "Test".to_owned(), scenes: vec![scene] }
     }
 
     #[test]
@@ -285,7 +265,7 @@ mod tests {
                 "99 Stars",
             ]
         );
-        assert_eq!((result.found, result.missing), (5, vec!["Star".into(), "Unknown Song".into()]));
+        assert_eq!(result.found, 5);
         assert!(!result.scenes[0].shuffle);
         assert_eq!(result.scenes[0].volume, 0.5);
     }
@@ -294,8 +274,7 @@ mod tests {
     fn a_folder_without_the_songs_gives_no_scenes() {
         let folder = Folder::new("preset-empty", &["Something Else.mp3"]);
         let result = preset(&["Wanted"]).search(&folder.0);
-        assert!(result.scenes.is_empty());
-        assert_eq!(result.missing, ["Wanted"]);
+        assert_eq!(result, Match::default());
     }
 
     #[test]
@@ -312,7 +291,7 @@ mod tests {
             ],
             ..Config::default()
         };
-        let preset = Preset::from_config(&config, " My mix ", "https://example.com/list?id=1");
+        let preset = Preset::from_config(&config, " My mix ");
         let file = folder.0.join("preset.json");
         preset.save(&file).expect("saves");
 
@@ -329,16 +308,12 @@ mod tests {
         assert!(parse("{}").is_none());
         assert!(parse(r#"{"format":2,"name":"New","scenes":[]}"#).is_none());
         assert!(parse(r#"{"format":1,"name":" ","scenes":[]}"#).is_none());
-        let preset = parse(r#"{"format":1,"name":"Old","link":"file:///C:/x.exe","scenes":[]}"#);
-        assert_eq!(preset.expect("is a preset").link, None);
     }
 
     #[test]
-    fn only_web_links_are_accepted() {
-        assert!(is_web_link("https://www.youtube.com/playlist?list=PL123_-x&index=2"));
-        for link in ["", "http://example.com", "https://", "https://a.b c", "https://a.b\"&calc"] {
-            assert!(!is_web_link(link), "{link}");
-        }
+    fn unknown_details_of_a_file_are_ignored() {
+        let preset = parse(r#"{"format":1,"name":"Old","link":"https://a.b","scenes":[]}"#);
+        assert_eq!(preset.expect("is a preset").name, "Old");
     }
 
     #[test]

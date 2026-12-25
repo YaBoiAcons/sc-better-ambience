@@ -6,7 +6,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod autostart;
-mod browser;
 mod service;
 
 use std::{io, path::PathBuf};
@@ -35,7 +34,6 @@ enum Failure {
     PresetUnreadable,
     PresetEmpty,
     PresetNotSaved,
-    LinkNotOpened,
 }
 
 #[derive(Serialize)]
@@ -177,18 +175,13 @@ fn search_preset(preset: Preset, folder: PathBuf) -> Match {
 
 /// Writes the saved settings as a preset.
 #[tauri::command(async)]
-fn save_preset(path: PathBuf, name: String, link: String) -> Result<(), Failure> {
+fn save_preset(path: PathBuf, name: String) -> Result<(), Failure> {
     let config = Config::load().map_err(|_| Failure::SettingsUnreadable)?;
-    let preset = Preset::from_config(&config, &name, &link);
+    let preset = Preset::from_config(&config, &name);
     if preset.scenes.is_empty() {
         return Err(Failure::PresetEmpty);
     }
     preset.save(&path).map_err(|_| Failure::PresetNotSaved)
-}
-
-#[tauri::command(async)]
-fn open_link(link: String) -> Result<(), Failure> {
-    browser::open(&link).map_err(|_| Failure::LinkNotOpened)
 }
 
 #[tauri::command]
@@ -227,7 +220,6 @@ fn main() {
             read_preset,
             search_preset,
             save_preset,
-            open_link,
             audio_extensions,
         ])
         .run(tauri::generate_context!());

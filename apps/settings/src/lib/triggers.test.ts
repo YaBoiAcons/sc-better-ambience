@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Config, Trigger } from "./api";
 import { languageNames, texts, translator } from "./i18n";
 import { en } from "./texts.en";
-import { fileName, hintOf, isWebLink, keyOf, labelOf, newScene, sceneOf } from "./triggers";
+import { fileName, hintOf, keyOf, labelOf, newScene, sceneOf } from "./triggers";
 
 const lorville: Trigger = { kind: "place", place: { id: "", name: "Lorville" } };
 const law: Trigger = { kind: "jurisdiction", place: { id: "", name: "Lorville" } };
@@ -66,13 +66,6 @@ describe("texts", () => {
   it("write numbers like the language does", () => {
     expect(translator("de")("settings.seconds", { value: 1.5 })).toContain("1,5");
   });
-});
-
-it("accepts only links to web pages", () => {
-  expect(isWebLink("https://www.youtube.com/playlist?list=PL123_-x&index=2")).toBe(true);
-  for (const link of ["", "http://example.com", "https://", "https://a.b c", 'https://a.b"&c']) {
-    expect(isWebLink(link), link).toBe(false);
-  }
 });
 
 it("shortens paths to the file name", () => {

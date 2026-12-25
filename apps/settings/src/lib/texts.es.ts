@@ -68,7 +68,6 @@ export const es: Record<TextKey, string> = {
     "Todavía no hay nada que compartir. Añade primero música al menos a una escena.",
   "failure.preset_not_saved":
     "No se ha podido guardar el preajuste ahí. Elige otra carpeta.",
-  "failure.link_not_opened": "No se ha podido abrir el enlace en el navegador.",
 
   "welcome.title": "Te damos la bienvenida a Better Ambience",
   "welcome.step": "Paso {step} de {steps}",
@@ -122,27 +121,21 @@ export const es: Record<TextKey, string> = {
   "titles.current": "Contrato en seguimiento: {title}",
 
   "presets.intro":
-    "Un preajuste asigna las canciones de una lista de reproducción a lugares, contratos y situaciones. Solo necesitas tener las canciones como archivos en tu ordenador.",
+    "Un preajuste asigna canciones a lugares, contratos y situaciones. Las que tengas como archivos irán a las escenas correspondientes y el resto se omitirá.",
   "presets.openFile": "Abrir un preajuste",
   "presets.content": "Canciones: {songs} · Escenas: {scenes}",
-  "presets.step1": "Consigue las canciones",
+  "presets.step1": "Elige tu carpeta de música",
   "presets.step1Hint":
-    "Better Ambience no contiene música ni la descarga. Pon las canciones en una carpeta. Puede tener subcarpetas.",
-  "presets.openLink": "Abrir la lista en {site}",
-  "presets.step2": "Elige la carpeta",
-  "presets.step2Hint": "Las canciones se reconocen por el nombre del archivo.",
+    "Las canciones se reconocen por el nombre del archivo. También se buscan en las subcarpetas.",
   "presets.chooseFolder": "Elegir carpeta",
   "presets.found": "Canciones encontradas: {found} de {songs}",
-  "presets.missing": "No encontradas: {count}",
-  "presets.step3": "Aplica el preajuste",
+  "presets.step2": "Aplica el preajuste",
   "presets.replace": "Quitar antes mi música actual de todas las escenas",
   "presets.apply": "Aplicar",
   "presets.applied": "Listo. El preajuste suena en cuanto el reproductor está en marcha.",
   "presets.shareIntro":
     "Convierte tus escenas en un pequeño archivo para otros jugadores. Contiene títulos de canciones y escenas, pero no incluye música ni carpetas de tu ordenador.",
   "presets.name": "Nombre",
-  "presets.link": "Enlace a la lista de reproducción (opcional)",
-  "presets.linkInvalid": "Escribe un enlace completo que empiece por https://.",
   "presets.save": "Guardar preajuste",
   "presets.saved": "Preajuste guardado",
 

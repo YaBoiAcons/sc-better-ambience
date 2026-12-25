@@ -63,7 +63,6 @@ export const de: Record<TextKey, string> = {
     "Es gibt noch nichts zum Teilen. Gib zuerst mindestens einer Szene Musik.",
   "failure.preset_not_saved":
     "Das Preset konnte dort nicht gespeichert werden. Wähle einen anderen Ordner.",
-  "failure.link_not_opened": "Der Link ließ sich nicht im Browser öffnen.",
 
   "welcome.title": "Willkommen bei Better Ambience",
   "welcome.step": "Schritt {step} von {steps}",
@@ -117,27 +116,20 @@ export const de: Record<TextKey, string> = {
   "titles.current": "Gerade verfolgt: {title}",
 
   "presets.intro":
-    "Ein Preset ordnet die Songs einer Playlist Orten, Aufträgen und Situationen zu. Du brauchst nur die Songs als Dateien auf deinem Computer.",
+    "Ein Preset ordnet Songs Orten, Aufträgen und Situationen zu. Die Songs, die du als Dateien hast, landen in den passenden Szenen. Alle anderen werden einfach ausgelassen.",
   "presets.openFile": "Preset-Datei öffnen",
   "presets.content": "Songs: {songs} · Szenen: {scenes}",
-  "presets.step1": "Songs besorgen",
-  "presets.step1Hint":
-    "Better Ambience enthält keine Musik und lädt keine herunter. Lege die Songs in einen Ordner, Unterordner sind erlaubt.",
-  "presets.openLink": "Playlist auf {site} öffnen",
-  "presets.step2": "Ordner auswählen",
-  "presets.step2Hint": "Die Songs werden an ihren Dateinamen erkannt.",
+  "presets.step1": "Musikordner auswählen",
+  "presets.step1Hint": "Die Songs werden an ihren Dateinamen erkannt. Unterordner zählen mit.",
   "presets.chooseFolder": "Ordner auswählen",
   "presets.found": "{found} von {songs} Songs gefunden",
-  "presets.missing": "Nicht gefunden: {count}",
-  "presets.step3": "Preset übernehmen",
+  "presets.step2": "Preset übernehmen",
   "presets.replace": "Vorher meine bisherige Musik aus allen Szenen entfernen",
   "presets.apply": "Übernehmen",
   "presets.applied": "Fertig. Das Preset läuft, sobald der Player an ist.",
   "presets.shareIntro":
     "Mach aus deinen Szenen eine kleine Datei für andere Spieler. Sie enthält Songtitel und Szenen, aber keine Musik und keine Ordner deines Computers.",
   "presets.name": "Name",
-  "presets.link": "Link zur Playlist (optional)",
-  "presets.linkInvalid": "Gib einen vollständigen Link ein, der mit https:// beginnt.",
   "presets.save": "Preset speichern",
   "presets.saved": "Preset gespeichert",
 
