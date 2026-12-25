@@ -1,6 +1,6 @@
 # Better Ambience
 
-**English** · [Deutsch](README.de.md)
+**English** · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Français](README.fr.md) · [Español](README.es.md)
 
 **Music for Star Citizen that fits what you're doing.**
 
