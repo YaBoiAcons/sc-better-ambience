@@ -4,7 +4,7 @@
 
 **Musik für Star Citizen, passend zu dem, was du gerade machst.**
 
-![Das Fenster von Better Ambience mit Planeten, Städten und Monden, die jeweils eigene Musik haben können](docs/screenshot.de.png)
+![Das Fenster von Better Ambience mit Situationen wie Kampf oder Strahlung, die jeweils eigene Musik haben können](docs/screenshot.de.png)
 
 Better Ambience spielt Musik passend zum Spiel, zum Beispiel für Orte, Missionen oder Situationen wie einen Kampf. Beim Spielen läuft es im Hintergrund.
 
