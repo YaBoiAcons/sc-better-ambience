@@ -14,7 +14,6 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    /* Two lines fit between the title bar and the tabs, even in the smallest window. */
     min-height: 42px;
     padding: 6px 14px;
     line-height: 20px;

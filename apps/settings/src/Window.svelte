@@ -1,11 +1,11 @@
 <script lang="ts">
+  import type { Problem } from "./lib/api";
   import type { Store } from "./lib/store.svelte";
   import Backdrop from "./components/Backdrop.svelte";
   import Notice from "./components/Notice.svelte";
   import PlayerBar from "./components/PlayerBar.svelte";
   import Rail, { type Page } from "./components/Rail.svelte";
   import SceneEditor from "./components/SceneEditor.svelte";
-  import SidePanel from "./components/SidePanel.svelte";
   import TitleBar from "./components/TitleBar.svelte";
   import Missions from "./pages/Missions.svelte";
   import Places from "./pages/Places.svelte";
@@ -30,6 +30,12 @@
   function open(next: Page): void {
     page = next;
     store.editing = null;
+  }
+
+  function describe(problem: Problem): string {
+    return problem.kind === "unreadable_track"
+      ? t("problem.unreadable_track", { name: problem.name })
+      : t(`problem.${problem.kind}`);
   }
 
   /** Whether this happened in the editor or on a row, which open and close it on their own. */
@@ -57,16 +63,8 @@
     <div class="body">
       <main bind:this={content}>
         <Backdrop />
-        <SidePanel {store} title={t(`title.${page}`)} />
         <div class="page">
-          {#if store.failure}
-            <Notice failure>{t(`failure.${store.failure}`)}</Notice>
-          {:else if !store.passphraseStored && page !== "settings"}
-            <Notice>
-              {t("connect.banner")}
-              <button class="link" onclick={() => open("settings")}>{t("connect.open")}</button>
-            </Notice>
-          {/if}
+          <h1>{t(`title.${page}`)}</h1>
           {#if page === "places"}
             <Places {store} tab={place} ontab={(tab) => (place = tab)} />
           {:else if page === "missions"}
@@ -78,6 +76,19 @@
           {:else}
             <Settings {store} tab={settings} ontab={(tab) => (settings = tab)} />
           {/if}
+          <div class="notices">
+            {#if store.failure}
+              <Notice failure>{t(`failure.${store.failure}`)}</Notice>
+            {:else if !store.passphraseStored && page !== "settings"}
+              <Notice>
+                {t("connect.banner")}
+                <button class="link" onclick={() => open("settings")}>{t("connect.open")}</button>
+              </Notice>
+            {/if}
+            {#if store.status?.problem}
+              <Notice>{describe(store.status.problem)}</Notice>
+            {/if}
+          </div>
         </div>
         {#if store.editing}
           <SceneEditor {store} trigger={store.editing} />
@@ -132,23 +143,29 @@
     color: var(--text-2);
     pointer-events: none;
   }
-  /* The first row is as high as the title of the side panel, so the cards start level with the player. */
+  /* The title, the tabs, the content and the notices. */
   .page {
-    position: relative;
     display: grid;
     flex: 1;
-    grid-template: calc(var(--air) + 76px) minmax(0, 1fr) / minmax(0, 1fr);
+    grid-template: calc(var(--air) + 30px) auto minmax(0, 1fr) auto / minmax(0, 1fr);
     min-width: 0;
     padding-left: 36px;
   }
-  .page > :global(.tabs) {
+  h1 {
     align-self: end;
+    font-size: 33px;
+    font-weight: 700;
+    line-height: 38px;
+    white-space: nowrap;
+    text-shadow: 0 2px 14px #06141c99;
   }
-  /* A notice sits above the tabs and moves nothing. */
-  .page > :global(.notice) {
-    position: absolute;
-    right: 36px;
-    bottom: calc(100% - var(--air) - 22px);
-    left: 36px;
+  /* They sit above the player, so the tabs and the cards stay where they are. */
+  .notices {
+    display: grid;
+    gap: 8px;
+    padding-right: 36px;
+  }
+  .notices > :global(:last-child) {
+    margin-bottom: 14px;
   }
 </style>

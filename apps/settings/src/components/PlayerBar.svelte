@@ -3,7 +3,7 @@
   import type { Song } from "../lib/api";
   import { clock, positionAt } from "../lib/progress";
   import type { Store } from "../lib/store.svelte";
-  import { fileName } from "../lib/triggers";
+  import { fileName, labelOf } from "../lib/triggers";
   import Icon from "./Icon.svelte";
   import Marquee from "./Marquee.svelte";
   import Outputs from "./Outputs.svelte";
@@ -32,6 +32,12 @@
   const play = $derived(
     t(status ? (plays ? "player.pause" : "player.resume") : "player.start"),
   );
+  /** What the music is for. */
+  const scene = $derived.by(() => {
+    if (!status?.scene) return "";
+    const label = labelOf(status.scene, t);
+    return status.previewing ? `${t("player.preview")} · ${label}` : label;
+  });
   const mute = $derived(t(store.config.muted ? "volume.unmute" : "volume.mute"));
 
   $effect(() => {
@@ -55,7 +61,7 @@
 
   function togglePlay(): void {
     if (status) void store.ask({ command: "set_paused", paused: plays });
-    else void store.togglePlayer();
+    else void store.startPlayer();
   }
 
   async function seek(target: number): Promise<void> {
@@ -83,13 +89,24 @@
       {/if}
     </div>
     <div class="about">
+      {#if scene}<div class="scene"><Marquee text={scene} /></div>{/if}
       {#if song}
         <div class="title"><Marquee text={titleOf(song)} /></div>
         {#if song.artist}<div class="artist"><Marquee text={song.artist} /></div>{/if}
-      {:else if !path}
-        <p class="none">{t(status ? "player.nothing" : "player.off")}</p>
+      {:else if !path && !scene}
+        <p class="none">{t(status ? "player.nothing" : "player.hint")}</p>
       {/if}
     </div>
+    {#if status?.previewing}
+      <button
+        class="icon"
+        title={t("player.stopPreview")}
+        aria-label={t("player.stopPreview")}
+        onclick={() => store.ask({ command: "stop_preview" })}
+      >
+        <Icon name="stop" size={20} />
+      </button>
+    {/if}
   </div>
 
   <div class="controls">
@@ -221,10 +238,16 @@
     flex: 1;
     min-width: 0;
   }
+  .scene {
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--accent);
+  }
   .title {
     font-family: var(--head);
     font-size: 17px;
     font-weight: 600;
+    line-height: 1.35;
   }
   .artist {
     font-size: 13px;
