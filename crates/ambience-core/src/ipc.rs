@@ -33,6 +33,13 @@ pub enum Request {
     },
     StopPreview,
     NextTrack,
+    /// Start the track again, or go to the one before it if it has only just begun.
+    PreviousTrack,
+    /// Go on from another position of the track.
+    Seek {
+        position_ms: u64,
+    },
+    /// Pause or continue what plays at the moment, which can be a preview.
     SetPaused {
         paused: bool,
     },
@@ -70,6 +77,9 @@ pub struct Status {
     pub track: Option<String>,
     /// The current track with its folder.
     pub path: Option<PathBuf>,
+    pub position_ms: u64,
+    /// Not every file tells how long it is.
+    pub duration_ms: Option<u64>,
     /// The last problem worth showing, for example a file that can't be played.
     pub problem: Option<Problem>,
 }

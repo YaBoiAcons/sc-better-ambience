@@ -2,6 +2,7 @@ import type {
   Api, Config, Failure, Request, Scene, Setup, Status, Trigger, VisitedPlace,
 } from "./api";
 import { translator } from "./i18n";
+import { follow, type Progress } from "./progress";
 import { keyOf, newScene, sceneOf } from "./triggers";
 
 const STATUS_INTERVAL_MS = 1_000;
@@ -11,6 +12,7 @@ const SAVE_DELAY_MS = 250;
 export class Store {
   config: Config;
   status = $state<Status | null>(null);
+  progress = $state.raw<Progress | null>(null);
   visited = $state<VisitedPlace[]>([]);
   passphraseStored = $state(false);
   autostart = $state(false);
@@ -118,7 +120,9 @@ export class Store {
   async ask(request: Request): Promise<void> {
     const answer = this.#asking.then(() => this.api.ask($state.snapshot(request)));
     this.#asking = answer.catch(() => {});
-    this.status = await answer;
+    const status = await answer;
+    this.progress = status && follow(this.progress, status, performance.now());
+    this.status = status;
   }
 
   async togglePlayer(): Promise<void> {
@@ -161,8 +165,8 @@ export class Store {
   }
 
   isPlaying(trigger: Trigger): boolean {
-    const playing = this.status?.scene;
-    return !!playing && !!this.status?.track && keyOf(playing) === keyOf(trigger);
+    const { scene, track, paused } = this.status ?? {};
+    return !!scene && !!track && !paused && keyOf(scene) === keyOf(trigger);
   }
 
   async #poll(): Promise<void> {

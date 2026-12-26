@@ -38,6 +38,7 @@ const config: Config = {
   address: "127.0.0.1:2942",
   volume: 0.5,
   muted: false,
+  output: null,
   even_loudness: false,
   loudness: -16,
   combat_boost: 0,
@@ -62,6 +63,13 @@ const album = [
   "No Way Out", "Red Alert", "Shields Down", "Weapons Free",
 ].map((name) => `${name}.mp3`);
 
+const DURATION_MS = 214_000;
+/** A made-up picture for the songs of an album. */
+const cover = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" fill="#3a1220"/>' +
+    '<circle cx="42" cy="20" r="26" fill="#d9583b"/><path d="M0 46 60 30v30H0z" fill="#16202e"/></svg>',
+)}`;
+
 /** The made-up songs behind the music entries of a scene. */
 function songsOf(trigger: Trigger): string[] {
   const entries = sceneOf(config, trigger)?.music ?? [];
@@ -79,11 +87,25 @@ export function demo(): Api {
     scene: place("Lorville"),
     previewing: false,
     paused: false,
-    track: "Industrial Dawn.mp3",
+    track: null,
     path: null,
+    position_ms: 0,
+    duration_ms: null,
     problem: null,
   };
-  const play = (path: string | undefined) => ({ track: path ? fileName(path) : null, path: path ?? null });
+  /** When the song would have begun without pauses and jumps. */
+  let begun = 0;
+  const play = (path: string | undefined) => {
+    begun = performance.now();
+    return {
+      track: path ? fileName(path) : null,
+      path: path ?? null,
+      position_ms: 0,
+      duration_ms: path ? DURATION_MS : null,
+    };
+  };
+  status = { ...status, ...play(songsOf(place("Lorville"))[0]) };
+  begun -= 83_000;
   const params = new URLSearchParams(location.search);
   const firstRun = params.has("first");
   const fresh = firstRun || params.has("fresh");
@@ -119,21 +141,34 @@ export function demo(): Api {
     ask: async (request) => {
       if (!status) return null;
       if (request.command === "quit") return (status = null);
-      const songs = status.scene ? songsOf(status.scene) : [];
-      if (request.command === "set_paused") {
-        status = { ...status, paused: request.paused, ...play(request.paused ? undefined : songs[0]) };
+      if (!status.paused && status.path) {
+        status.position_ms = Math.min(performance.now() - begun, DURATION_MS);
       }
-      if (request.command === "next_track") {
-        const next = songs.indexOf(status.path ?? "") + 1;
-        status = { ...status, ...play(songs[next % songs.length]) };
+      const songs = status.scene ? songsOf(status.scene) : [];
+      const skip = (by: 1 | -1) => {
+        const next = songs.indexOf(status?.path ?? "") + by + songs.length;
+        return { paused: false, ...play(songs[next % songs.length]) };
+      };
+      if (request.command === "set_paused") {
+        status = { ...status, paused: request.paused };
+        begun = performance.now() - status.position_ms;
+      }
+      if (request.command === "seek") {
+        status = { ...status, position_ms: request.position_ms };
+        begun = performance.now() - request.position_ms;
+      }
+      if (request.command === "next_track") status = { ...status, ...skip(1) };
+      if (request.command === "previous_track") {
+        const again = status.position_ms >= 3_000;
+        status = { ...status, ...(again ? { paused: false, ...play(status.path ?? undefined) } : skip(-1)) };
       }
       if (request.command === "preview") {
         const { trigger, track = songsOf(request.trigger)[0] } = request;
-        status = { ...status, previewing: true, scene: trigger, ...play(track) };
+        status = { ...status, previewing: true, paused: false, scene: trigger, ...play(track) };
       }
       if (request.command === "stop_preview") {
         const scene = place("Lorville");
-        status = { ...status, previewing: false, scene, ...play(songsOf(scene)[0]) };
+        status = { ...status, previewing: false, paused: false, scene, ...play(songsOf(scene)[0]) };
       }
       return { ...status };
     },
@@ -142,7 +177,8 @@ export function demo(): Api {
         version: "0.1.0",
         connection: "waiting_for_game",
         snapshot: { session: "offline", places: [], mission: null },
-        scene: null, previewing: false, paused: false, track: null, path: null, problem: null,
+        scene: null, previewing: false, paused: false, track: null, path: null,
+        position_ms: 0, duration_ms: null, problem: null,
       };
     },
     setAutostart: async () => {},
@@ -153,6 +189,18 @@ export function demo(): Api {
         folder: !path.includes("."),
         tracks: path.includes("missing") ? 0 : path.includes(".") ? 1 : album.length,
       })),
+    song: async (path) =>
+      path.includes("Ash and Steel")
+        ? { title: null, artist: null, cover: null }
+        : {
+            title: `${fileName(path).replace(/\.[^.]+$/, "")} (Extended Version from the Original Score)`,
+            artist: "The Lorville Workers' Orchestra",
+            cover,
+          },
+    outputs: async () => [
+      { id: "wasapi:1", name: "Speakers (Realtek(R) Audio)" },
+      { id: "wasapi:2", name: "Headphones (Wireless Headset)" },
+    ],
     tracks: async (folder) => album.map((name) => `${folder}\\${name}`),
     pickFiles: async () => music("New Song.mp3"),
     pickFolder: async () => music("New Folder"),

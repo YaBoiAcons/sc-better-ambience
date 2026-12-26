@@ -1,3 +1,8 @@
+<script lang="ts" module>
+  const tabs = ["connection", "playback", "priority", "window", "language", "about"] as const;
+  export type SettingsTab = (typeof tabs)[number];
+</script>
+
 <script lang="ts">
   import type { Group } from "../lib/api";
   import type { Store } from "../lib/store.svelte";
@@ -6,15 +11,19 @@
   import Content from "../components/Content.svelte";
   import Icon from "../components/Icon.svelte";
   import LanguageList from "../components/LanguageList.svelte";
+  import Outputs from "../components/Outputs.svelte";
   import SceneCard from "../components/SceneCard.svelte";
   import Slider from "../components/Slider.svelte";
   import Switch from "../components/Switch.svelte";
   import Tabs from "../components/Tabs.svelte";
 
-  const { store }: { store: Store } = $props();
+  interface Props {
+    store: Store;
+    tab: SettingsTab;
+    ontab: (tab: SettingsTab) => void;
+  }
+  const { store, tab, ontab }: Props = $props();
   const t = $derived(store.t);
-  const tabs = ["connection", "playback", "priority", "window", "language", "about"] as const;
-  let tab = $state<(typeof tabs)[number]>("connection");
   /** The loudness in LUFS that is called normal. */
   const NORMAL = -16;
 
@@ -41,7 +50,7 @@
 <Tabs
   tabs={tabs.map((id) => ({ id, label: t(`tab.${id}`) }))}
   selected={tab}
-  onselect={(id) => (tab = id)}
+  onselect={ontab}
 />
 
 <Content {tab}>
@@ -65,6 +74,7 @@
             <p class="hint">{t("settings.addressHint")}</p>
           </div>
         {:else if tab === "playback"}
+          <div><Outputs {store} titled /></div>
           <div>
             <Switch
               checked={store.config.even_loudness}

@@ -200,6 +200,14 @@ pub enum OnClose {
     Quit,
 }
 
+/// A device that plays sound, as Windows knows it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AudioDevice {
+    pub id: String,
+    /// Finds the device again when its id changes, for example at another USB port.
+    pub name: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Config {
@@ -211,6 +219,8 @@ pub struct Config {
     pub volume: f32,
     /// Silences the music without forgetting the volume.
     pub muted: bool,
+    /// Where the music plays. `None` stands for the default device of Windows.
+    pub output: Option<AudioDevice>,
     /// Brings all tracks to the same loudness.
     pub even_loudness: bool,
     /// That loudness in LUFS.
@@ -232,6 +242,7 @@ impl Default for Config {
             address: DEFAULT_ADDRESS.to_owned(),
             volume: 0.5,
             muted: false,
+            output: None,
             even_loudness: false,
             loudness: DEFAULT_LOUDNESS,
             combat_boost: 0.0,
@@ -379,6 +390,7 @@ mod tests {
     #[test]
     fn settings_survive_a_round_trip() {
         let config = Config {
+            output: Some(AudioDevice { id: "wasapi:1".to_owned(), name: "Headset".to_owned() }),
             scenes: vec![
                 Scene::new(
                     Trigger::Place {
@@ -455,6 +467,7 @@ mod tests {
             serde_json::from_str(r#"{"scenes":[{"trigger":{"kind":"combat"}}]}"#).expect("parses");
         assert_eq!(config.fade_ms, 3_000);
         assert_eq!(config.on_close, OnClose::Tray);
+        assert_eq!(config.output, None);
         assert!(config.scenes[0].enabled && config.scenes[0].shuffle);
         assert!(!config.scenes[0].is_playable());
     }

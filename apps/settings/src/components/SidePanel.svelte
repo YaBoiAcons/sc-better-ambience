@@ -21,34 +21,20 @@
 
   <section class="cut now">
     {#if status}
-      <p class="label">{t(status.previewing ? "player.preview" : "player.now")}</p>
-      {#if status.scene}
-        <p class="scene">{labelOf(status.scene, t)}</p>
-        <p class="track" title={status.track}>{status.track ?? "–"}</p>
-      {:else}
-        <p class="scene none">{t("player.nothing")}</p>
-      {/if}
-      <!-- These belong to the music that is previewed in the editor, so they leave it open. -->
-      <div class="controls" data-editing>
+      <div class="state">
+        <p class="label">
+          {t(status.previewing ? "player.preview" : status.paused ? "player.paused" : "player.now")}
+        </p>
         {#if status.previewing}
-          <button class="link" onclick={() => store.ask({ command: "stop_preview" })}>
+          <!-- It belongs to the music that is previewed in the editor, so it leaves it open. -->
+          <button class="link" data-editing onclick={() => store.ask({ command: "stop_preview" })}>
             <Icon name="stop" size={16} />{t("editor.stop")}
-          </button>
-        {:else}
-          <button
-            class="link"
-            onclick={() => store.ask({ command: "set_paused", paused: !status.paused })}
-          >
-            <Icon name={status.paused ? "play" : "pause"} size={16} />
-            {t(status.paused ? "player.resume" : "player.pause")}
-          </button>
-        {/if}
-        {#if status.track}
-          <button class="link" onclick={() => store.ask({ command: "next_track" })}>
-            <Icon name="next" size={16} />{t("player.next")}
           </button>
         {/if}
       </div>
+      <p class={["scene", { none: !status.scene }]}>
+        {status.scene ? labelOf(status.scene, t) : t("player.nothing")}
+      </p>
     {:else}
       <p class="label">{t("player.title")}</p>
       <p class="scene none">{t("player.off")}</p>
@@ -93,8 +79,12 @@
   }
   .now {
     --fill: #0b2230ee;
-    min-height: 136px;
+    min-height: 80px;
     padding: 14px 16px 16px;
+  }
+  .state {
+    display: flex;
+    justify-content: space-between;
   }
   .scene {
     margin-top: 4px;
@@ -106,22 +96,10 @@
   .none {
     color: var(--text-2);
   }
-  .track {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--text-2);
-  }
   .hint {
     margin-top: 6px;
     font-size: 13px;
     color: var(--text-2);
-  }
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 18px;
-    margin-top: 12px;
   }
   .button {
     height: 50px;
