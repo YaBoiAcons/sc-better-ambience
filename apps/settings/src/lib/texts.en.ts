@@ -136,6 +136,8 @@ export const en = {
   "places.visitedEmpty": "Places appear here while you play",
   "places.visitedEmptyHint":
     "Every place you visit is added to this list, so you can give outposts, caves and stations their own music.",
+  "places.stored": "{count} visited places are stored without date or time.",
+  "places.forget": "Forget visited places",
   "places.noMatch": "No visited place matches “{text}”.",
 
   "search.add": "Add rule",
@@ -329,9 +331,6 @@ export const en = {
   "settings.privacy": "Your data",
   "settings.privacyText":
     "Everything stays on this computer. Better Ambience has no servers, no account and no tracking. It only goes online to look for new versions. It only reads the telemetry that the game offers on your own computer and never controls the game.",
-  "settings.visited": "{count} visited places are stored without date or time.",
-  "settings.visitedNone": "No visited places are stored.",
-  "settings.visitedClear": "Forget visited places",
   "settings.legal":
     "This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.",
   "settings.version": "Version {version}",

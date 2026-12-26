@@ -76,7 +76,7 @@ La primera compilación tarda unos diez minutos. Después encontrarás `Better-A
 
 Todo se queda en tu ordenador: sin cuentas, sin anuncios y sin rastreo. Better Ambience solo lee lo que el propio juego pone a disposición de otros programas. Nunca controla el juego, no cambia sus archivos ni accede a su memoria. Solo se conecta a Internet para preguntar a GitHub por versiones nuevas, y puedes desactivarlo en las opciones.
 
-Tus ajustes, los nombres de los lugares visitados y el volumen de tus canciones están en `%APPDATA%\Better Ambience`. Allí se guarda también la frase de contraseña, cifrada para tu cuenta de Windows. Puedes borrar los lugares y la frase de contraseña en Opciones, y eliminar la carpeta después de desinstalar la aplicación.
+Tus ajustes, los nombres de los lugares visitados y el volumen de tus canciones están en `%APPDATA%\Better Ambience`. Allí se guarda también la frase de contraseña, cifrada para tu cuenta de Windows. Puedes borrar los lugares en **Lugares → Visitados** y la frase de contraseña en Opciones, y eliminar la carpeta después de desinstalar la aplicación.
 
 ## Ayuda
 

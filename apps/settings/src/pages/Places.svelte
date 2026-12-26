@@ -117,6 +117,10 @@
       .slice(0, MOST_RESULTS),
   );
 
+  async function forget(): Promise<void> {
+    if (await store.attempt(() => store.api.forgetPlaces())) store.visited = [];
+  }
+
   function steer(event: KeyboardEvent): void {
     if (event.isComposing || !search) return;
     if (event.key === "Escape") {
@@ -222,6 +226,10 @@
       />
       {#if found.length}
         <SceneCard>
+          <div class="stored">
+            <span>{t("places.stored", { count: store.visited.length })}</span>
+            <button class="link danger" onclick={forget}>{t("places.forget")}</button>
+          </div>
           {#each found as place (place.id)}
             <SceneRow {store} trigger={at(place.name, place.id)} detail={place.path.join(" › ")} />
           {/each}
@@ -262,6 +270,21 @@
   }
   .world > :global(.cut) {
     margin-bottom: 12px;
+  }
+  .stored {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 20px;
+    margin-bottom: 8px;
+    padding: 4px 16px 12px;
+    font-size: 13px;
+    color: var(--text-3);
+    border-bottom: 1px solid var(--line);
+  }
+  .stored .link {
+    font-size: 14px;
   }
   h3 {
     margin: 4px 16px 2px;
