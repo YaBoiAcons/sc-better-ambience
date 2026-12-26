@@ -13,7 +13,7 @@ Better Ambience spielt Musik passend zum Spiel, zum Beispiel für Orte, Missione
 - **Orte:** Planeten, Monde, Städte und Stationen in Stanton, Pyro und Nyx, dazu jeder Ort, den du besuchst.
 - **Aufträge:** Musik für eine Auftragsart, zum Beispiel Kopfgeld oder Fracht, oder für einen einzelnen Titel.
 - **Situationen:** Kampf, Quantum Travel, Mining, Weltraumspaziergänge, Hauptmenü und mehr.
-- **Cockpit-Radio:** Dein eigener Sender, wenn du am Steuer sitzt.
+- **Cockpit-Radio:** Dein eigener Sender, wenn du am Steuer sitzt, oder Musik für ein einzelnes Schiff.
 - **Presets:** Nutze eine Musikauswahl, die jemand anderes zusammengestellt hat, oder teile deine eigene.
 - **Weicher Klang:** Songs blenden ineinander über und laufen auf Wunsch alle gleich laut.
 - **Sparsam:** Der Player braucht nur wenige Megabyte Speicher.

@@ -18,6 +18,7 @@ mod ship;
 mod telemetry;
 mod tracker;
 mod tray;
+mod trip;
 
 use std::process::ExitCode;
 

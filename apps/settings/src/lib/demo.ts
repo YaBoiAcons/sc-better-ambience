@@ -80,7 +80,7 @@ const config: Config = {
   combat_boost: 0,
   fade_ms: 3000,
   priority: [
-    "life", "combat", "travel", "activity", "cockpit", "mission", "place", "surroundings",
+    "life", "combat", "danger", "travel", "activity", "cockpit", "mission", "place", "surroundings",
   ],
   scenes: [
     [place("Lorville"), music("Industrial Dawn.mp3", "Ash and Steel.flac")] as const,
@@ -119,7 +119,7 @@ export function demo(): Api {
   let status: Status | null = {
     version: "0.1.0",
     connection: "connected",
-    snapshot: { session: "in_game", places, mission: { title: "Small Cargo Haul" } },
+    snapshot: { session: "in_game", places, mission: { title: "Small Cargo Haul" }, vehicle: null },
     scene: place("Lorville"),
     previewing: false,
     paused: false,
@@ -212,7 +212,7 @@ export function demo(): Api {
       status = {
         version: "0.1.0",
         connection: "waiting_for_game",
-        snapshot: { session: "offline", places: [], mission: null },
+        snapshot: { session: "offline", places: [], mission: null, vehicle: null },
         scene: null, previewing: false, paused: false, track: null, path: null,
         position_ms: 0, duration_ms: null, problem: null,
       };

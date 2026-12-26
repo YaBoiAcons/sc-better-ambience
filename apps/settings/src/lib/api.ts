@@ -1,6 +1,6 @@
 /** The commands of the Rust side, see `src-tauri/src/main.rs`. */
 
-export type Activity = "mining" | "salvage" | "refueling";
+export type Activity = "mining" | "salvage" | "refueling" | "scanning" | "turret" | "stealth";
 
 export type MissionCategory =
   | "bounty"
@@ -24,18 +24,26 @@ export type Trigger =
   | { kind: "place"; place: Place; system?: string }
   | { kind: "jurisdiction"; place: Place }
   | { kind: "mission"; category: MissionCategory }
-  | { kind: "mission_title"; text: string }
+  | { kind: "mission_title" | "vehicle"; text: string }
   | { kind: "activity"; activity: Activity }
   | {
       kind:
         | "dead"
         | "downed"
         | "combat"
+        | "weak"
+        | "radiation"
+        | "wanted"
+        | "quantum_prepare"
         | "quantum_travel"
+        | "quantum_arrival"
         | "cockpit"
         | "any_mission"
         | "armistice"
         | "eva"
+        | "hot"
+        | "cold"
+        | "driving"
         | "landed"
         | "atmosphere"
         | "space"
@@ -48,6 +56,7 @@ export type Trigger =
 export type Group =
   | "life"
   | "combat"
+  | "danger"
   | "travel"
   | "activity"
   | "cockpit"
@@ -146,7 +155,12 @@ export type Problem =
 export interface Status {
   version: string;
   connection: Connection;
-  snapshot: { session: string; places: Place[]; mission: { title: string } | null };
+  snapshot: {
+    session: string;
+    places: Place[];
+    mission: { title: string } | null;
+    vehicle: { name: string } | null;
+  };
   scene: Trigger | null;
   previewing: boolean;
   paused: boolean;

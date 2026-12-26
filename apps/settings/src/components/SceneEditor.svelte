@@ -192,7 +192,7 @@
         <Icon name="play" />{t("editor.preview")}
       </button>
     {/if}
-    {#if trigger.kind === "mission_title"}
+    {#if trigger.kind === "mission_title" || trigger.kind === "vehicle"}
       <button class="link danger" onclick={() => store.remove(trigger)}>{t("editor.deleteRule")}</button>
     {/if}
   </footer>

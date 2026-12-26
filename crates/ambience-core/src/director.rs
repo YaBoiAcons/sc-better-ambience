@@ -90,14 +90,24 @@ pub fn pick<'a>(config: &'a Config, snapshot: &Snapshot) -> Option<&'a Scene> {
 /// compared inside one group.
 fn fit(trigger: &Trigger, snapshot: &Snapshot) -> Option<usize> {
     let when = |applies: bool, fit: usize| applies.then_some(fit);
+    let flying = snapshot.piloting && !snapshot.driving && !snapshot.landed;
     match trigger {
         Trigger::Dead => when(snapshot.life == Life::Dead, 1),
         // Without music for death, the music for being downed simply goes on.
         Trigger::Downed => when(snapshot.life != Life::Alive, 0),
         Trigger::Combat => when(snapshot.is_fighting(), 0),
-        Trigger::QuantumTravel => when(snapshot.quantum_travel, 0),
+        Trigger::Weak => when(snapshot.weak, 2),
+        Trigger::Radiation => when(snapshot.radiation, 1),
+        Trigger::Wanted => when(snapshot.wanted, 0),
+        Trigger::QuantumPrepare => when(snapshot.quantum_prepare, 1),
+        Trigger::QuantumTravel => when(snapshot.quantum_travel, 1),
+        Trigger::QuantumArrival => when(snapshot.quantum_arrival, 0),
         Trigger::Activity { activity } => when(snapshot.activity == Some(*activity), 0),
         Trigger::Cockpit => when(snapshot.in_cockpit, 0),
+        Trigger::Vehicle { text } => {
+            // A longer text describes the vehicle more precisely.
+            when(snapshot.vehicle.as_ref()?.is_called(text), 1 + text.len())
+        }
         Trigger::MissionTitle { text } => {
             let title = snapshot.mission.as_ref()?.title.to_lowercase();
             // A longer text describes the contract more precisely.
@@ -126,11 +136,12 @@ fn fit(trigger: &Trigger, snapshot: &Snapshot) -> Option<usize> {
         }
         Trigger::Armistice => when(snapshot.armistice, 5),
         Trigger::Eva => when(snapshot.movement == Movement::Eva, 4),
-        Trigger::Landed => when(snapshot.piloting && snapshot.landed, 3),
-        Trigger::Atmosphere => {
-            when(snapshot.piloting && !snapshot.landed && snapshot.in_atmosphere, 2)
-        }
-        Trigger::Space => when(snapshot.piloting && !snapshot.landed && !snapshot.in_atmosphere, 1),
+        Trigger::Hot => when(snapshot.hot, 4),
+        Trigger::Cold => when(snapshot.cold, 4),
+        Trigger::Driving => when(snapshot.driving, 3),
+        Trigger::Landed => when(snapshot.piloting && !snapshot.driving && snapshot.landed, 3),
+        Trigger::Atmosphere => when(flying && snapshot.in_atmosphere, 2),
+        Trigger::Space => when(flying && !snapshot.in_atmosphere, 1),
         Trigger::OnFoot => when(snapshot.movement == Movement::OnFoot, 0),
         Trigger::MainMenu | Trigger::Loading | Trigger::Anywhere => None,
     }
@@ -141,7 +152,7 @@ mod tests {
     use super::*;
     use crate::{
         mission::MissionCategory,
-        snapshot::{Activity, Mission, Place},
+        snapshot::{Activity, Mission, Place, Vehicle},
     };
 
     fn place(name: &str) -> Place {
@@ -208,6 +219,43 @@ mod tests {
             let snapshot = Snapshot { places, ..in_game() };
             assert_eq!(picked(&config, &snapshot), Some(gateway(system)));
         }
+    }
+
+    #[test]
+    fn music_for_one_ship_comes_before_the_radio() {
+        let named = |text: &str| Trigger::Vehicle { text: text.to_owned() };
+        let config = config([Trigger::Cockpit, named("Cutlass"), named("Cutlass Red")]);
+        for (name, expected) in [
+            ("Drake Cutlass Red", named("Cutlass Red")),
+            ("Drake Cutlass Black", named("Cutlass")),
+            ("Aegis Gladius", Trigger::Cockpit),
+        ] {
+            let vehicle = Some(Vehicle { name: name.to_owned(), ..Vehicle::default() });
+            let snapshot = Snapshot { vehicle, in_cockpit: true, piloting: true, ..in_game() };
+            assert_eq!(picked(&config, &snapshot), Some(expected));
+        }
+    }
+
+    #[test]
+    fn a_ground_vehicle_never_flies() {
+        let config = config([Trigger::Space, Trigger::Atmosphere, Trigger::Landed]);
+        for in_atmosphere in [false, true] {
+            let ship = Snapshot { piloting: true, in_atmosphere, ..in_game() };
+            assert!(picked(&config, &ship).is_some());
+            for landed in [false, true] {
+                let rover = Snapshot { driving: true, landed, ..ship.clone() };
+                assert_eq!(picked(&config, &rover), None);
+            }
+        }
+    }
+
+    #[test]
+    fn a_new_alignment_ends_the_music_of_the_arrival() {
+        let config = config([Trigger::QuantumArrival, Trigger::QuantumPrepare]);
+        let arrived = Snapshot { quantum_arrival: true, ..in_game() };
+        assert_eq!(picked(&config, &arrived), Some(Trigger::QuantumArrival));
+        let again = Snapshot { quantum_prepare: true, ..arrived };
+        assert_eq!(picked(&config, &again), Some(Trigger::QuantumPrepare));
     }
 
     #[test]

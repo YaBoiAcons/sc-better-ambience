@@ -6,7 +6,7 @@ use sc_telemetry_proto::v1::{
     ActorContract, ActorFrame, ActorLocation, ActorLocomotionState, ActorOperatorMode, ActorState,
     ContractDetails, ContractObjective, GameFrame, GameState, LocationName, QuantumTravelState,
     TelemetryStreamResponse, VehicleFlight, VehicleFlightInstruments, VehicleFrame,
-    VehicleQuantumTravel, VehicleShields, VehicleState,
+    VehicleQuantumTravel, VehicleShields, VehicleState, VehicleType,
 };
 
 /// The frame interval of the real game.
@@ -43,18 +43,22 @@ pub fn steps() -> Vec<Step> {
         step("on foot in Lorville", on_foot(LORVILLE)),
         step("flying over Hurston", flying(HURSTON, |vehicle| air(vehicle, 0.8))),
         step("flying in space", flying(DEEP_SPACE, |_| {})),
+        step("preparing a jump", quantum(QuantumTravelState::Aligning)),
+        step("quantum travel", quantum(QuantumTravelState::Traveling)),
+        step("arrival", quantum(QuantumTravelState::Cooldown)),
+        step("mining", in_mode(ActorOperatorMode::Mining)),
+        step("scanning", in_mode(ActorOperatorMode::Scanning)),
         step(
-            "quantum travel",
-            flying(DEEP_SPACE, |vehicle| {
-                vehicle.quantum_travel = Some(VehicleQuantumTravel {
-                    state: QuantumTravelState::Traveling.into(),
-                    ..Default::default()
-                });
+            "driving on Hurston",
+            flying(HURSTON, |vehicle| {
+                "Tumbril Cyclone".clone_into(&mut vehicle.name);
+                vehicle.r#type = VehicleType::Ground.into();
+                air(vehicle, 0.8);
             }),
         ),
-        step("mining", {
-            let mut frame = flying(DEEP_SPACE, |_| {});
-            state(&mut frame).operator_mode = Some(ActorOperatorMode::Mining.into());
+        step("wanted", {
+            let mut frame = on_foot(HURSTON);
+            state(&mut frame).crime_stat = 3;
             frame
         }),
         step("bounty, on the way", hunting(1, "Go to a wreck site to find the Target.", 0)),
@@ -94,9 +98,26 @@ fn flying(
 ) -> TelemetryStreamResponse {
     let mut frame = on_foot(places);
     state(&mut frame).locomotion = ActorLocomotionState::Seated.into();
-    let mut vehicle = VehicleState::default();
+    let mut vehicle = VehicleState {
+        name: "Aegis Gladius".into(),
+        r#type: VehicleType::Spaceship.into(),
+        ..Default::default()
+    };
     change(&mut vehicle);
     frame.vehicle = Some(VehicleFrame { state: Some(vehicle) });
+    frame
+}
+
+fn quantum(state: QuantumTravelState) -> TelemetryStreamResponse {
+    flying(DEEP_SPACE, |vehicle| {
+        vehicle.quantum_travel =
+            Some(VehicleQuantumTravel { state: state.into(), ..Default::default() });
+    })
+}
+
+fn in_mode(mode: ActorOperatorMode) -> TelemetryStreamResponse {
+    let mut frame = flying(DEEP_SPACE, |_| {});
+    state(&mut frame).operator_mode = Some(mode.into());
     frame
 }
 

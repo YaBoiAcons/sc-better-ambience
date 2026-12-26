@@ -13,7 +13,7 @@ Better Ambience plays music that fits the game, for example for locations, missi
 - **Places:** planets, moons, cities and stations in Stanton, Pyro and Nyx, plus every place you visit.
 - **Contracts:** music for a type of contract, such as bounty or hauling, or for a single title.
 - **Situations:** combat, quantum travel, mining, spacewalks, the main menu and more.
-- **Cockpit radio:** your own station while you sit at the controls.
+- **Cockpit radio:** your own station while you sit at the controls, or music for a single ship.
 - **Presets:** use a music set that somebody else put together, or share your own.
 - **Smooth sound:** songs fade into each other and can all play equally loud.
 - **Light:** the player needs only a few megabytes of memory.
