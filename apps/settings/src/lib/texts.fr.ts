@@ -124,15 +124,23 @@ export const fr: Record<TextKey, string> = {
     "Chaque lieu que vous visitez rejoint cette liste. Les avant-postes, les grottes et les stations peuvent ainsi avoir leur propre musique.",
   "places.noMatch": "Aucun lieu visité ne correspond à «\u00a0{text}\u00a0».",
 
-  "titles.label": "Texte contenu dans le titre du contrat",
+  "titles.label": "Rechercher un contrat",
   "titles.placeholder": "Pilot in Distress",
   "titles.add": "Ajouter une règle",
   "titles.empty": "Donnez sa propre musique à un contrat",
   "titles.emptyHint":
-    "Saisissez une partie de son titre. La règle s'applique tant que vous suivez un contrat dont le titre contient ce texte.",
+    "Recherchez un contrat ou saisissez une partie de son titre. La règle s'applique tant que vous suivez un contrat dont le titre contient ce texte.",
   "titles.required": "Saisissez d'abord une partie du titre.",
   "titles.exists": "Il existe déjà une règle pour ce texte.",
   "titles.current": "Contrat suivi\u00a0: {title}",
+  "titles.matches": "Contrats correspondants",
+  "titles.similar": "Contrats similaires",
+  "titles.covered": "Titres connus avec ce texte\u00a0: {count}",
+  "titles.uncovered": "Aucun titre connu ne contient exactement ce texte.",
+  "titles.none": "Aucun titre connu n'est similaire. Vous pouvez quand même ajouter votre texte comme règle.",
+  "titles.known": "A une règle",
+  "titles.source":
+    "Les suggestions sont des titres anglais de Star Citizen Alpha 5.0. Si votre jeu affiche un autre titre, saisissez-en une partie et ajoutez la règle.",
 
   "presets.intro":
     "Un préréglage associe des morceaux à des lieux, des contrats et des situations. Ceux que vous possédez sous forme de fichiers sont placés dans les bonnes scènes, les autres sont simplement ignorés.",

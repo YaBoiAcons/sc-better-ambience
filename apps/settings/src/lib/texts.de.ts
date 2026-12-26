@@ -120,15 +120,23 @@ export const de: Record<TextKey, string> = {
     "Jeder besuchte Ort kommt in diese Liste. So bekommen auch Außenposten, Höhlen und Stationen eigene Musik.",
   "places.noMatch": "Kein besuchter Ort passt zu „{text}“.",
 
-  "titles.label": "Text im Titel des Auftrags",
+  "titles.label": "Auftrag suchen",
   "titles.placeholder": "Pilot in Distress",
   "titles.add": "Regel hinzufügen",
   "titles.empty": "Gib einem Auftrag eigene Musik",
   "titles.emptyHint":
-    "Gib einen Teil des Titels ein. Die Regel gilt, solange du einen Auftrag verfolgst, dessen Titel den Text enthält.",
+    "Suche einen Auftrag oder gib einen Teil seines Titels ein. Die Regel gilt, solange du einen Auftrag verfolgst, dessen Titel den Text enthält.",
   "titles.required": "Gib zuerst einen Teil des Titels ein.",
   "titles.exists": "Für diesen Text gibt es schon eine Regel.",
   "titles.current": "Gerade verfolgt: {title}",
+  "titles.matches": "Passende Aufträge",
+  "titles.similar": "Ähnliche Aufträge",
+  "titles.covered": "Bekannte Titel mit diesem Text: {count}",
+  "titles.uncovered": "Kein bekannter Titel enthält genau diesen Text.",
+  "titles.none": "Kein bekannter Titel ist ähnlich. Du kannst deinen Text trotzdem als Regel hinzufügen.",
+  "titles.known": "Hat eine Regel",
+  "titles.source":
+    "Die Vorschläge sind englische Titel aus Star Citizen Alpha 5.0. Wenn dein Spiel einen anderen Titel zeigt, gib einen Teil davon ein und füge die Regel hinzu.",
 
   "presets.intro":
     "Ein Preset ordnet Songs Orten, Aufträgen und Situationen zu. Die Songs, die du als Dateien hast, landen in den passenden Szenen. Alle anderen werden einfach ausgelassen.",
