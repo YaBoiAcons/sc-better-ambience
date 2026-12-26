@@ -255,7 +255,8 @@ export const de: Record<TextKey, string> = {
   "hint.wanted": "Solange du einen CrimeStat hast",
   "hint.quantum_prepare": "Solange sich dein Quantenantrieb auf das Ziel ausrichtet",
   "hint.quantum_travel": "Vom Abflug bis zur Ankunft",
-  "hint.quantum_arrival": "In der ersten Minute nach einem Quantum Travel, bis du landest",
+  "hint.quantum_arrival":
+    "In der ersten Minute nach einem Quantum Travel, bis du landest oder etwas tust",
   "hint.cockpit": "Solange du am Steuer oder auf einem Crewplatz sitzt",
   "hint.any_mission": "Aufträge, deren Art keine eigene Musik hat",
   "hint.armistice": "Wo Waffen verboten sind",

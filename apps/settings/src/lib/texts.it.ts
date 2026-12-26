@@ -257,7 +257,7 @@ export const it: Record<TextKey, string> = {
   "hint.wanted": "Finché hai un CrimeStat",
   "hint.quantum_prepare": "Finché il motore quantum si allinea con la destinazione",
   "hint.quantum_travel": "Dalla partenza all'arrivo",
-  "hint.quantum_arrival": "Il primo minuto dopo un viaggio quantum, finché non atterri",
+  "hint.quantum_arrival": "Il primo minuto dopo un viaggio quantum, finché non atterri o fai altro",
   "hint.cockpit": "Finché sei ai comandi o in una postazione dell'equipaggio",
   "hint.any_mission": "Contratti il cui tipo non ha una musica propria",
   "hint.armistice": "Dove le armi sono vietate",

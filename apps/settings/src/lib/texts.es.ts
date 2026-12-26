@@ -260,7 +260,8 @@ export const es: Record<TextKey, string> = {
   "hint.wanted": "Mientras tienes un CrimeStat",
   "hint.quantum_prepare": "Mientras el motor cuántico se alinea con su destino",
   "hint.quantum_travel": "Desde la salida hasta la llegada",
-  "hint.quantum_arrival": "El primer minuto después de un salto cuántico, hasta que aterrizas",
+  "hint.quantum_arrival":
+    "El primer minuto después de un salto cuántico, hasta que aterrizas o haces algo",
   "hint.cockpit": "Mientras estás a los mandos o en un puesto de la tripulación",
   "hint.any_mission": "Contratos cuyo tipo no tiene música propia",
   "hint.armistice": "Donde las armas están prohibidas",

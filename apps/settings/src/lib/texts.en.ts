@@ -244,7 +244,7 @@ export const en = {
   "hint.wanted": "While you have a CrimeStat",
   "hint.quantum_prepare": "While your quantum drive aligns with its target",
   "hint.quantum_travel": "From departure to arrival",
-  "hint.quantum_arrival": "The first minute after a quantum travel, until you land",
+  "hint.quantum_arrival": "The first minute after a quantum travel, until you land or get to work",
   "hint.cockpit": "While you sit at the controls or at a crew station",
   "hint.any_mission": "Contracts whose type has no music of its own",
   "hint.armistice": "Where weapons aren't allowed",

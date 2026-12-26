@@ -43,6 +43,11 @@ impl Trip {
         self.arrived.is_some_and(|arrived| now.saturating_duration_since(arrived) < ARRIVAL)
     }
 
+    /// The player does something at the destination, so the arrival is over.
+    pub fn settle(&mut self) {
+        self.arrived = None;
+    }
+
     fn is_complete(&self) -> bool {
         self.seconds
             .is_none_or(|(longest, left)| left <= LEFT_SECONDS || left <= longest * LEFT_SHARE)

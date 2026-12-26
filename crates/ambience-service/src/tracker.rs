@@ -94,9 +94,11 @@ impl Tracker {
         if let Some(actor) = frame.actor.take() {
             read_actor(actor, &mut snapshot);
         }
-        // Whoever lands or gets to work has settled in at the destination.
-        let settled = snapshot.landed || snapshot.activity.is_some_and(Activity::is_work);
-        snapshot.quantum_arrival = self.trip.has_just_arrived(now) && !settled;
+        // Whoever lands, drives or uses a seat mode has settled in at the destination.
+        if snapshot.landed || snapshot.driving || snapshot.activity.is_some() {
+            self.trip.settle();
+        }
+        snapshot.quantum_arrival = self.trip.has_just_arrived(now);
         snapshot
     }
 
@@ -381,11 +383,34 @@ mod tests {
         assert_eq!(read(QuantumTravelState::Aligning), (true, false, false));
         assert_eq!(read(QuantumTravelState::Traveling), (false, true, false));
         assert_eq!(read(QuantumTravelState::Cooldown), (false, false, true));
+    }
+
+    #[test]
+    fn the_first_thing_to_do_ends_an_arrival_for_good() {
+        let now = Instant::now();
+        let idle = || with_vehicle(with_drive(QuantumTravelState::Idle));
+        let returns = |event: TelemetryStreamResponse| {
+            let mut tracker = Tracker::default();
+            for state in [QuantumTravelState::Traveling, QuantumTravelState::Cooldown] {
+                tracker.absorb(with_vehicle(with_drive(state)), now);
+            }
+            assert!(tracker.absorb(idle(), now).quantum_arrival);
+            tracker.absorb(event, now);
+            tracker.absorb(idle(), now).quantum_arrival
+        };
+        assert!(returns(idle()));
 
         let mut landed = with_drive(QuantumTravelState::Idle);
         let state = Some(VehicleFlightState { is_landed: true, ..Default::default() });
         landed.flight = Some(VehicleFlight { state, ..Default::default() });
-        assert!(!tracker.absorb(with_vehicle(landed), now).quantum_arrival);
+        assert!(!returns(with_vehicle(landed)));
+
+        let mut mining = idle();
+        actor(&mut mining).operator_mode = Some(ActorOperatorMode::Mining.into());
+        assert!(!returns(mining));
+
+        let rover = VehicleState { r#type: VehicleType::Ground.into(), ..Default::default() };
+        assert!(!returns(with_vehicle(rover)));
     }
 
     #[test]
