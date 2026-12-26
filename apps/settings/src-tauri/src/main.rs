@@ -11,7 +11,11 @@ mod shell;
 mod song;
 mod update;
 
-use std::{fs, io, path::PathBuf, slice};
+use std::{
+    fs, io,
+    path::{Path, PathBuf},
+    slice,
+};
 
 use ambience_core::{
     config::{AudioDevice, Config, Language, Trigger},
@@ -183,17 +187,17 @@ fn create_folders(root: PathBuf) -> Result<(), Failure> {
 #[derive(Serialize)]
 struct SceneFolder {
     path: PathBuf,
-    /// The way from the music folder.
-    name: PathBuf,
+    /// The closest folder that exists, for windows in which the user chooses songs.
+    start: Option<PathBuf>,
     tracks: usize,
 }
 
 /// The place of a situation in the music folder.
 #[tauri::command(async)]
 fn scene_folder(root: PathBuf, trigger: Trigger) -> SceneFolder {
-    let name = folders::of(&trigger, &visited());
-    let path = root.join(&name);
-    SceneFolder { tracks: library::tracks(slice::from_ref(&path)).len(), path, name }
+    let path = root.join(folders::of(&trigger, &visited()));
+    let start = path.ancestors().find(|folder| folder.is_dir()).map(Path::to_owned);
+    SceneFolder { tracks: library::tracks(slice::from_ref(&path)).len(), start, path }
 }
 
 /// Shows a folder in the Explorer. Places that the player found get their folder only now.

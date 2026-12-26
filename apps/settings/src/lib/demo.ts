@@ -249,7 +249,7 @@ export function demo(): Api {
     createFolders: async () => {},
     sceneFolder: async (root, trigger) => {
       const name = trigger.kind === "place" ? `Places\\Stanton\\${trigger.place.name}` : trigger.kind;
-      return { path: `${root}\\${name}`, name, tracks: name.endsWith("Hurston") ? 12 : 0 };
+      return { path: `${root}\\${name}`, start: root, tracks: name.endsWith("Hurston") ? 12 : 0 };
     },
     openFolder: async () => {},
     readPreset: async () => ({
