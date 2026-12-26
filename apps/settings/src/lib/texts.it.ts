@@ -26,10 +26,9 @@ export const it: Record<TextKey, string> = {
   "player.stop": "Arresta il lettore",
   "player.autostart": "Avvia con Windows e attendi il gioco",
   "player.off": "Spento",
-  "player.offHint.tray":
-    "Avvia il lettore e chiudi questa finestra. La musica seguirà la tua partita.",
+  "player.offHint.tray": "Riproduce musica adatta al gioco, anche quando questa finestra è chiusa.",
   "player.offHint.quit":
-    "Avvia il lettore e lascia questa finestra aperta o ridotta a icona. La musica seguirà la tua partita.",
+    "Riproduce musica adatta al gioco finché questa finestra è aperta o ridotta a icona.",
   "player.now": "In riproduzione",
   "player.preview": "Anteprima",
   "player.paused": "In pausa",

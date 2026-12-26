@@ -25,9 +25,9 @@ export const de: Record<TextKey, string> = {
   "player.autostart": "Mit Windows starten und auf das Spiel warten",
   "player.off": "Aus",
   "player.offHint.tray":
-    "Starte den Player und schließe dann dieses Fenster. Die Musik folgt deinem Spiel.",
+    "Spielt Musik passend zum Spiel, auch wenn dieses Fenster geschlossen ist.",
   "player.offHint.quit":
-    "Starte den Player und lass dieses Fenster offen oder minimiert. Die Musik folgt deinem Spiel.",
+    "Spielt Musik passend zum Spiel, solange dieses Fenster offen oder minimiert ist.",
   "player.now": "Läuft gerade",
   "player.preview": "Vorschau",
   "player.paused": "Pausiert",

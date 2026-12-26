@@ -182,6 +182,11 @@
               }}
             />
           </div>
+          <Switch
+            checked={store.autostart}
+            label={t("player.autostart")}
+            onchange={(enabled) => void store.setAutostart(enabled)}
+          />
         {:else if tab === "language"}
           <LanguageList
             {store}
