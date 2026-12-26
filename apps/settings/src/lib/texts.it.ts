@@ -121,15 +121,23 @@ export const it: Record<TextKey, string> = {
     "Ogni luogo che visiti viene aggiunto a questo elenco. Così anche avamposti, grotte e stazioni possono avere la propria musica.",
   "places.noMatch": "Nessun luogo visitato corrisponde a «{text}».",
 
-  "titles.label": "Testo nel titolo del contratto",
+  "titles.label": "Cerca un contratto",
   "titles.placeholder": "Pilot in Distress",
   "titles.add": "Aggiungi regola",
   "titles.empty": "Dai a un contratto la sua musica",
   "titles.emptyHint":
-    "Inserisci una parte del titolo. La regola vale finché segui un contratto il cui titolo contiene questo testo.",
+    "Cerca un contratto o inserisci una parte del suo titolo. La regola vale finché segui un contratto il cui titolo contiene questo testo.",
   "titles.required": "Inserisci prima una parte del titolo.",
   "titles.exists": "Esiste già una regola per questo testo.",
   "titles.current": "Contratto seguito: {title}",
+  "titles.matches": "Contratti corrispondenti",
+  "titles.similar": "Contratti simili",
+  "titles.covered": "Titoli noti con questo testo: {count}",
+  "titles.uncovered": "Nessun titolo noto contiene esattamente questo testo.",
+  "titles.none": "Nessun titolo noto è simile. Puoi comunque aggiungere il tuo testo come regola.",
+  "titles.known": "Ha una regola",
+  "titles.source":
+    "I suggerimenti sono titoli in inglese di Star Citizen Alpha 5.0. Se il tuo gioco mostra un altro titolo, inseriscine una parte e aggiungi la regola.",
 
   "presets.intro":
     "Un preset assegna i brani a luoghi, contratti e situazioni. Quelli che hai come file finiscono nelle scene giuste, gli altri vengono semplicemente ignorati.",

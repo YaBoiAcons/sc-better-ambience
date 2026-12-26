@@ -111,15 +111,23 @@ export const en = {
     "Every place you visit is added to this list, so you can give outposts, caves and stations their own music.",
   "places.noMatch": "No visited place matches “{text}”.",
 
-  "titles.label": "Text in the contract title",
+  "titles.label": "Search for a contract",
   "titles.placeholder": "Pilot in Distress",
   "titles.add": "Add rule",
   "titles.empty": "Give a contract its own music",
   "titles.emptyHint":
-    "Enter a part of its title. The rule applies while you track a contract whose title contains the text.",
+    "Search for a contract or enter a part of its title. The rule applies while you track a contract whose title contains the text.",
   "titles.required": "Enter a part of the title first.",
   "titles.exists": "There's already a rule for this text.",
   "titles.current": "Currently tracked: {title}",
+  "titles.matches": "Matching contracts",
+  "titles.similar": "Similar contracts",
+  "titles.covered": "Known titles with this text: {count}",
+  "titles.uncovered": "No known title has exactly this text.",
+  "titles.none": "No known title is similar. You can still add your text as a rule.",
+  "titles.known": "Has a rule",
+  "titles.source":
+    "The suggestions are English titles from Star Citizen Alpha 5.0. If your game shows another title, enter a part of it and add the rule.",
 
   "presets.intro":
     "A preset sorts songs into places, contracts and situations. The ones you have as files go to the right scenes, all others are left out.",
