@@ -71,6 +71,14 @@ export const es: Record<TextKey, string> = {
     "Todavía no hay nada que compartir. Añade primero música al menos a una escena.",
   "failure.preset_not_saved":
     "No se ha podido guardar el preajuste ahí. Elige otra carpeta.",
+  "failure.update_failed":
+    "La actualización no ha funcionado. Comprueba tu conexión a Internet e inténtalo de nuevo.",
+
+  "update.available": "La versión {version} está disponible.",
+  "update.install": "Actualizar ahora",
+  "update.download": "Ir a la descarga",
+  "update.later": "Más tarde",
+  "update.installing": "Actualizando. Better Ambience se volverá a abrir enseguida.",
 
   "welcome.title": "Te damos la bienvenida a Better Ambience",
   "welcome.step": "Paso {step} de {steps}",
@@ -319,9 +327,12 @@ export const es: Record<TextKey, string> = {
     "Si coinciden varias situaciones, gana la que está más arriba.",
   "settings.up": "Subir {name}",
   "settings.down": "Bajar {name}",
+  "settings.checkUpdates": "Buscar versiones nuevas",
+  "settings.checkUpdatesHint":
+    "Pregunta a GitHub por la última versión al abrir esta ventana. No se instala nada hasta que hagas clic.",
   "settings.privacy": "Tus datos",
   "settings.privacyText":
-    "Todo se queda en este ordenador. Better Ambience no tiene servidores, cuentas ni rastreo. Solo lee la telemetría que el juego ofrece en tu propio ordenador y nunca controla el juego.",
+    "Todo se queda en este ordenador. Better Ambience no tiene servidores, cuentas ni rastreo. Solo se conecta a Internet para buscar versiones nuevas. Solo lee la telemetría que el juego ofrece en tu propio ordenador y nunca controla el juego.",
   "settings.visited": "Lugares visitados guardados, sin fecha ni hora: {count}",
   "settings.visitedNone": "No hay lugares visitados guardados.",
   "settings.visitedClear": "Olvidar los lugares visitados",

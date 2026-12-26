@@ -10,6 +10,8 @@
 *.exe
 *.msi
 *.zip
+*.sig
+/latest.json
 
 # --- Generated during packaging -------------------------------------------
 /licenses/THIRD_PARTY_*

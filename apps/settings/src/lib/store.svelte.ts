@@ -1,5 +1,5 @@
 import type {
-  Api, Config, Failure, Request, Scene, Setup, Status, Trigger, VisitedPlace,
+  Api, Config, Failure, Release, Request, Scene, Setup, Status, Trigger, VisitedPlace,
 } from "./api";
 import { translator } from "./i18n";
 import { follow, type Progress } from "./progress";
@@ -22,6 +22,9 @@ export class Store {
   /** The scene whose editor is open. */
   editing = $state<Trigger | null>(null);
   busy = $state(false);
+  /** A newer version that the user hasn't put off. */
+  update = $state<Release | null>(null);
+  updating = $state(false);
 
   readonly language = $derived.by(() =>
     this.config.language === "system" ? this.setup.systemLanguage : this.config.language,
@@ -46,6 +49,8 @@ export class Store {
     if (!setup.settingsReadable) this.failure = "settings_unreadable";
     void api.beforeClose(() => (this.#leaving ??= this.#leave()));
     void this.#poll();
+    // Whoever has just installed the app has the newest version.
+    if (!setup.firstRun) void this.findUpdate();
   }
 
   scene(trigger: Trigger): Scene | undefined {
@@ -138,6 +143,26 @@ export class Store {
     this.busy = true;
     if (await this.#start()) await this.ask({ command: "status" });
     this.busy = false;
+  }
+
+  async findUpdate(): Promise<void> {
+    this.update = this.config.check_updates ? await this.api.findUpdate() : null;
+  }
+
+  /** Installs the newer version, or shows where to get it. */
+  async installUpdate(): Promise<void> {
+    if (!this.update?.installable) {
+      if (await this.attempt(() => this.api.openDownloads())) this.update = null;
+      return;
+    }
+    this.updating = true;
+    if (await this.flush()) await this.attempt(() => this.api.installUpdate());
+    this.updating = false;
+  }
+
+  postponeUpdate(): void {
+    this.update = null;
+    if (this.failure === "update_failed") this.failure = null;
   }
 
   async setAutostart(enabled: boolean): Promise<void> {

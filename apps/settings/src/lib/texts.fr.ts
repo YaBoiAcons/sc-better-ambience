@@ -70,6 +70,14 @@ export const fr: Record<TextKey, string> = {
     "Il n'y a encore rien à partager. Ajoutez d'abord de la musique à au moins une scène.",
   "failure.preset_not_saved":
     "Impossible d'enregistrer le préréglage à cet endroit. Choisissez un autre dossier.",
+  "failure.update_failed":
+    "La mise à jour a échoué. Vérifiez votre connexion à Internet et réessayez.",
+
+  "update.available": "La version {version} est disponible.",
+  "update.install": "Mettre à jour",
+  "update.download": "Aller au téléchargement",
+  "update.later": "Plus tard",
+  "update.installing": "Mise à jour en cours. Better Ambience va se rouvrir dans un instant.",
 
   "welcome.title": "Bienvenue dans Better Ambience",
   "welcome.step": "Étape {step} sur {steps}",
@@ -320,9 +328,12 @@ export const fr: Record<TextKey, string> = {
     "Si plusieurs situations se produisent en même temps, la plus haute l'emporte.",
   "settings.up": "Monter {name}",
   "settings.down": "Descendre {name}",
+  "settings.checkUpdates": "Rechercher les nouvelles versions",
+  "settings.checkUpdatesHint":
+    "Demande à GitHub la dernière version à l'ouverture de cette fenêtre. Rien ne s'installe sans votre clic.",
   "settings.privacy": "Vos données",
   "settings.privacyText":
-    "Tout reste sur cet ordinateur. Better Ambience n'a ni serveur, ni compte, ni pistage. L'application lit uniquement la télémétrie que le jeu met à disposition sur votre propre ordinateur et ne contrôle jamais le jeu.",
+    "Tout reste sur cet ordinateur. Better Ambience n'a ni serveur, ni compte, ni pistage. L'application ne va sur Internet que pour rechercher de nouvelles versions. Elle lit uniquement la télémétrie que le jeu met à disposition sur votre propre ordinateur et ne contrôle jamais le jeu.",
   "settings.visited": "Lieux visités enregistrés, sans date ni heure\u00a0: {count}",
   "settings.visitedNone": "Aucun lieu visité n'est enregistré.",
   "settings.visitedClear": "Oublier les lieux visités",

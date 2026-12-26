@@ -69,10 +69,11 @@ La primera compilación tarda unos diez minutos. Después encontrarás `Better-A
 - Better Ambience no contiene música. Reproduce archivos MP3, FLAC, OGG, WAV, M4A y AAC de tu ordenador. Los servicios de streaming y los archivos con protección anticopia no funcionan.
 - La música de combate empieza cuando recibes un impacto, pierdes escudos, salta una alerta de misil o lanzas contramedidas. El juego no informa de tus propios disparos ni de los enemigos cercanos.
 - Tras una actualización grande del juego, puede hacer falta una versión nueva para que todo vuelva a funcionar.
+- La aplicación te avisa de las versiones nuevas y las instala con un clic. Tus ajustes se conservan. La versión portátil te lleva a la descarga.
 
 ## Tus datos
 
-Todo se queda en tu ordenador: sin cuentas, sin anuncios y sin rastreo. Better Ambience solo lee lo que el propio juego pone a disposición de otros programas. Nunca controla el juego, no cambia sus archivos ni accede a su memoria.
+Todo se queda en tu ordenador: sin cuentas, sin anuncios y sin rastreo. Better Ambience solo lee lo que el propio juego pone a disposición de otros programas. Nunca controla el juego, no cambia sus archivos ni accede a su memoria. Solo se conecta a Internet para preguntar a GitHub por versiones nuevas, y puedes desactivarlo en las opciones.
 
 Tus ajustes, los nombres de los lugares visitados y el volumen de tus canciones están en `%APPDATA%\Better Ambience`. Allí se guarda también la frase de contraseña, cifrada para tu cuenta de Windows. Puedes borrar los lugares y la frase de contraseña en Opciones, y eliminar la carpeta después de desinstalar la aplicación.
 

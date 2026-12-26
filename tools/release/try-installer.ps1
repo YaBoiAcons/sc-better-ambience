@@ -26,6 +26,15 @@ Assert ($player.MainWindowHandle -eq 0) 'the player has no window'
 $pipes = [IO.Directory]::GetFiles('\\.\pipe\') | Where-Object { $_ -like '*better-ambience-*' }
 Assert ([bool]$pipes) 'the player can be reached'
 
+# An update ends the player, replaces the files and starts the player again. Waiting with -Wait
+# would include that player.
+$update = Start-Process $setup -ArgumentList '/S', '/UPDATE' -PassThru
+$null = $update.Handle
+Assert ($update.WaitForExit(60000) -and $update.ExitCode -eq 0) 'the update finishes'
+Assert ($player.WaitForExit(5000)) 'the update ends the player'
+$player = Get-Process 'better-ambience-service' -ErrorAction SilentlyContinue
+Assert ([bool]$player) 'the player runs again'
+
 $process = Start-Process (Join-Path $folder 'uninstall.exe') -ArgumentList '/S' -PassThru -Wait
 # The uninstaller continues as a copy of itself, so its files disappear a moment later.
 foreach ($attempt in 1..30) {

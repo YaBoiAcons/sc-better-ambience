@@ -68,6 +68,14 @@ export const it: Record<TextKey, string> = {
   "failure.preset_empty":
     "Non c'è ancora nulla da condividere. Aggiungi prima della musica ad almeno una scena.",
   "failure.preset_not_saved": "Impossibile salvare il preset qui. Scegli un'altra cartella.",
+  "failure.update_failed":
+    "L'aggiornamento non è riuscito. Controlla la connessione a Internet e riprova.",
+
+  "update.available": "È disponibile la versione {version}.",
+  "update.install": "Aggiorna ora",
+  "update.download": "Vai al download",
+  "update.later": "Più tardi",
+  "update.installing": "Aggiornamento in corso. Better Ambience si riaprirà tra poco.",
 
   "welcome.title": "Ti diamo il benvenuto in Better Ambience",
   "welcome.step": "Passaggio {step} di {steps}",
@@ -315,9 +323,12 @@ export const it: Record<TextKey, string> = {
     "Se si verificano più situazioni insieme, vince quella più in alto.",
   "settings.up": "Sposta {name} in alto",
   "settings.down": "Sposta {name} in basso",
+  "settings.checkUpdates": "Cerca nuove versioni",
+  "settings.checkUpdatesHint":
+    "Chiede a GitHub l'ultima versione all'apertura di questa finestra. Non viene installato nulla finché non fai clic.",
   "settings.privacy": "I tuoi dati",
   "settings.privacyText":
-    "Tutto resta su questo computer. Better Ambience non ha server né account e non traccia nulla. Legge solo la telemetria che il gioco offre sul tuo computer e non controlla mai il gioco.",
+    "Tutto resta su questo computer. Better Ambience non ha server né account e non traccia nulla. Va su Internet solo per cercare nuove versioni. Legge solo la telemetria che il gioco offre sul tuo computer e non controlla mai il gioco.",
   "settings.visited": "Luoghi visitati salvati, senza data né ora: {count}",
   "settings.visitedNone": "Nessun luogo visitato salvato.",
   "settings.visitedClear": "Dimentica i luoghi visitati",

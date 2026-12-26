@@ -32,6 +32,11 @@ jobs:
           version="$(tools/release/next-version.sh)"
           echo "Next version: $version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Check the keys for updates
+        if: steps.version.outputs.version
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: tools/release/sign.sh
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.version.outputs.version
         with:
@@ -49,6 +54,14 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: ./build.ps1 -Version $env:VERSION
+      # Only this step sees the private key, not the build with all its libraries.
+      - name: Sign the setup file
+        if: steps.version.outputs.version
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: tools/release/sign.sh "$VERSION"
       - name: Publish
         if: steps.version.outputs.version
         env:
@@ -57,7 +70,7 @@ jobs:
         run: |
           files=(Better-Ambience-setup.exe Better-Ambience-portable.zip)
           sha256sum -- "${files[@]}" > SHA256SUMS.txt
-          gh release create "v$VERSION" -- "${files[@]}" SHA256SUMS.txt \
+          gh release create "v$VERSION" -- "${files[@]}" SHA256SUMS.txt latest.json \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Better Ambience $VERSION" --generate-notes \
             --notes-file tools/release/notes.md

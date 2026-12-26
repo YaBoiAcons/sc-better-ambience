@@ -66,6 +66,14 @@ export const de: Record<TextKey, string> = {
     "Es gibt noch nichts zum Teilen. Gib zuerst mindestens einer Szene Musik.",
   "failure.preset_not_saved":
     "Das Preset konnte dort nicht gespeichert werden. Wähle einen anderen Ordner.",
+  "failure.update_failed":
+    "Das Update hat nicht geklappt. Prüfe deine Internetverbindung und versuche es noch einmal.",
+
+  "update.available": "Version {version} ist verfügbar.",
+  "update.install": "Jetzt aktualisieren",
+  "update.download": "Zum Download",
+  "update.later": "Später",
+  "update.installing": "Update läuft. Better Ambience öffnet sich gleich wieder.",
 
   "welcome.title": "Willkommen bei Better Ambience",
   "welcome.step": "Schritt {step} von {steps}",
@@ -312,9 +320,12 @@ export const de: Record<TextKey, string> = {
   "settings.priorityHint": "Treffen mehrere Situationen zu, gewinnt die obere.",
   "settings.up": "{name} nach oben",
   "settings.down": "{name} nach unten",
+  "settings.checkUpdates": "Nach neuen Versionen suchen",
+  "settings.checkUpdatesHint":
+    "Fragt GitHub nach der neuesten Version, wenn sich dieses Fenster öffnet. Installiert wird erst, wenn du klickst.",
   "settings.privacy": "Deine Daten",
   "settings.privacyText":
-    "Alles bleibt auf diesem Computer. Better Ambience hat keine Server, kein Konto und kein Tracking. Es liest nur die Telemetrie, die das Spiel auf deinem eigenen Computer anbietet, und steuert das Spiel nie.",
+    "Alles bleibt auf diesem Computer. Better Ambience hat keine Server, kein Konto und kein Tracking. Ins Internet geht es nur, um nach neuen Versionen zu suchen. Es liest nur die Telemetrie, die das Spiel auf deinem eigenen Computer anbietet, und steuert das Spiel nie.",
   "settings.visited": "{count} besuchte Orte sind gespeichert, ohne Datum oder Uhrzeit.",
   "settings.visitedNone": "Es sind keine besuchten Orte gespeichert.",
   "settings.visitedClear": "Besuchte Orte vergessen",

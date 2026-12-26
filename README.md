@@ -69,10 +69,11 @@ The first build takes about ten minutes. `Better-Ambience-setup.exe` and `Better
 - Better Ambience contains no music. It plays MP3, FLAC, OGG, WAV, M4A and AAC files from your computer. Streaming services and copy-protected files don't work.
 - Combat music starts when you get hit, lose shields, get a missile warning or launch countermeasures. The game doesn't report your own shots or enemies close by.
 - After big game updates, it can take a new version until everything works again.
+- The app tells you about new versions and installs them with one click. Your settings stay. The portable version shows you the download instead.
 
 ## Your data
 
-Everything stays on your computer: no account, no ads, no tracking. Better Ambience only reads what the game itself offers to other programs. It never controls the game, changes its files or looks into its memory.
+Everything stays on your computer: no account, no ads, no tracking. Better Ambience only reads what the game itself offers to other programs. It never controls the game, changes its files or looks into its memory. It only goes online to ask GitHub for new versions, which you can turn off in the settings.
 
 Your settings, the names of visited places and the loudness of your songs are in `%APPDATA%\Better Ambience`. The passphrase is stored there too, encrypted for your Windows account. You can remove the places and the passphrase in the settings, and delete the folder after you uninstall the app.
 

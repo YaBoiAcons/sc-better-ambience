@@ -2,6 +2,7 @@
   "version": "0.1.0",
   "language": "de",
   "on_close": "quit",
+  "check_updates": false,
   "address": "127.0.0.1:2942",
   "volume": 0.4,
   "muted": true,
