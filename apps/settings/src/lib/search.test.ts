@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONTRACTS } from "./contracts";
+import { CONTRACTS, SHIPS } from "./names";
 import { searchIn, typosBetween } from "./search";
 
 const search = searchIn(CONTRACTS);
@@ -36,6 +36,14 @@ describe("the contract search", () => {
     expect(first("black box retrieval")).toBe("Blackbox Retrieval");
   });
 
+  it("finds ships, also without their manufacturer", () => {
+    const ship = (typed: string) => searchIn(SHIPS)(typed, 1)[0]?.text;
+    expect(ship("cutlas blak")).toBe("Drake Cutlass Black");
+    expect(ship("aurora")).toBe("RSI Aurora");
+    expect(ship("santokyai")).toBe("Aopoa San'tok.yāi");
+    expect(ship("f7a mk ii")).toBe("Anvil F7A Hornet Mk II");
+  });
+
   it("puts exact words before similar ones", () => {
     const titles = searchIn(["Cargo Hail", "Cargo Haul", "Long Cargo Haul"]);
     expect(titles("cargo haul", 3).map(({ text }) => text)).toEqual([
@@ -70,8 +78,10 @@ describe("the contract search", () => {
     ]);
   });
 
-  it("knows every title once and without placeholders", () => {
-    expect(new Set(CONTRACTS.map((title) => title.toLowerCase())).size).toBe(CONTRACTS.length);
-    expect(CONTRACTS.filter((title) => /[~[\]\\]|^\s|\s$/.test(title))).toEqual([]);
+  it("knows every name once and without placeholders", () => {
+    for (const names of [CONTRACTS, SHIPS]) {
+      expect(new Set(names.map((name) => name.toLowerCase())).size).toBe(names.length);
+      expect(names.filter((name) => /[~[\]\\]|^\s|\s$/.test(name))).toEqual([]);
+    }
   });
 });

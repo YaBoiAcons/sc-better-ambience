@@ -11,7 +11,8 @@ export function keyOf(trigger: Trigger): string {
     case "mission":
       return `mission:${trigger.category}`;
     case "mission_title":
-      return `mission_title:${trigger.text}`;
+    case "vehicle":
+      return `${trigger.kind}:${trigger.text}`;
     case "activity":
       return `activity:${trigger.activity}`;
     default:
@@ -45,6 +46,8 @@ export function labelOf(trigger: Trigger, t: Translate): string {
       return t(`mission.${trigger.category}`);
     case "mission_title":
       return t("quote", { text: trigger.text });
+    case "vehicle":
+      return trigger.text;
     case "activity":
       return t(`activity.${trigger.activity}`);
     default:
@@ -64,7 +67,10 @@ export function hintOf(trigger: Trigger, t: Translate): string {
     case "mission_title":
       return t("hint.mission_title");
     case "activity":
-      return t("hint.activity");
+      if (trigger.activity === "turret") return t("hint.turret");
+      return t(trigger.activity === "stealth" ? "hint.stealth" : "hint.activity");
+    case "vehicle":
+      return t("hint.vehicle");
     default:
       return t(`hint.${trigger.kind}`);
   }

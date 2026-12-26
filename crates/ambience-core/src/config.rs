@@ -27,12 +27,23 @@ pub enum Trigger {
     Dead,
     Downed,
     Combat,
+    /// Health or oxygen are low.
+    Weak,
+    Radiation,
+    /// The player has a CrimeStat.
+    Wanted,
+    QuantumPrepare,
     QuantumTravel,
+    QuantumArrival,
     Activity {
         activity: Activity,
     },
     /// The radio that plays while the player sits at the controls.
     Cockpit,
+    /// The controlled ship or ground vehicle has all words of `text` in its name.
+    Vehicle {
+        text: String,
+    },
     /// The title of the tracked contract contains `text`.
     MissionTitle {
         text: String,
@@ -52,6 +63,10 @@ pub enum Trigger {
     },
     Armistice,
     Eva,
+    Hot,
+    Cold,
+    /// In a ground vehicle, on a hoverbike or in a boat.
+    Driving,
     Landed,
     Atmosphere,
     Space,
@@ -68,6 +83,7 @@ pub enum Trigger {
 pub enum Group {
     Life,
     Combat,
+    Danger,
     Travel,
     Activity,
     Cockpit,
@@ -79,9 +95,10 @@ pub enum Group {
 impl Group {
     /// Travel and activities only happen in a seat, so they come before the radio. Everything
     /// after it is what the radio is meant to replace.
-    pub const DEFAULT_ORDER: [Group; 8] = [
+    pub const DEFAULT_ORDER: [Group; 9] = [
         Group::Life,
         Group::Combat,
+        Group::Danger,
         Group::Travel,
         Group::Activity,
         Group::Cockpit,
@@ -97,15 +114,21 @@ impl Trigger {
         Some(match self {
             Trigger::Dead | Trigger::Downed => Group::Life,
             Trigger::Combat => Group::Combat,
-            Trigger::QuantumTravel => Group::Travel,
+            Trigger::Weak | Trigger::Radiation | Trigger::Wanted => Group::Danger,
+            Trigger::QuantumPrepare | Trigger::QuantumTravel | Trigger::QuantumArrival => {
+                Group::Travel
+            }
             Trigger::Activity { .. } => Group::Activity,
-            Trigger::Cockpit => Group::Cockpit,
+            Trigger::Cockpit | Trigger::Vehicle { .. } => Group::Cockpit,
             Trigger::MissionTitle { .. } | Trigger::Mission { .. } | Trigger::AnyMission => {
                 Group::Mission
             }
             Trigger::Place { .. } | Trigger::Jurisdiction { .. } => Group::Place,
             Trigger::Armistice
             | Trigger::Eva
+            | Trigger::Hot
+            | Trigger::Cold
+            | Trigger::Driving
             | Trigger::Landed
             | Trigger::Atmosphere
             | Trigger::Space
@@ -311,6 +334,7 @@ impl Config {
             scene.combat_only = Some(scene.is_combat_only());
             let usable = match &scene.trigger {
                 Trigger::MissionTitle { text } => !text.trim().is_empty(),
+                Trigger::Vehicle { text } => text.contains(char::is_alphanumeric),
                 Trigger::Place { place, .. } | Trigger::Jurisdiction { place } => {
                     !places::fold(&place.name).is_empty()
                 }
