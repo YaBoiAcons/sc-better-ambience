@@ -29,6 +29,7 @@
     folders = {};
   });
 
+  const start = $derived(own?.start ?? undefined);
   $effect(() => void findOwn());
 
   /** Looks how many songs the player has put into the folder of this scene. */
@@ -116,10 +117,16 @@
   </header>
 
   <div class="add">
-    <button class="cut button quiet" onclick={() => add(store.api.pickFiles(t("editor.addFiles"), own?.path))}>
+    <button
+      class="cut button quiet"
+      onclick={() => add(store.api.pickFiles(t("editor.addFiles"), start))}
+    >
       <Icon name="file" />{t("editor.addFiles")}
     </button>
-    <button class="cut button quiet" onclick={() => add(store.api.pickFolder(t("editor.addFolder"), own?.path))}>
+    <button
+      class="cut button quiet"
+      onclick={() => add(store.api.pickFolder(t("editor.addFolder"), start))}
+    >
       <Icon name="folder" />{t("editor.addFolder")}
     </button>
   </div>

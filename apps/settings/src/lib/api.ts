@@ -217,8 +217,8 @@ export type Failure =
 /** The place of a scene in the music folder. */
 export interface SceneFolder {
   path: string;
-  /** The way from the music folder. */
-  name: string;
+  /** The closest folder that exists, for windows in which the user chooses songs. */
+  start: string | null;
   tracks: number;
 }
 
