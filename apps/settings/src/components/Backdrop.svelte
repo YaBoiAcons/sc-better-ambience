@@ -10,7 +10,7 @@
   .backdrop {
     position: absolute;
     inset: 0 0 auto;
-    height: 58%;
+    height: 75%;
     overflow: hidden;
   }
   img {
@@ -21,9 +21,9 @@
     object-fit: cover;
     object-position: 80% 0;
     /*
-      Like in the RSI Launcher, the view is clear at the top and sinks into the plain window colour
-      above the middle. The stops follow a soft curve, because an even gradient shows an edge where
-      it ends.
+      Like in the RSI Launcher, the view is clear at the top and sinks into the plain window colour,
+      here in the lower part. The stops follow a soft curve, because an even gradient shows an edge
+      where it ends.
     */
     mask-image: linear-gradient(
       #000 20%,
