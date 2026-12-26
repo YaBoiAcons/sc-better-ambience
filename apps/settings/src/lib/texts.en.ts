@@ -100,6 +100,7 @@ export const en = {
   "place.gateway": "Gateway",
   "place.belt": "Asteroid belt",
   "place.whole": "Everywhere in {name}",
+  "places.general": "General",
   "places.city": "Landing zones",
   "places.station": "Stations",
   "places.gateway": "Gateways",

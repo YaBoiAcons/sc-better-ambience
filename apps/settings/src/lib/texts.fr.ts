@@ -112,6 +112,7 @@ export const fr: Record<TextKey, string> = {
   "place.gateway": "Portail",
   "place.belt": "Ceinture d'astéroïdes",
   "place.whole": "Dans tout {name}",
+  "places.general": "Général",
   "places.city": "Zones d'atterrissage",
   "places.station": "Stations",
   "places.gateway": "Portails",
