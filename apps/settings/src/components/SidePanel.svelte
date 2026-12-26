@@ -3,7 +3,6 @@
   import type { Store } from "../lib/store.svelte";
   import { labelOf } from "../lib/triggers";
   import Icon from "./Icon.svelte";
-  import Switch from "./Switch.svelte";
 
   const { store, title }: { store: Store; title: string } = $props();
   const t = $derived(store.t);
@@ -45,12 +44,6 @@
   <button class="cut button" disabled={store.busy} onclick={() => store.togglePlayer()}>
     {t(status ? "player.stop" : "player.start")}
   </button>
-
-  <Switch
-    checked={store.autostart}
-    label={t("player.autostart")}
-    onchange={(enabled) => void store.setAutostart(enabled)}
-  />
 
   {#if status?.problem}
     <p class="problem"><Icon name="warning" size={18} />{describe(status.problem)}</p>
