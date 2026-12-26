@@ -81,8 +81,12 @@
     text-shadow: 0 2px 14px #06141c99;
     outline: none;
   }
+  /* It can lie on bright clouds. */
   .hint {
     margin-bottom: 18px;
+    text-shadow:
+      0 0 3px #06141c,
+      0 0 14px #06141c;
   }
   .panel {
     display: grid;
