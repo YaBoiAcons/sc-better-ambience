@@ -37,6 +37,8 @@ struct Preview {
     trigger: Trigger,
     /// The user picked a track from the list, so the next one is the one below it.
     in_order: bool,
+    /// The preview has a pause of its own, so the music of the game goes on as before after it.
+    paused: bool,
     until: Instant,
 }
 
@@ -122,6 +124,10 @@ fn name(track: &Path) -> Option<String> {
     Some(track.file_name()?.to_string_lossy().into_owned())
 }
 
+fn millis(time: Duration) -> u64 {
+    time.as_millis().try_into().unwrap_or(u64::MAX)
+}
+
 impl Service<'_> {
     /// Looks after everything that has no event of its own.
     fn check(&mut self) {
@@ -187,8 +193,19 @@ impl Service<'_> {
     fn wanted(&self) -> Option<&Trigger> {
         match &self.preview {
             Some(preview) => Some(&preview.trigger),
-            None if self.paused => None,
             None => self.director.current(),
+        }
+    }
+
+    /// Whether the music that is wanted at the moment is paused.
+    fn is_paused(&self) -> bool {
+        self.preview.as_ref().map_or(self.paused, |preview| preview.paused)
+    }
+
+    fn set_paused(&mut self, paused: bool) {
+        match &mut self.preview {
+            Some(preview) => preview.paused = paused,
+            None => self.paused = paused,
         }
     }
 
@@ -200,7 +217,10 @@ impl Service<'_> {
 
     fn switch(&mut self, fade: Duration) {
         match self.scene() {
-            Some(scene) => self.player.play(&scene, self.config.level_of(&scene), fade),
+            Some(scene) => {
+                let level = self.config.level_of(&scene);
+                self.player.play(&scene, level, fade, self.is_paused());
+            }
             None => self.player.stop(fade),
         }
     }
@@ -214,7 +234,7 @@ impl Service<'_> {
 
     fn preview(&mut self, trigger: Trigger, track: Option<PathBuf>) {
         let until = Instant::now() + PREVIEW_TIMEOUT;
-        self.preview = Some(Preview { trigger, in_order: track.is_some(), until });
+        self.preview = Some(Preview { trigger, in_order: track.is_some(), paused: false, until });
         match (self.scene(), track) {
             (Some(scene), Some(track)) => {
                 self.player.play_track(&scene, self.config.level_of(&scene), &track);
@@ -246,6 +266,7 @@ impl Service<'_> {
             // Keep the last good settings.
             Err(_) => self.settings_unreadable = true,
         }
+        self.player.set_device(self.config.output.clone());
         self.player.forget_positions();
         self.direct();
         self.apply();
@@ -265,12 +286,17 @@ impl Service<'_> {
             }
             Request::Preview { trigger, track } => self.preview(trigger, track),
             Request::StopPreview => self.stop_preview(),
-            Request::NextTrack => self.player.next_track(),
+            Request::NextTrack => {
+                self.set_paused(false);
+                self.player.next_track();
+            }
+            Request::PreviousTrack => {
+                self.set_paused(false);
+                self.player.previous_track();
+            }
+            Request::Seek { position_ms } => self.player.seek(Duration::from_millis(position_ms)),
             Request::SetPaused { paused } => {
-                self.paused = paused;
-                if paused {
-                    self.preview = None;
-                }
+                self.set_paused(paused);
                 self.switch(Duration::ZERO);
             }
             Request::ForgetPlaces => {
@@ -286,7 +312,7 @@ impl Service<'_> {
         tray::State {
             language: self.config.language,
             track: self.player.track().and_then(name),
-            paused: self.paused,
+            paused: self.is_paused(),
         }
     }
 
@@ -297,9 +323,11 @@ impl Service<'_> {
             snapshot: self.snapshot.clone(),
             scene: self.wanted().cloned(),
             previewing: self.preview.is_some(),
-            paused: self.paused,
+            paused: self.is_paused(),
             track: self.player.track().and_then(name),
             path: self.player.track().map(Path::to_owned),
+            position_ms: millis(self.player.position()),
+            duration_ms: self.player.duration().map(millis),
             problem: if self.settings_unreadable {
                 Some(Problem::UnreadableSettings)
             } else {

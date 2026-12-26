@@ -8,7 +8,7 @@ use std::{
     fs, io,
     path::{Path, PathBuf},
     thread,
-    time::{Duration, UNIX_EPOCH},
+    time::UNIX_EPOCH,
 };
 
 use ambience_core::{loudness::Loudness, paths, store};
@@ -79,7 +79,7 @@ fn fingerprint(path: &Path) -> io::Result<u64> {
 }
 
 fn measure(path: PathBuf) -> Option<Loudness> {
-    let mut source = audio::open(&path, Duration::ZERO).ok()?;
+    let mut source = audio::open(&path).ok()?;
     let channels = u32::from(source.channels().get());
     let rate = source.sample_rate().get();
     let mut meter = EbuR128::new(channels, rate, Mode::I | Mode::SAMPLE_PEAK).ok()?;
@@ -101,12 +101,12 @@ fn measure(path: PathBuf) -> Option<Loudness> {
 }
 
 #[cfg(test)]
-mod tests {
+pub mod tests {
     use super::*;
     use std::f32::consts::TAU;
 
     /// A WAV file with a sine of 997 Hz in stereo.
-    fn sine(path: &Path, amplitude: f32, seconds: u32) {
+    pub fn sine(path: &Path, amplitude: f32, seconds: u32) {
         const RATE: u32 = 48_000;
         let data = RATE * seconds * 4;
         let mut bytes = Vec::new();

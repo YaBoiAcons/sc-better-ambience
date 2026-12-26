@@ -9,6 +9,7 @@
 
 mod audio;
 mod meter;
+mod output;
 mod pipe;
 mod player;
 mod process;

@@ -32,23 +32,18 @@ pub enum Event {
 }
 
 /// Opens an audio file. Files without a readable audio track give an error.
-pub fn open(path: &Path, start: Duration) -> io::Result<Decoder<BufReader<File>>> {
+pub fn open(path: &Path) -> io::Result<Decoder<BufReader<File>>> {
     let file = File::open(path)?;
     let length = file.metadata()?.len();
     let extension = path.extension().and_then(|e| e.to_str()).unwrap_or_default().to_lowercase();
-    let mut decoder = Decoder::builder()
+    Decoder::builder()
         .with_data(BufReader::with_capacity(READ_BUFFER_BYTES, file))
         .with_byte_len(length)
         .with_seekable(true)
         .with_hint(&extension)
         .with_coarse_seek(true)
         .build()
-        .map_err(io::Error::other)?;
-    if !start.is_zero() {
-        // A track that can't be continued starts from the beginning.
-        let _ = decoder.try_seek(start);
-    }
-    Ok(decoder)
+        .map_err(io::Error::other)
 }
 
 /// The side of a [`Voice`] that the main thread keeps.
