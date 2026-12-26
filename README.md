@@ -26,11 +26,11 @@ You need Windows 10 or 11 (64-bit) and Star Citizen 5.0 or later.
 
 ### Website
 
-The easiest way: open the [Better Ambience website](https://yaboiacons.github.io/sc-ambient-sounds/) and click **Download for Windows**.
+The easiest way: open the [Better Ambience website](https://yaboiacons.github.io/sc-better-ambience/) and click **Download for Windows**.
 
 ### GitHub
 
-Open the [latest release](https://github.com/YaBoiAcons/sc-ambient-sounds/releases/latest) and download one of these files:
+Open the [latest release](https://github.com/YaBoiAcons/sc-better-ambience/releases/latest) and download one of these files:
 
 - `Better-Ambience-setup.exe` installs the app.
 - `Better-Ambience-portable.zip` runs without installing. Unpack it and open `better-ambience.exe`.
@@ -78,7 +78,7 @@ Your settings, the names of visited places and the loudness of your songs are in
 
 ## Help
 
-Something doesn't work, or you have an idea or a question about your data? [Open an issue](https://github.com/YaBoiAcons/sc-ambient-sounds/issues). Issues are public, so please don't post your passphrase or anything private.
+Something doesn't work, or you have an idea or a question about your data? [Open an issue](https://github.com/YaBoiAcons/sc-better-ambience/issues). Issues are public, so please don't post your passphrase or anything private.
 
 ## License and legal
 
