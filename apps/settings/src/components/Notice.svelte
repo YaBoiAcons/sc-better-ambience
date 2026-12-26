@@ -1,12 +1,17 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import Icon from "./Icon.svelte";
+  import Icon, { type IconName } from "./Icon.svelte";
 
-  const { failure = false, children }: { failure?: boolean; children: Snippet } = $props();
+  interface Props {
+    failure?: boolean;
+    icon?: IconName;
+    children: Snippet;
+  }
+  const { failure = false, icon = "warning", children }: Props = $props();
 </script>
 
 <p class={["notice", { failure }]} role={failure ? "alert" : undefined}>
-  <Icon name="warning" />{@render children()}
+  <Icon name={icon} />{@render children()}
 </p>
 
 <style>
@@ -24,6 +29,9 @@
   .notice :global(.link) {
     margin-left: auto;
     white-space: nowrap;
+  }
+  .notice :global(.link + .link) {
+    margin-left: 10px;
   }
   .notice :global(svg) {
     flex: none;

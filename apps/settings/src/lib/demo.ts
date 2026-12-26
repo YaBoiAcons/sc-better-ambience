@@ -1,7 +1,8 @@
 /**
  * Made-up data for `npm run dev` in a normal browser. It is not part of the app.
  *
- * `?first` shows the first start, `?fresh` an app without music, `?lang=de` another language.
+ * `?first` shows the first start, `?fresh` an app without music, `?lang=de` another language,
+ * `?update` a newer version and `?update=portable` one that the app can't install.
  */
 
 import type { Api, CatalogPlace, Config, Place, Status, Trigger } from "./api";
@@ -72,6 +73,7 @@ const config: Config = {
   version: "0.1.0",
   language: "system",
   on_close: "tray",
+  check_updates: true,
   address: "127.0.0.1:2942",
   volume: 0.5,
   muted: false,
@@ -256,6 +258,13 @@ export function demo(): Api {
     savePreset: async () => {},
     pickPreset: async () => "C:\\Music\\preset.json",
     pickPresetTarget: async () => "C:\\Music\\preset.json",
+    findUpdate: async () => {
+      const update = params.get("update");
+      return update === null ? null : { version: "0.2.0", installable: update !== "portable" };
+    },
+    installUpdate: () =>
+      new Promise((_, fail) => setTimeout(() => fail("update_failed"), 2_000)),
+    openDownloads: async () => {},
     minimize: async () => {},
     close: async () => {},
     beforeClose: async () => {},

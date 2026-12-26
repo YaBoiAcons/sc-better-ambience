@@ -77,6 +77,17 @@
             <Settings {store} tab={settings} ontab={(tab) => (settings = tab)} />
           {/if}
           <div class="notices">
+            {#if store.updating}
+              <Notice icon="download">{t("update.installing")}</Notice>
+            {:else if store.update}
+              <Notice icon="download">
+                {t("update.available", { version: store.update.version })}
+                <button class="link" onclick={() => store.postponeUpdate()}>{t("update.later")}</button>
+                <button class="link" onclick={() => void store.installUpdate()}>
+                  {t(store.update.installable ? "update.install" : "update.download")}
+                </button>
+              </Notice>
+            {/if}
             {#if store.failure}
               <Notice failure>{t(`failure.${store.failure}`)}</Notice>
             {:else if !store.passphraseStored && page !== "settings"}

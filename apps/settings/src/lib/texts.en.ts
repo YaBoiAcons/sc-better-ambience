@@ -59,6 +59,13 @@ export const en = {
     "This file isn't a preset, or it was made with a newer version of Better Ambience.",
   "failure.preset_empty": "There's nothing to share yet. Give at least one scene music first.",
   "failure.preset_not_saved": "The preset couldn't be saved there. Choose another folder.",
+  "failure.update_failed": "The update didn't work. Check your internet connection and try again.",
+
+  "update.available": "Version {version} is available.",
+  "update.install": "Update now",
+  "update.download": "Go to download",
+  "update.later": "Later",
+  "update.installing": "Updating. Better Ambience opens again in a moment.",
 
   "welcome.title": "Welcome to Better Ambience",
   "welcome.step": "Step {step} of {steps}",
@@ -297,9 +304,12 @@ export const en = {
   "settings.priorityHint": "If several situations apply at once, the upper one wins.",
   "settings.up": "Move {name} up",
   "settings.down": "Move {name} down",
+  "settings.checkUpdates": "Look for new versions",
+  "settings.checkUpdatesHint":
+    "Asks GitHub for the newest version when this window opens. Nothing gets installed until you click.",
   "settings.privacy": "Your data",
   "settings.privacyText":
-    "Everything stays on this computer. Better Ambience has no servers, no account and no tracking. It only reads the telemetry that the game offers on your own computer and never controls the game.",
+    "Everything stays on this computer. Better Ambience has no servers, no account and no tracking. It only goes online to look for new versions. It only reads the telemetry that the game offers on your own computer and never controls the game.",
   "settings.visited": "{count} visited places are stored without date or time.",
   "settings.visitedNone": "No visited places are stored.",
   "settings.visitedClear": "Forget visited places",

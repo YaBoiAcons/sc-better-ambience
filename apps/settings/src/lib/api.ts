@@ -90,6 +90,8 @@ export interface Config {
   version: string;
   language: Language;
   on_close: OnClose;
+  /** Asks GitHub for a newer version when the window opens. */
+  check_updates: boolean;
   address: string;
   volume: number;
   muted: boolean;
@@ -204,7 +206,15 @@ export type Failure =
   | "autostart_failed"
   | "preset_unreadable"
   | "preset_empty"
-  | "preset_not_saved";
+  | "preset_not_saved"
+  | "update_failed";
+
+/** A newer version of the app. */
+export interface Release {
+  version: string;
+  /** The portable version can't replace itself. */
+  installable: boolean;
+}
 
 export interface Api {
   load(): Promise<Setup>;
@@ -227,6 +237,10 @@ export interface Api {
   savePreset(path: string, name: string): Promise<void>;
   pickPreset(title: string): Promise<string | null>;
   pickPresetTarget(title: string, name: string): Promise<string | null>;
+  findUpdate(): Promise<Release | null>;
+  /** Ends the app when it works. The setup opens it again. */
+  installUpdate(): Promise<void>;
+  openDownloads(): Promise<void>;
   minimize(): Promise<void>;
   close(): Promise<void>;
   /** Runs `action` before the window closes, also when Windows asks for it. */
@@ -270,6 +284,9 @@ async function native(): Promise<Api> {
     pickPreset: (title) => open({ title, filters: presets }),
     pickPresetTarget: (title, name) =>
       save({ title, filters: presets, defaultPath: `${toFileName(name)}.json` }),
+    findUpdate: () => invoke("find_update"),
+    installUpdate: () => invoke("install_update"),
+    openDownloads: () => invoke("open_downloads"),
     minimize: () => getCurrentWindow().minimize(),
     close: () => getCurrentWindow().close(),
     beforeClose: async (action) => {

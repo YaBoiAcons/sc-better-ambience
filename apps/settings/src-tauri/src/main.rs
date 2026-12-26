@@ -8,6 +8,7 @@
 mod autostart;
 mod service;
 mod song;
+mod update;
 
 use std::{io, path::PathBuf};
 
@@ -37,6 +38,7 @@ enum Failure {
     PresetUnreadable,
     PresetEmpty,
     PresetNotSaved,
+    UpdateFailed,
 }
 
 #[derive(Serialize)]
@@ -226,6 +228,7 @@ fn main() {
             }
         }))
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             load,
             visited,
@@ -244,6 +247,9 @@ fn main() {
             search_preset,
             save_preset,
             audio_extensions,
+            update::find_update,
+            update::install_update,
+            update::open_downloads,
         ])
         .run(tauri::generate_context!());
     if result.is_err() {

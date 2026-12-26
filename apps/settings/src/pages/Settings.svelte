@@ -200,6 +200,18 @@
             <h2>Better Ambience</h2>
             <p class="muted">{t("settings.version", { version: store.setup.version })}</p>
           </div>
+          <div>
+            <Switch
+              checked={store.config.check_updates}
+              label={t("settings.checkUpdates")}
+              onchange={(check) => {
+                store.config.check_updates = check;
+                store.changed();
+                void store.findUpdate();
+              }}
+            />
+            <p class="hint">{t("settings.checkUpdatesHint")}</p>
+          </div>
           <p>{t("settings.legal")}</p>
           <div>
             <h3>{t("settings.privacy")}</h3>

@@ -250,6 +250,8 @@ pub struct Config {
     pub language: Language,
     #[serde(deserialize_with = "known_or_default")]
     pub on_close: OnClose,
+    /// Whether the settings app asks GitHub for a newer version when it opens.
+    pub check_updates: bool,
     /// Address of the game's telemetry service.
     pub address: String,
     /// Master volume, 0.0 to 1.0.
@@ -279,6 +281,7 @@ impl Default for Config {
             version: String::new(),
             language: Language::System,
             on_close: OnClose::Tray,
+            check_updates: true,
             address: DEFAULT_ADDRESS.to_owned(),
             volume: 0.5,
             muted: false,
@@ -589,7 +592,9 @@ mod tests {
             let count = |key: &str| stored[key].as_array().expect("is a list").len();
             assert_eq!(config.scenes.len(), count("scenes"), "{release}");
             let now = serde_json::to_value(&config).expect("serialises");
-            for key in ["language", "on_close", "address", "output", "muted", "fade_ms"] {
+            for key in
+                ["language", "on_close", "check_updates", "address", "output", "muted", "fade_ms"]
+            {
                 assert_eq!(now[key], stored[key], "{key} of {release}");
             }
             let order: Vec<_> = now["priority"].as_array().expect("is a list").iter().collect();
@@ -662,6 +667,7 @@ mod tests {
         assert_eq!(config.fade_ms, 3_000);
         assert_eq!(config.on_close, OnClose::Tray);
         assert_eq!(config.output, None);
+        assert!(config.check_updates);
         assert!(config.scenes[0].enabled && config.scenes[0].shuffle);
         assert!(!config.scenes[0].is_playable());
     }
