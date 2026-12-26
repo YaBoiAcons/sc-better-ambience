@@ -10,3 +10,7 @@ their own terms.
 
 The pictures of planets, ships and places in the app and on the website were generated for this
 project with the image model Krea 2 and enlarged with SeedVR2. They show no content of Star Citizen.
+
+The names of places, contracts and ships are those of the game and belong to Cloud Imperium Games.
+The lists of contracts and ships were compiled with the API of the Star Citizen Wiki:
+https://api.star-citizen.wiki
