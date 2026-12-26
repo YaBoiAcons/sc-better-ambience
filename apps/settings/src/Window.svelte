@@ -1,5 +1,7 @@
 <script lang="ts">
-  import type { Problem } from "./lib/api";
+  import { tick } from "svelte";
+  import type { Problem, Trigger } from "./lib/api";
+  import { spotOf, type MissionTab, type SituationTab } from "./lib/spots";
   import type { Store } from "./lib/store.svelte";
   import Backdrop from "./components/Backdrop.svelte";
   import Notice from "./components/Notice.svelte";
@@ -8,7 +10,7 @@
   import SceneEditor from "./components/SceneEditor.svelte";
   import TitleBar from "./components/TitleBar.svelte";
   import Missions from "./pages/Missions.svelte";
-  import Places from "./pages/Places.svelte";
+  import Places, { type PlacesView } from "./pages/Places.svelte";
   import Presets from "./pages/Presets.svelte";
   import Settings, { type SettingsTab } from "./pages/Settings.svelte";
   import Situations from "./pages/Situations.svelte";
@@ -18,7 +20,9 @@
   const t = $derived(store.t);
   const version = $derived(store.setup.version);
   let page = $state<Page>("places");
-  let place = $state("Stanton");
+  let places = $state<PlacesView>({ tab: "Stanton", worlds: {}, search: "" });
+  let missions = $state<MissionTab>("categories");
+  let situations = $state<SituationTab>("action");
   let settings = $state<SettingsTab>("connection");
   let content = $state<HTMLElement>();
   let pressed = false;
@@ -29,7 +33,25 @@
 
   function open(next: Page): void {
     page = next;
+    places.search = "";
     store.editing = null;
+  }
+
+  /** Opens a rule at its place in the window. */
+  async function show(rule: Trigger): Promise<void> {
+    const spot = spotOf(rule, store.setup.catalog);
+    open(spot.page);
+    if (spot.page === "places") {
+      places.tab = spot.tab;
+      if (spot.world) places.worlds[spot.tab] = spot.world;
+    } else if (spot.page === "missions") {
+      missions = spot.tab;
+    } else {
+      situations = spot.tab;
+    }
+    store.editing = rule;
+    await tick();
+    content?.querySelector(".row.open")?.scrollIntoView({ block: "center", inline: "nearest" });
   }
 
   function describe(problem: Problem): string {
@@ -66,11 +88,11 @@
         <div class="page">
           <h1>{t(`title.${page}`)}</h1>
           {#if page === "places"}
-            <Places {store} tab={place} ontab={(tab) => (place = tab)} />
+            <Places {store} bind:view={places} />
           {:else if page === "missions"}
-            <Missions {store} />
+            <Missions {store} bind:tab={missions} />
           {:else if page === "situations"}
-            <Situations {store} />
+            <Situations {store} bind:tab={situations} />
           {:else if page === "presets"}
             <Presets {store} />
           {:else}
@@ -110,6 +132,7 @@
     </div>
     <PlayerBar
       {store}
+      onrule={(rule) => void show(rule)}
       onsettings={() => {
         settings = "playback";
         open("settings");
@@ -141,7 +164,8 @@
     flex: 1;
     min-width: 0;
     padding-left: var(--rail);
-    overflow: hidden;
+    /* Unlike a hidden overflow, it can't be scrolled when a rule is brought into view. */
+    overflow: clip;
   }
   main > :global(.backdrop) {
     z-index: -1;

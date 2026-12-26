@@ -26,7 +26,7 @@ export const es: Record<TextKey, string> = {
   "player.hint": "Pulsa el botón de reproducción para oír música que va con el juego.",
   "player.autostart": "Iniciar con Windows y esperar al juego",
   "player.preview": "Preescucha",
-  "player.stopPreview": "Detener preescucha",
+  "player.showRule": "Ir a la regla: {name}",
   "player.nothing": "No hay música para este momento",
   "player.pause": "Pausar",
   "player.resume": "Reanudar",

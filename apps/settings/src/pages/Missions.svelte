@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { MissionCategory } from "../lib/api";
   import { CONTRACTS } from "../lib/names";
+  import type { MissionTab } from "../lib/spots";
   import type { Store } from "../lib/store.svelte";
   import Content from "../components/Content.svelte";
   import RuleSearch from "../components/RuleSearch.svelte";
@@ -8,9 +9,8 @@
   import SceneRow from "../components/SceneRow.svelte";
   import Tabs from "../components/Tabs.svelte";
 
-  const { store }: { store: Store } = $props();
+  let { store, tab = $bindable() }: { store: Store; tab: MissionTab } = $props();
   const t = $derived(store.t);
-  let tab = $state<"categories" | "titles">("categories");
 
   const categories: MissionCategory[][] = [
     ["bounty", "combat", "rescue", "investigation", "racing"],
