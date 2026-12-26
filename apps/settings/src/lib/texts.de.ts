@@ -114,8 +114,9 @@ export const de: Record<TextKey, string> = {
   "place.belt": "Asteroidengürtel",
   "place.stations": "Stationen",
   "place.restStops": "Raststationen",
-  "place.near": "Nahe {name}",
   "place.whole": "Überall in {name}",
+  "places.find": "Alle Orte durchsuchen",
+  "places.unknown": "Kein Ort ähnelt „{text}“.",
   "places.search": "Besuchte Orte durchsuchen",
   "places.visitedEmpty": "Hier erscheinen Orte, während du spielst",
   "places.visitedEmptyHint":
@@ -176,6 +177,7 @@ export const de: Record<TextKey, string> = {
   "card.off": "Ausgeschaltet",
   "card.playing": "Läuft",
   "card.combatOnly": "im Kampf",
+  "fold.music": "{count} mit Musik",
 
   "editor.close": "Schließen",
   "editor.music": "Musik",

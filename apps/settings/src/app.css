@@ -23,7 +23,8 @@
   --air: clamp(34px, calc(34px + (100vh - 660px) * 0.25), 104px);
   --head: "Blinker", "Segoe UI", sans-serif;
   color-scheme: dark;
-  font-family: "Bai Jamjuree", "Segoe UI", sans-serif;
+  --body: "Bai Jamjuree", "Segoe UI", sans-serif;
+  font-family: var(--body);
   font-size: 14px;
   line-height: 1.45;
   color: var(--text);

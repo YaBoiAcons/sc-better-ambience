@@ -105,8 +105,9 @@ export const en = {
   "place.belt": "Asteroid belt",
   "place.stations": "Stations",
   "place.restStops": "Rest stops",
-  "place.near": "Near {name}",
   "place.whole": "Everywhere in {name}",
+  "places.find": "Search all places",
+  "places.unknown": "No place is similar to “{text}”.",
   "places.search": "Search visited places",
   "places.visitedEmpty": "Places appear here while you play",
   "places.visitedEmptyHint":
@@ -165,6 +166,7 @@ export const en = {
   "card.off": "Switched off",
   "card.playing": "Playing",
   "card.combatOnly": "in combat",
+  "fold.music": "{count} with music",
 
   "editor.close": "Close",
   "editor.music": "Music",

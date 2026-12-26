@@ -118,8 +118,9 @@ export const fr: Record<TextKey, string> = {
   "place.belt": "Ceinture d'astéroïdes",
   "place.stations": "Stations",
   "place.restStops": "Stations-relais",
-  "place.near": "Près de {name}",
   "place.whole": "Dans tout {name}",
+  "places.find": "Rechercher parmi tous les lieux",
+  "places.unknown": "Aucun lieu ne ressemble à «\u00a0{text}\u00a0».",
   "places.search": "Rechercher parmi les lieux visités",
   "places.visitedEmpty": "Les lieux apparaissent ici pendant que vous jouez",
   "places.visitedEmptyHint":
@@ -181,6 +182,7 @@ export const fr: Record<TextKey, string> = {
   "card.off": "Désactivée",
   "card.playing": "En lecture",
   "card.combatOnly": "en combat",
+  "fold.music": "{count} avec musique",
 
   "editor.close": "Fermer",
   "editor.music": "Musique",
