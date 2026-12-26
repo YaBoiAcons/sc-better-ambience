@@ -64,9 +64,6 @@
     font-size: 15px;
     cursor: pointer;
   }
-  label + label {
-    border-top: 1px solid var(--line);
-  }
   label:hover {
     background: var(--raised);
   }
