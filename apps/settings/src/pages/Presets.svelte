@@ -38,7 +38,10 @@
 
   async function chooseFolder(): Promise<void> {
     const chosen = preset;
-    const [picked] = await store.api.pickFolder(t("presets.chooseFolder"));
+    const [picked] = await store.api.pickFolder(
+      t("presets.chooseFolder"),
+      store.config.music_folder ?? undefined,
+    );
     if (!picked || !chosen) return;
     folder = picked;
     match = null;

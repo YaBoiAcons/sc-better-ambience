@@ -14,6 +14,7 @@
   "loudness": -14.0,
   "combat_boost": 3.0,
   "fade_ms": 4500,
+  "music_folder": "D:\\Music\\Better Ambience",
   "priority": [
     "combat",
     "life",

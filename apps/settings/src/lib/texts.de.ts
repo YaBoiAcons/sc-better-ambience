@@ -68,6 +68,21 @@ export const de: Record<TextKey, string> = {
     "Das Preset konnte dort nicht gespeichert werden. Wähle einen anderen Ordner.",
   "failure.update_failed":
     "Das Update hat nicht geklappt. Prüfe deine Internetverbindung und versuche es noch einmal.",
+  "failure.folder_failed":
+    "Windows konnte den Ordner nicht anlegen oder öffnen. Wähle einen anderen Ort.",
+
+  "folder.title": "Deine Musik",
+  "folder.welcomeHint":
+    "Better Ambience spielt Songs von deinem Computer. Ein Musikordner hält sie in Ordnung. Du kannst ihn auch später in den Optionen anlegen.",
+  "folder.intro":
+    "Better Ambience legt einen Ordner für jeden Ort, jeden Auftrag und jede Situation an. Lege deine Songs hinein und nutze sie mit einem Klick.",
+  "folder.nesting":
+    "Die Ordner liegen ineinander: Der Ordner Stanton enthält auch die Songs für microTech, ArcCorp und alles andere dort.",
+  "folder.location": "Speicherort",
+  "folder.create": "Ordner anlegen",
+  "folder.choose": "Anderen Ort wählen",
+  "folder.open": "Musikordner öffnen",
+  "folder.changeHint": "Wenn du den Ort änderst, bleiben deine Songs im alten Ordner.",
 
   "update.available": "Version {version} ist verfügbar.",
   "update.install": "Jetzt aktualisieren",
@@ -100,6 +115,7 @@ export const de: Record<TextKey, string> = {
   "tab.usePreset": "Preset nutzen",
   "tab.sharePreset": "Eigenes teilen",
   "tab.connection": "Verbindung",
+  "tab.folder": "Musikordner",
   "tab.playback": "Wiedergabe",
   "tab.priority": "Vorrang",
   "tab.window": "Fenster",
@@ -190,6 +206,10 @@ export const de: Record<TextKey, string> = {
   "editor.music": "Musik",
   "editor.addFiles": "Dateien",
   "editor.addFolder": "Ordner",
+  "editor.own": "Musikordner, {count} Titel",
+  "editor.ownEmpty": "Musikordner, noch leer",
+  "editor.ownUse": "Nutzen",
+  "editor.ownOpen": "Öffnen",
   "editor.remove": "{name} entfernen",
   "editor.empty": "Füge Audiodateien oder einen ganzen Ordner hinzu",
   "editor.emptyHint": "Abspielbar sind MP3, FLAC, OGG, WAV, M4A und AAC.",

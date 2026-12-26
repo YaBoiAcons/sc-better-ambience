@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fly, slide } from "svelte/transition";
-  import type { MusicEntry, Trigger } from "../lib/api";
+  import type { MusicEntry, SceneFolder, Trigger } from "../lib/api";
   import { lasting } from "../lib/motion";
   import type { Store } from "../lib/store.svelte";
   import { fileName, hintOf, isContract, keyOf, labelOf } from "../lib/triggers";
@@ -20,19 +20,43 @@
   let entries = $state<Record<string, MusicEntry>>({});
   /** The songs of the folders that are open. */
   let folders = $state<Record<string, string[]>>({});
+  /** The place of this scene in the music folder. */
+  let own = $state.raw<SceneFolder | null>(null);
+  const offered = $derived(own && !scene?.music.includes(own.path) ? own : null);
 
   $effect(() => {
     void keyOf(trigger);
     folders = {};
   });
 
-  $effect(() => {
+  $effect(() => void findOwn());
+
+  /** Looks how many songs the player has put into the folder of this scene. */
+  async function findOwn(): Promise<void> {
+    const target = trigger;
+    const root = store.config.music_folder;
+    const found = root ? await store.api.sceneFolder(root, $state.snapshot(target)) : null;
+    if (target === trigger) own = found;
+  }
+
+  $effect(() => void inspect());
+
+  async function inspect(): Promise<void> {
     const music = $state.snapshot(scene?.music ?? []);
     if (!music.length) return;
-    void store.api.inspect(music).then((found) => {
-      entries = { ...entries, ...Object.fromEntries(found.map((entry) => [entry.path, entry])) };
-    });
-  });
+    const found = await store.api.inspect(music);
+    entries = { ...entries, ...Object.fromEntries(found.map((entry) => [entry.path, entry])) };
+  }
+
+  /** The user may come back from the Explorer, where songs were added or removed. */
+  async function refresh(): Promise<void> {
+    void findOwn();
+    void inspect();
+    for (const folder of Object.keys(folders)) {
+      const tracks = await store.api.tracks(folder);
+      if (folders[folder]) folders[folder] = tracks;
+    }
+  }
 
   async function add(pick: Promise<string[]>): Promise<void> {
     // The editor may show another scene by the time the files are chosen.
@@ -74,6 +98,7 @@
 </script>
 
 <svelte:window
+  onfocus={() => void refresh()}
   onkeydown={(event) => {
     if (event.key === "Escape") store.editing = null;
   }}
@@ -91,13 +116,34 @@
   </header>
 
   <div class="add">
-    <button class="cut button quiet" onclick={() => add(store.api.pickFiles(t("editor.addFiles")))}>
+    <button class="cut button quiet" onclick={() => add(store.api.pickFiles(t("editor.addFiles"), own?.path))}>
       <Icon name="file" />{t("editor.addFiles")}
     </button>
-    <button class="cut button quiet" onclick={() => add(store.api.pickFolder(t("editor.addFolder")))}>
+    <button class="cut button quiet" onclick={() => add(store.api.pickFolder(t("editor.addFolder"), own?.path))}>
       <Icon name="folder" />{t("editor.addFolder")}
     </button>
   </div>
+
+  {#if offered}
+    <div class="own" title={offered.path}>
+      <Icon name="folder" />
+      <span class="entry">
+        <span class="file">{fileName(offered.path)}</span>
+        <span class="detail">
+          {offered.tracks ? t("editor.own", { count: offered.tracks }) : t("editor.ownEmpty")}
+        </span>
+      </span>
+      {#if offered.tracks}
+        <button class="link" onclick={() => add(Promise.resolve([offered.path]))}>
+          {t("editor.ownUse")}
+        </button>
+      {:else}
+        <button class="link" onclick={() => store.attempt(() => store.api.openFolder(offered.path))}>
+          {t("editor.ownOpen")}
+        </button>
+      {/if}
+    </div>
+  {/if}
 
   {#if scene?.music.length}
     {#snippet description(path: string)}
@@ -233,6 +279,20 @@
   }
   ul {
     list-style: none;
+  }
+  .own {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    margin-top: -6px;
+    padding: 6px 14px;
+    background: var(--bg);
+    border-radius: 6px;
+  }
+  .own > :global(svg) {
+    flex: none;
+    color: var(--accent);
   }
   /* Grows with its boxes until the editor is full. Then the songs of a folder scroll in their box. */
   .music {

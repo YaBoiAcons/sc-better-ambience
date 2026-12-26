@@ -60,6 +60,20 @@ export const en = {
   "failure.preset_empty": "There's nothing to share yet. Give at least one scene music first.",
   "failure.preset_not_saved": "The preset couldn't be saved there. Choose another folder.",
   "failure.update_failed": "The update didn't work. Check your internet connection and try again.",
+  "failure.folder_failed": "Windows couldn't create or open the folder. Choose another location.",
+
+  "folder.title": "Your music",
+  "folder.welcomeHint":
+    "Better Ambience plays songs from your computer. A music folder keeps them in order. You can also create it later in the settings.",
+  "folder.intro":
+    "Better Ambience creates a folder for every place, contract and situation. Put your songs in and use them with one click.",
+  "folder.nesting":
+    "The folders lie inside each other: the Stanton folder also contains the songs for microTech, ArcCorp and everything else there.",
+  "folder.location": "Location",
+  "folder.create": "Create folders",
+  "folder.choose": "Choose another location",
+  "folder.open": "Open music folder",
+  "folder.changeHint": "If you change the location, your songs stay in the old folder.",
 
   "update.available": "Version {version} is available.",
   "update.install": "Update now",
@@ -92,6 +106,7 @@ export const en = {
   "tab.usePreset": "Use a preset",
   "tab.sharePreset": "Share your own",
   "tab.connection": "Connection",
+  "tab.folder": "Music folder",
   "tab.playback": "Playback",
   "tab.priority": "Priority",
   "tab.window": "Window",
@@ -180,6 +195,10 @@ export const en = {
   "editor.music": "Music",
   "editor.addFiles": "Add files",
   "editor.addFolder": "Add folder",
+  "editor.own": "Music folder, {count} tracks",
+  "editor.ownEmpty": "Music folder, still empty",
+  "editor.ownUse": "Use",
+  "editor.ownOpen": "Open",
   "editor.remove": "Remove {name}",
   "editor.empty": "Add audio files or a whole folder",
   "editor.emptyHint": "MP3, FLAC, OGG, WAV, M4A and AAC files can be played.",

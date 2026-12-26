@@ -57,6 +57,14 @@ impl Playlist {
         self.shuffle == scene.shuffle && self.music == scene.music
     }
 
+    /// Whether the folders still hold the same songs. The player may have added some.
+    fn is_current(&self) -> bool {
+        let (mut now, mut known) = (library::tracks(&self.music), self.tracks.clone());
+        now.sort();
+        known.sort();
+        now == known
+    }
+
     fn select(&mut self, track: &Path) {
         self.offset = Duration::ZERO;
         self.index = self.tracks.iter().position(|other| other == track).unwrap_or(0);
@@ -217,7 +225,7 @@ impl Player {
         let playlist = self
             .interrupted
             .remove(&scene.trigger)
-            .filter(|playlist| playlist.fits(scene))
+            .filter(|playlist| playlist.fits(scene) && playlist.is_current())
             .unwrap_or_else(|| Playlist::new(scene));
         self.start(scene, playlist, level, fade);
     }
@@ -464,6 +472,21 @@ mod tests {
             })
             .collect();
         assert_eq!(order, ["a", "b", "a", "b"]);
+    }
+
+    #[test]
+    fn new_songs_in_a_folder_are_noticed() {
+        let folder = std::env::temp_dir().join(format!("ambience-new-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).expect("creates the folder");
+        let write = |name: &str| std::fs::write(folder.join(name), b"").expect("writes the file");
+        write("a.mp3");
+        write("b.mp3");
+        let playlist = Playlist::new(&Scene::new(Trigger::Combat, vec![folder.clone()]));
+        let before = playlist.is_current();
+        write("c.mp3");
+        let after = playlist.is_current();
+        std::fs::remove_dir_all(&folder).expect("removes the folder");
+        assert!(before && !after);
     }
 
     #[test]

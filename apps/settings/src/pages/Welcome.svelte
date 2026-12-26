@@ -1,17 +1,27 @@
 <script lang="ts">
-  /** The first start: choose the language, then connect the game or skip that. */
+  /** The first start: choose the language, then connect the game and set up the music folder. */
   import type { Store } from "../lib/store.svelte";
   import Backdrop from "../components/Backdrop.svelte";
   import Connection from "../components/Connection.svelte";
   import LanguageList from "../components/LanguageList.svelte";
+  import MusicFolder from "../components/MusicFolder.svelte";
   import Notice from "../components/Notice.svelte";
   import SceneCard from "../components/SceneCard.svelte";
 
   const { store }: { store: Store } = $props();
   const t = $derived(store.t);
-  let step = $state<1 | 2>(1);
+  const steps = [
+    { title: "welcome.title", hint: "welcome.languageHint" },
+    { title: "connect.open", hint: "welcome.connectHint" },
+    { title: "folder.title", hint: "folder.welcomeHint" },
+  ] as const;
+  let step = $state(0);
+  /** What the step is about is done, or needs nothing. */
+  const done = $derived(
+    step === 0 || (step === 1 ? store.passphraseStored : store.config.music_folder !== null),
+  );
 
-  function go(next: 1 | 2): void {
+  function go(next: number): void {
     store.failure = null;
     step = next;
   }
@@ -24,33 +34,33 @@
   <Backdrop />
   {#key step}
     <div class="step">
-      <p class="label">{t("welcome.step", { step, steps: 2 })}</p>
-      <h1 tabindex="-1" {@attach focus}>{t(step === 1 ? "welcome.title" : "connect.open")}</h1>
-      <p class="hint">{t(step === 1 ? "welcome.languageHint" : "welcome.connectHint")}</p>
+      <p class="label">{t("welcome.step", { step: step + 1, steps: steps.length })}</p>
+      <h1 tabindex="-1" {@attach focus}>{t(steps[step]!.title)}</h1>
+      <p class="hint">{t(steps[step]!.hint)}</p>
       {#if store.failure}
         <Notice failure>{t(`failure.${store.failure}`)}</Notice>
       {/if}
       <SceneCard>
         <div class="panel">
-          {#if step === 1}
+          {#if step === 0}
             <LanguageList {store} onselect={(language) => (store.config.language = language)} />
-          {:else}
+          {:else if step === 1}
             <Connection {store} />
+          {:else}
+            <MusicFolder {store} />
           {/if}
         </div>
       </SceneCard>
       <div class="actions">
-        {#if step === 1}
-          <button class="cut button" onclick={() => go(2)}>{t("welcome.next")}</button>
-        {:else}
-          <button class="link" onclick={() => go(1)}>{t("welcome.back")}</button>
-          <button
-            class={["cut button", { quiet: !store.passphraseStored }]}
-            onclick={() => store.finishWelcome()}
-          >
-            {t(store.passphraseStored ? "welcome.start" : "welcome.skip")}
-          </button>
+        {#if step > 0}
+          <button class="link" onclick={() => go(step - 1)}>{t("welcome.back")}</button>
         {/if}
+        <button
+          class={["cut button", { quiet: !done }]}
+          onclick={() => (step < steps.length - 1 ? go(step + 1) : store.finishWelcome())}
+        >
+          {t(!done ? "welcome.skip" : step < steps.length - 1 ? "welcome.next" : "welcome.start")}
+        </button>
       </div>
     </div>
   {/key}

@@ -73,6 +73,20 @@ export const es: Record<TextKey, string> = {
     "No se ha podido guardar el preajuste ahí. Elige otra carpeta.",
   "failure.update_failed":
     "La actualización no ha funcionado. Comprueba tu conexión a Internet e inténtalo de nuevo.",
+  "failure.folder_failed": "Windows no ha podido crear o abrir la carpeta. Elige otra ubicación.",
+
+  "folder.title": "Tu música",
+  "folder.welcomeHint":
+    "Better Ambience reproduce canciones de tu ordenador. Una carpeta de música las mantiene ordenadas. También puedes crearla más adelante en Opciones.",
+  "folder.intro":
+    "Better Ambience crea una carpeta para cada lugar, contrato y situación. Pon dentro tus canciones y úsalas con un clic.",
+  "folder.nesting":
+    "Las carpetas están unas dentro de otras: la carpeta Stanton también contiene las canciones de microTech, ArcCorp y todo lo demás de allí.",
+  "folder.location": "Ubicación",
+  "folder.create": "Crear carpetas",
+  "folder.choose": "Elegir otra ubicación",
+  "folder.open": "Abrir la carpeta de música",
+  "folder.changeHint": "Si cambias la ubicación, tus canciones se quedan en la carpeta anterior.",
 
   "update.available": "La versión {version} está disponible.",
   "update.install": "Actualizar ahora",
@@ -105,6 +119,7 @@ export const es: Record<TextKey, string> = {
   "tab.usePreset": "Usar un preajuste",
   "tab.sharePreset": "Compartir el tuyo",
   "tab.connection": "Conexión",
+  "tab.folder": "Carpeta de música",
   "tab.playback": "Reproducción",
   "tab.priority": "Prioridad",
   "tab.window": "Ventana",
@@ -195,6 +210,10 @@ export const es: Record<TextKey, string> = {
   "editor.music": "Música",
   "editor.addFiles": "Archivos",
   "editor.addFolder": "Carpeta",
+  "editor.own": "Carpeta de música, pistas: {count}",
+  "editor.ownEmpty": "Carpeta de música, aún vacía",
+  "editor.ownUse": "Usar",
+  "editor.ownOpen": "Abrir",
   "editor.remove": "Quitar {name}",
   "editor.empty": "Añade archivos de audio o una carpeta entera",
   "editor.emptyHint": "Formatos compatibles: MP3, FLAC, OGG, WAV, M4A y AAC.",

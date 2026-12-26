@@ -1,5 +1,7 @@
 <script lang="ts" module>
-  const tabs = ["connection", "playback", "priority", "window", "language", "about"] as const;
+  const tabs = [
+    "connection", "folder", "playback", "priority", "window", "language", "about",
+  ] as const;
   export type SettingsTab = (typeof tabs)[number];
 </script>
 
@@ -11,6 +13,7 @@
   import Content from "../components/Content.svelte";
   import Icon from "../components/Icon.svelte";
   import LanguageList from "../components/LanguageList.svelte";
+  import MusicFolder from "../components/MusicFolder.svelte";
   import Outputs from "../components/Outputs.svelte";
   import SceneCard from "../components/SceneCard.svelte";
   import Slider from "../components/Slider.svelte";
@@ -78,6 +81,8 @@
             />
             <p class="hint">{t("settings.addressHint")}</p>
           </div>
+        {:else if tab === "folder"}
+          <MusicFolder {store} />
         {:else if tab === "playback"}
           <div><Outputs {store} titled /></div>
           <div>

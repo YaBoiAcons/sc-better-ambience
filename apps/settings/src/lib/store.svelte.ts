@@ -3,7 +3,7 @@ import type {
 } from "./api";
 import { translator } from "./i18n";
 import { follow, type Progress } from "./progress";
-import { keyOf, newScene, sceneOf } from "./triggers";
+import { fileName, keyOf, newScene, sceneOf } from "./triggers";
 
 const STATUS_INTERVAL_MS = 1_000;
 const SAVE_DELAY_MS = 250;
@@ -143,6 +143,15 @@ export class Store {
     this.busy = true;
     if (await this.#start()) await this.ask({ command: "status" });
     this.busy = false;
+  }
+
+  /** Creates the music folder in a folder that the user chose, unless it is one already. */
+  async createFolders(chosen: string): Promise<void> {
+    const name = "Better Ambience";
+    const root = fileName(chosen) === name ? chosen : `${chosen.replace(/[\\/]+$/, "")}\\${name}`;
+    if (!(await this.attempt(() => this.api.createFolders(root)))) return;
+    this.config.music_folder = root;
+    this.changed();
   }
 
   async findUpdate(): Promise<void> {

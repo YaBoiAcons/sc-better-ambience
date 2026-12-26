@@ -72,6 +72,21 @@ export const fr: Record<TextKey, string> = {
     "Impossible d'enregistrer le préréglage à cet endroit. Choisissez un autre dossier.",
   "failure.update_failed":
     "La mise à jour a échoué. Vérifiez votre connexion à Internet et réessayez.",
+  "failure.folder_failed":
+    "Windows n'a pas pu créer ou ouvrir le dossier. Choisissez un autre emplacement.",
+
+  "folder.title": "Votre musique",
+  "folder.welcomeHint":
+    "Better Ambience joue les morceaux de votre ordinateur. Un dossier de musique les garde en ordre. Vous pouvez aussi le créer plus tard dans les options.",
+  "folder.intro":
+    "Better Ambience crée un dossier pour chaque lieu, contrat et situation. Placez-y vos morceaux et utilisez-les en un clic.",
+  "folder.nesting":
+    "Les dossiers sont imbriqués\u00a0: le dossier Stanton contient aussi les morceaux de microTech, d'ArcCorp et de tout ce qui s'y trouve.",
+  "folder.location": "Emplacement",
+  "folder.create": "Créer les dossiers",
+  "folder.choose": "Choisir un autre emplacement",
+  "folder.open": "Ouvrir le dossier de musique",
+  "folder.changeHint": "Si vous changez d'emplacement, vos morceaux restent dans l'ancien dossier.",
 
   "update.available": "La version {version} est disponible.",
   "update.install": "Mettre à jour",
@@ -105,6 +120,7 @@ export const fr: Record<TextKey, string> = {
   "tab.usePreset": "Utiliser",
   "tab.sharePreset": "Partager",
   "tab.connection": "Connexion",
+  "tab.folder": "Dossier de musique",
   "tab.playback": "Lecture",
   "tab.priority": "Priorité",
   "tab.window": "Fenêtre",
@@ -196,6 +212,10 @@ export const fr: Record<TextKey, string> = {
   "editor.music": "Musique",
   "editor.addFiles": "Fichiers",
   "editor.addFolder": "Dossier",
+  "editor.own": "Dossier de musique, pistes\u00a0: {count}",
+  "editor.ownEmpty": "Dossier de musique, encore vide",
+  "editor.ownUse": "Utiliser",
+  "editor.ownOpen": "Ouvrir",
   "editor.remove": "Retirer {name}",
   "editor.empty": "Ajoutez des fichiers audio ou un dossier entier",
   "editor.emptyHint": "Formats pris en charge\u00a0: MP3, FLAC, OGG, WAV, M4A et AAC.",

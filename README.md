@@ -14,6 +14,7 @@ Better Ambience plays music that fits the game, for example for locations, missi
 - **Contracts:** music for a type of contract, such as bounty or hauling, or for a single title.
 - **Situations:** combat, quantum travel, mining, spacewalks, the main menu and more.
 - **Cockpit radio:** your own station while you sit at the controls, or music for a single ship.
+- **Music folder:** ready-made folders for every place, contract and situation. The Stanton folder contains those of its planets, so songs for microTech also play for all of Stanton.
 - **Presets:** use a music set that somebody else put together, or share your own.
 - **Smooth sound:** songs fade into each other and can all play equally loud.
 - **Light:** the player needs only a few megabytes of memory.
@@ -60,7 +61,7 @@ The first build takes about ten minutes. `Better-Ambience-setup.exe` and `Better
 ## Set up
 
 1. **Connect the game.** In Star Citizen, open **Options > Comms, FOIP, VR & Head Tracking** and set **Game Telemetry** to **Yes**. Click **Game Telemetry Passphrase** to copy the passphrase, then paste it in Better Ambience. You only do this once.
-2. **Choose your music.** Click a place, a contract type or a situation and add songs or a whole folder. Or open **Presets** and use a finished music set.
+2. **Choose your music.** Click a place, a contract type or a situation and add songs or a whole folder. The music folder in the settings already has a place for each of them. Or open **Presets** and use a finished music set.
 3. **Start the music.** Click the play button at the bottom. You can close the window now, an icon stays next to the clock.
 4. **Turn off the music in the game,** so you don't hear both.
 
