@@ -70,7 +70,8 @@ jobs:
         run: |
           files=(Better-Ambience-setup.exe Better-Ambience-portable.zip)
           sha256sum -- "${files[@]}" > SHA256SUMS.txt
-          gh release create "v$VERSION" -- "${files[@]}" SHA256SUMS.txt latest.json \
+          gh release create "v$VERSION" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Better Ambience $VERSION" --generate-notes \
-            --notes-file tools/release/notes.md
+            --notes-file tools/release/notes.md \
+            -- "${files[@]}" SHA256SUMS.txt latest.json
