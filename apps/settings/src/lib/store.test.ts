@@ -22,3 +22,32 @@ test("a slow answer never replaces a newer one", async () => {
   expect(store.status?.previewing).toBe(false);
   vi.useRealTimers();
 });
+
+test("clicks while the player starts share one player, and the last one wins", async () => {
+  vi.useFakeTimers();
+  let running = false;
+  const previews: (string | undefined)[] = [];
+  const startService = vi.fn(async () => {
+    await new Promise((started) => setTimeout(started, 1_500));
+    running = true;
+  });
+  const ask = async (request: Request): Promise<Status | null> => {
+    if (!running) return null;
+    if (request.command === "preview") previews.push(request.track);
+    return { snapshot: { places: [] } } as unknown as Status;
+  };
+  const api = {
+    ask, startService, save: async () => {}, beforeClose: async () => {}, visited: async () => [],
+  } as unknown as Api;
+  const setup = { config: { language: "en" }, visited: [], settingsReadable: true };
+  const store = new Store(api, setup as unknown as Setup);
+
+  const first = store.preview({ kind: "combat" }, "first.mp3");
+  await vi.advanceTimersByTimeAsync(700);
+  const second = store.preview({ kind: "combat" }, "second.mp3");
+  await vi.advanceTimersByTimeAsync(3_000);
+  await Promise.all([first, second]);
+  expect(startService).toHaveBeenCalledTimes(1);
+  expect(previews).toEqual(["first.mp3", "second.mp3"]);
+  vi.useRealTimers();
+});

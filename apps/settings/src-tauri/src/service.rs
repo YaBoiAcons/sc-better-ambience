@@ -6,13 +6,16 @@ use std::{
     path::PathBuf,
     process::{Command, Stdio},
     thread,
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use ambience_core::ipc::{self, Request};
 use windows_sys::Win32::System::Threading::{CREATE_NEW_PROCESS_GROUP, DETACHED_PROCESS};
 
 const EXECUTABLE: &str = "better-ambience-service.exe";
+const CHECK_EVERY: Duration = Duration::from_millis(50);
+/// Plenty for a slow computer. A service that fails ends much sooner.
+const START_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// The service lies next to this program.
 pub fn executable() -> io::Result<PathBuf> {
@@ -26,16 +29,20 @@ pub fn start() -> io::Result<()> {
     if ipc::send(&Request::Status).is_ok() {
         return Ok(());
     }
-    Command::new(executable()?)
+    let mut service = Command::new(executable()?)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .creation_flags(DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP)
         .spawn()?;
-    for _ in 0..40 {
-        thread::sleep(Duration::from_millis(50));
+    let begun = Instant::now();
+    while begun.elapsed() < START_TIMEOUT {
+        thread::sleep(CHECK_EVERY);
         if ipc::send(&Request::Status).is_ok() {
             return Ok(());
+        }
+        if service.try_wait()?.is_some() {
+            return Err(io::Error::other("the service ended at once"));
         }
     }
     Err(io::ErrorKind::TimedOut.into())

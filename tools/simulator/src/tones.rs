@@ -5,7 +5,8 @@ use std::{f32::consts::TAU, fs, io, path::Path};
 const RATE: u32 = 44_100;
 const SECONDS: u32 = 60;
 
-/// A soft tone that swells and fades every four seconds, 16 bit mono.
+/// A soft tone that starts at its full volume and dips a little every four seconds, 16 bit mono.
+/// Nobody should take the tone itself for a fade of the player.
 pub fn write(path: &Path, frequency: f32) -> io::Result<()> {
     if let Some(folder) = path.parent() {
         fs::create_dir_all(folder)?;
@@ -27,7 +28,7 @@ pub fn write(path: &Path, frequency: f32) -> io::Result<()> {
     wav.extend(data_bytes.to_le_bytes());
     for index in 0..samples {
         let time = index as f32 / RATE as f32;
-        let swell = 0.6 - 0.4 * (time * TAU / 4.0).cos();
+        let swell = 0.85 + 0.15 * (time * TAU / 4.0).cos();
         let value = (time * frequency * TAU).sin() * swell * 0.4;
         wav.extend(((value * f32::from(i16::MAX)) as i16).to_le_bytes());
     }
