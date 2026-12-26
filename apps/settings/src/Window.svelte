@@ -2,6 +2,7 @@
   import type { Store } from "./lib/store.svelte";
   import Backdrop from "./components/Backdrop.svelte";
   import Notice from "./components/Notice.svelte";
+  import PlayerBar from "./components/PlayerBar.svelte";
   import Rail, { type Page } from "./components/Rail.svelte";
   import SceneEditor from "./components/SceneEditor.svelte";
   import SidePanel from "./components/SidePanel.svelte";
@@ -9,7 +10,7 @@
   import Missions from "./pages/Missions.svelte";
   import Places from "./pages/Places.svelte";
   import Presets from "./pages/Presets.svelte";
-  import Settings from "./pages/Settings.svelte";
+  import Settings, { type SettingsTab } from "./pages/Settings.svelte";
   import Situations from "./pages/Situations.svelte";
   import Welcome from "./pages/Welcome.svelte";
 
@@ -18,6 +19,7 @@
   const version = $derived(store.setup.version);
   let page = $state<Page>("places");
   let place = $state("Stanton");
+  let settings = $state<SettingsTab>("connection");
   let content = $state<HTMLElement>();
   let pressed = false;
 
@@ -50,6 +52,7 @@
   <TitleBar {store} />
   {#if store.firstRun}
     <Welcome {store} />
+    {@render edition()}
   {:else}
     <div class="body">
       <main bind:this={content}>
@@ -73,18 +76,29 @@
           {:else if page === "presets"}
             <Presets {store} />
           {:else}
-            <Settings {store} />
+            <Settings {store} tab={settings} ontab={(tab) => (settings = tab)} />
           {/if}
         </div>
         {#if store.editing}
           <SceneEditor {store} trigger={store.editing} />
         {/if}
         <Rail {page} {t} onselect={open} />
+        {@render edition()}
       </main>
     </div>
+    <PlayerBar
+      {store}
+      onsettings={() => {
+        settings = "playback";
+        open("settings");
+      }}
+    />
   {/if}
-  <p class="version" aria-label={t("settings.version", { version })}>{version}</p>
 </div>
+
+{#snippet edition()}
+  <p class="version" aria-label={t("settings.version", { version })}>{version}</p>
+{/snippet}
 
 <style>
   .window {

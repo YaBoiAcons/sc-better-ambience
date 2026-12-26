@@ -17,6 +17,8 @@
   --cut: 14px;
   /* The navigation and the logo above it share this width. */
   --rail: 92px;
+  /* The bar with the song at the bottom. */
+  --player: 88px;
   /* Tall windows show more of the view above the content. */
   --air: clamp(34px, calc(34px + (100vh - 660px) * 0.25), 104px);
   --head: "Blinker", "Segoe UI", sans-serif;
@@ -208,10 +210,15 @@ button {
     background 0.15s;
 }
 
-.icon:hover,
+.icon:hover:not(:disabled),
 button:hover > .icon {
   color: #cfe9ff;
   background: var(--active);
+}
+
+.icon:disabled {
+  cursor: default;
+  opacity: 0.35;
 }
 
 .field {
@@ -274,6 +281,15 @@ input[type="range"]::-webkit-slider-thumb {
   margin-top: -4px;
   border-radius: 50%;
   background: #fff;
+}
+
+input[type="range"]:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+input[type="range"]:disabled::-webkit-slider-thumb {
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

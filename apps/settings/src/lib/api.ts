@@ -68,12 +68,20 @@ export type Language = "system" | "en" | "de" | "es" | "fr" | "it";
 /** What stays when the window closes: the icon next to the clock, or nothing. */
 export type OnClose = "tray" | "quit";
 
+/** A device that plays sound. */
+export interface AudioDevice {
+  id: string;
+  name: string;
+}
+
 export interface Config {
   language: Language;
   on_close: OnClose;
   address: string;
   volume: number;
   muted: boolean;
+  /** Where the music plays. Without a device, it is the default one of Windows. */
+  output: AudioDevice | null;
   /** Brings all songs to the same loudness. */
   even_loudness: boolean;
   /** That loudness in LUFS. */
@@ -143,13 +151,24 @@ export interface Status {
   track: string | null;
   /** The current track with its folder. */
   path: string | null;
+  position_ms: number;
+  duration_ms: number | null;
   problem: Problem | null;
 }
 
+/** What an audio file tells about its song. */
+export interface Song {
+  title: string | null;
+  artist: string | null;
+  /** The picture as a `data:` address. */
+  cover: string | null;
+}
+
 export type Request =
-  | { command: "status" | "stop_preview" | "next_track" | "quit" }
+  | { command: "status" | "stop_preview" | "next_track" | "previous_track" | "quit" }
   /** With a track, the preview begins there and goes on in the order of the list. */
   | { command: "preview"; trigger: Trigger; track?: string }
+  | { command: "seek"; position_ms: number }
   | { command: "set_paused"; paused: boolean };
 
 export interface MusicEntry {
@@ -181,6 +200,8 @@ export interface Api {
   forgetPlaces(): Promise<void>;
   inspect(music: string[]): Promise<MusicEntry[]>;
   tracks(folder: string): Promise<string[]>;
+  song(path: string): Promise<Song>;
+  outputs(): Promise<AudioDevice[]>;
   pickFiles(title: string): Promise<string[]>;
   pickFolder(title: string): Promise<string[]>;
   readPreset(path: string): Promise<Preset>;
@@ -217,6 +238,8 @@ async function native(): Promise<Api> {
     forgetPlaces: () => invoke("forget_places"),
     inspect: (music) => invoke("inspect", { music }),
     tracks: (folder) => invoke("tracks", { folder }),
+    song: (path) => invoke("song", { path }),
+    outputs: () => invoke("outputs"),
     pickFiles: async (title) =>
       (await open({ title, multiple: true, filters: [{ name: "Audio", extensions }] })) ?? [],
     pickFolder: async (title) => {

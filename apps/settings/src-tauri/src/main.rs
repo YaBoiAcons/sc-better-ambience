@@ -7,18 +7,21 @@
 
 mod autostart;
 mod service;
+mod song;
 
 use std::{io, path::PathBuf};
 
 use ambience_core::{
-    config::{Config, Language},
+    config::{AudioDevice, Config, Language},
     ipc::{self, Request, Status},
     library, paths,
     places::{CATALOG, CatalogPlace, JURISDICTIONS, VisitedPlace, VisitedPlaces},
     preset::{self, Match, Preset},
     secret,
 };
+use cpal::traits::{DeviceTrait, HostTrait};
 use serde::Serialize;
+use song::Song;
 use tauri::Manager;
 
 /// Error codes that the user interface translates.
@@ -163,6 +166,24 @@ fn tracks(folder: PathBuf) -> Vec<PathBuf> {
     library::tracks(&[folder])
 }
 
+/// Title, artist and cover of an audio file.
+#[tauri::command(async)]
+fn song(path: PathBuf) -> Song {
+    song::read(&path)
+}
+
+/// The devices that can play the music.
+#[tauri::command(async)]
+fn outputs() -> Vec<AudioDevice> {
+    let Ok(devices) = cpal::default_host().output_devices() else { return Vec::new() };
+    devices
+        .filter_map(|device| {
+            let name = device.description().ok()?.name().to_owned();
+            Some(AudioDevice { id: device.id().ok()?.to_string(), name })
+        })
+        .collect()
+}
+
 #[tauri::command(async)]
 fn read_preset(path: PathBuf) -> Result<Preset, Failure> {
     preset::read(&path).map_err(|_| Failure::PresetUnreadable)
@@ -217,6 +238,8 @@ fn main() {
             forget_places,
             inspect,
             tracks,
+            song,
+            outputs,
             read_preset,
             search_preset,
             save_preset,

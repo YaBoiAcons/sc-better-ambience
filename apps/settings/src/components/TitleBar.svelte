@@ -2,11 +2,9 @@
   import type { Store } from "../lib/store.svelte";
   import Icon from "./Icon.svelte";
   import Logo from "./Logo.svelte";
-  import Slider from "./Slider.svelte";
 
   const { store }: { store: Store } = $props();
   const t = $derived(store.t);
-  const mute = $derived(t(store.config.muted ? "volume.unmute" : "volume.mute"));
   const close = $derived(
     store.firstRun ? t("editor.close") : t(`settings.onClose.${store.config.on_close}`),
   );
@@ -14,30 +12,6 @@
 
 <header data-tauri-drag-region>
   <div class="logo"><Logo /></div>
-  {#if !store.firstRun}
-    <div class={["volume", { muted: store.config.muted }]}>
-      <button
-        class="icon"
-        title={mute}
-        aria-label={mute}
-        onclick={() => {
-          store.config.muted = !store.config.muted;
-          store.changed();
-        }}
-      >
-        <Icon name={store.config.muted ? "muted" : "speaker"} />
-      </button>
-      <Slider
-        value={store.config.volume}
-        label={t("volume")}
-        onchange={(volume) => {
-          store.config.volume = volume;
-          store.config.muted = false;
-          store.changed();
-        }}
-      />
-    </div>
-  {/if}
   <button
     class="icon window first"
     title={t("window.minimize")}
@@ -73,19 +47,6 @@
     height: 100%;
     /* The window can also be moved by the logo. */
     pointer-events: none;
-  }
-  .volume {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    width: 138px;
-    margin-left: 12px;
-  }
-  .muted :global(input) {
-    opacity: 0.4;
-  }
-  .volume .icon:hover {
-    background: var(--bg);
   }
   .window {
     width: 39px;
