@@ -22,7 +22,7 @@ export const en = {
   "player.hint": "Press play for music that fits the game.",
   "player.autostart": "Start with Windows and wait for the game",
   "player.preview": "Preview",
-  "player.stopPreview": "Stop preview",
+  "player.showRule": "Go to the rule: {name}",
   "player.nothing": "No music for this moment",
   "player.pause": "Pause",
   "player.resume": "Resume",

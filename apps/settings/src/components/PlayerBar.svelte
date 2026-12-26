@@ -1,6 +1,6 @@
 <!-- The bar at the bottom: the song, its controls, and where and how loud it plays. -->
 <script lang="ts">
-  import type { Song } from "../lib/api";
+  import type { Song, Trigger } from "../lib/api";
   import { clock, positionAt } from "../lib/progress";
   import type { Store } from "../lib/store.svelte";
   import { fileName, labelOf } from "../lib/triggers";
@@ -9,7 +9,13 @@
   import Outputs from "./Outputs.svelte";
   import Slider from "./Slider.svelte";
 
-  const { store, onsettings }: { store: Store; onsettings: () => void } = $props();
+  interface Props {
+    store: Store;
+    /** Leads to the rule that the music comes from. */
+    onrule: (rule: Trigger) => void;
+    onsettings: () => void;
+  }
+  const { store, onrule, onsettings }: Props = $props();
   const id = $props.id();
   const t = $derived(store.t);
   const status = $derived(store.status);
@@ -33,10 +39,11 @@
     t(status ? (plays ? "player.pause" : "player.resume") : "player.start"),
   );
   /** What the music is for. */
+  const rule = $derived(status?.scene ?? null);
   const scene = $derived.by(() => {
-    if (!status?.scene) return "";
-    const label = labelOf(status.scene, t);
-    return status.previewing ? `${t("player.preview")} · ${label}` : label;
+    if (!rule) return "";
+    const label = labelOf(rule, t);
+    return status?.previewing ? `${t("player.preview")} · ${label}` : label;
   });
   const mute = $derived(t(store.config.muted ? "volume.unmute" : "volume.mute"));
 
@@ -89,24 +96,18 @@
       {/if}
     </div>
     <div class="about">
-      {#if scene}<div class="scene"><Marquee text={scene} /></div>{/if}
+      {#if rule}
+        <button class="scene" onclick={() => onrule(rule)}>
+          <Marquee text={scene} title={t("player.showRule", { name: scene })} />
+        </button>
+      {/if}
       {#if song}
         <div class="title"><Marquee text={titleOf(song)} /></div>
         {#if song.artist}<div class="artist"><Marquee text={song.artist} /></div>{/if}
-      {:else if !path && !scene}
+      {:else if !path && !rule}
         <p class="none">{t(status ? "player.nothing" : "player.hint")}</p>
       {/if}
     </div>
-    {#if status?.previewing}
-      <button
-        class="icon"
-        title={t("player.stopPreview")}
-        aria-label={t("player.stopPreview")}
-        onclick={() => store.ask({ command: "stop_preview" })}
-      >
-        <Icon name="stop" size={20} />
-      </button>
-    {/if}
   </div>
 
   <div class="controls">
@@ -239,9 +240,16 @@
     min-width: 0;
   }
   .scene {
+    display: block;
+    max-width: 100%;
     font-size: 12px;
     line-height: 1.35;
     color: var(--accent);
+  }
+  .scene:hover {
+    color: #a5d5ff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .title {
     font-family: var(--head);

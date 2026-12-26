@@ -1,6 +1,16 @@
+<script lang="ts" module>
+  export interface PlacesView {
+    tab: string;
+    /** What the player selected in each star system. At first it's the system itself. */
+    worlds: Record<string, string>;
+    search: string;
+  }
+</script>
+
 <script lang="ts">
   import type { CatalogPlace, Trigger } from "../lib/api";
   import { searchIn } from "../lib/search";
+  import { childrenOf, isWorld, parentsOf } from "../lib/spots";
   import type { Store } from "../lib/store.svelte";
   import { keyOf } from "../lib/triggers";
   import Content from "../components/Content.svelte";
@@ -10,12 +20,8 @@
   import Tabs from "../components/Tabs.svelte";
   import WorldList from "../components/WorldList.svelte";
 
-  interface Props {
-    store: Store;
-    tab: string;
-    ontab: (tab: string) => void;
-  }
-  const { store, tab, ontab }: Props = $props();
+  let { store, view = $bindable() }: { store: Store; view: PlacesView } = $props();
+  const tab = $derived(view.tab);
   const t = $derived(store.t);
   const catalog = $derived(store.setup.catalog);
   const systems = $derived(catalog.filter((place) => place.kind === "system"));
@@ -24,12 +30,11 @@
   const KINDS = ["city", "station", "moon", "gateway", "rest_stop", "belt"] as const;
   /** As many as fit into the window without scrolling. */
   const MOST_RESULTS = 8;
-  let search = $state("");
 
   const found = $derived(
     store.visited.filter((place) =>
       [place.name, ...place.path].some((name) =>
-        name.toLowerCase().includes(search.trim().toLowerCase()),
+        name.toLowerCase().includes(view.search.trim().toLowerCase()),
       ),
     ),
   );
@@ -37,27 +42,19 @@
   /** The star system and its planets, each with the places inside or near it. */
   const worlds = $derived.by(() => {
     if (!system) return [];
-    const children = childrenOf(system.name);
-    const planets = children.filter(isWorld);
+    const children = childrenOf(system.name, catalog);
+    const planets = children.filter((place) => isWorld(place, catalog));
     return [
       worldOf(
         system,
-        children.filter((place) => !isWorld(place)),
+        children.filter((place) => !isWorld(place, catalog)),
       ),
       ...planets.map((planet) => worldOf(planet, inside(planet.name))),
     ];
   });
 
-  function childrenOf(name: string): CatalogPlace[] {
-    return catalog.filter(({ parent }) => parent === name);
-  }
-
   function inside(name: string): CatalogPlace[] {
-    return childrenOf(name).flatMap((place) => [place, ...inside(place.name)]);
-  }
-
-  function isWorld({ name, kind }: CatalogPlace): boolean {
-    return kind === "planet" || childrenOf(name).length > 0;
+    return childrenOf(name, catalog).flatMap((place) => [place, ...inside(place.name)]);
   }
 
   function worldOf({ name }: CatalogPlace, places: CatalogPlace[]) {
@@ -71,9 +68,7 @@
     };
   }
 
-  /** What the player selected in each star system. At first it's the system itself. */
-  const selected = $state<Record<string, string>>({});
-  const world = $derived(worlds.find(({ name }) => name === selected[tab]) ?? worlds[0]);
+  const world = $derived(worlds.find(({ name }) => name === view.worlds[tab]) ?? worlds[0]);
 
   // Catalog entries have no telemetry id. The service finds them by name.
   function at(name: string, id = ""): Trigger {
@@ -92,25 +87,20 @@
     return { kind: "place", place: { id: "", name }, system: parent };
   }
 
-  function pathOf({ parent }: CatalogPlace): string[] {
-    const place = catalog.find(({ name }) => name === parent);
-    return place ? [...pathOf(place), place.name] : [];
-  }
-
   /** Everything that the search finds: the known places and the ones that only the game knows. */
   const everywhere = $derived([
     ...catalog.map((place) => ({
       name: place.name,
       trigger: ruleFor(place),
       note: noteOf(place),
-      path: pathOf(place),
+      path: parentsOf(place, catalog).map(({ name }) => name),
     })),
     ...store.visited
       .filter(({ name }) => !catalog.some((place) => place.name === name))
       .map(({ id, name, path }) => ({ name, trigger: at(name, id), note: "", path })),
   ]);
   const find = $derived(searchIn([...new Set(everywhere.map(({ name }) => name))]));
-  const matches = $derived(system ? find(search, MOST_RESULTS) : []);
+  const matches = $derived(system ? find(view.search, MOST_RESULTS) : []);
   const results = $derived(
     matches
       .flatMap(({ text }) => everywhere.filter(({ name }) => name === text))
@@ -122,9 +112,9 @@
   }
 
   function steer(event: KeyboardEvent): void {
-    if (event.isComposing || !search) return;
+    if (event.isComposing || !view.search) return;
     if (event.key === "Escape") {
-      search = "";
+      view.search = "";
     } else if (event.key === "Enter" && matches[0]?.complete && results[0]) {
       store.editing = results[0].trigger;
     } else {
@@ -143,8 +133,8 @@
   ]}
   selected={tab}
   onselect={(id) => {
-    search = "";
-    ontab(id);
+    view.search = "";
+    view.tab = id;
   }}
 />
 
@@ -160,17 +150,17 @@
           autocomplete="off"
           spellcheck="false"
           data-editing
-          bind:value={search}
+          bind:value={view.search}
           onkeydown={steer}
         />
         <WorldList
           {store}
           label={tab}
           {worlds}
-          selected={search.trim() ? undefined : world.name}
+          selected={view.search.trim() ? undefined : world.name}
           onselect={(name) => {
-            search = "";
-            selected[tab] = name;
+            view.search = "";
+            view.worlds[tab] = name;
           }}
         />
       </div>
@@ -180,8 +170,8 @@
             <SceneRow {store} {trigger} label={name} {note} detail={path.join(" › ")} />
           {/each}
         </SceneCard>
-      {:else if search.trim()}
-        <p class="muted">{t("places.unknown", { text: search.trim() })}</p>
+      {:else if view.search.trim()}
+        <p class="muted">{t("places.unknown", { text: view.search.trim() })}</p>
       {:else}
         {#key world.name}
           <section class="world" aria-label={world.name}>
@@ -222,7 +212,7 @@
         type="search"
         aria-label={t("places.search")}
         placeholder={t("places.search")}
-        bind:value={search}
+        bind:value={view.search}
       />
       {#if found.length}
         <SceneCard>
@@ -235,7 +225,7 @@
           {/each}
         </SceneCard>
       {:else}
-        <p class="muted">{t("places.noMatch", { text: search.trim() })}</p>
+        <p class="muted">{t("places.noMatch", { text: view.search.trim() })}</p>
       {/if}
     </div>
   {/if}

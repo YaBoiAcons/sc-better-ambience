@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Trigger } from "../lib/api";
   import { SHIPS } from "../lib/names";
+  import { SITUATIONS, type SituationTab } from "../lib/spots";
   import type { Store } from "../lib/store.svelte";
   import { hintOf, keyOf } from "../lib/triggers";
   import Content from "../components/Content.svelte";
@@ -9,49 +10,12 @@
   import SceneRow from "../components/SceneRow.svelte";
   import Tabs from "../components/Tabs.svelte";
 
-  const { store }: { store: Store } = $props();
+  let { store, tab = $bindable() }: { store: Store; tab: SituationTab } = $props();
   const t = $derived(store.t);
-
-  const situations = {
-    action: [
-      { kind: "combat" },
-      { kind: "downed" },
-      { kind: "dead" },
-      { kind: "weak" },
-      { kind: "radiation" },
-      { kind: "wanted" },
-    ],
-    controls: [
-      { kind: "quantum_prepare" },
-      { kind: "quantum_travel" },
-      { kind: "quantum_arrival" },
-      { kind: "activity", activity: "mining" },
-      { kind: "activity", activity: "salvage" },
-      { kind: "activity", activity: "refueling" },
-      { kind: "activity", activity: "scanning" },
-      { kind: "activity", activity: "turret" },
-      { kind: "activity", activity: "stealth" },
-    ],
-    surroundings: [
-      { kind: "space" },
-      { kind: "atmosphere" },
-      { kind: "landed" },
-      { kind: "driving" },
-      { kind: "on_foot" },
-      { kind: "eva" },
-      { kind: "cold" },
-      { kind: "hot" },
-      { kind: "armistice" },
-    ],
-    vehicles: [],
-    general: [{ kind: "main_menu" }, { kind: "loading" }, { kind: "anywhere" }],
-  } satisfies Record<string, Trigger[]>;
 
   const radio: Trigger = { kind: "cockpit" };
 
-  type Tab = keyof typeof situations;
-  const tabs = Object.keys(situations) as Tab[];
-  let tab = $state<Tab>("action");
+  const tabs = Object.keys(SITUATIONS) as SituationTab[];
 
   /** All words of the text are in the name, like in `Vehicle::is_called` of the player. */
   function isCalled(text: string, name: string): boolean {
@@ -85,7 +49,7 @@
       />
     {:else}
       <SceneCard>
-        {#each situations[tab] as trigger (keyOf(trigger))}
+        {#each SITUATIONS[tab] as trigger (keyOf(trigger))}
           <SceneRow {store} {trigger} detail={hintOf(trigger, t)} />
         {/each}
       </SceneCard>

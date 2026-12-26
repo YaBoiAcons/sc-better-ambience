@@ -24,7 +24,8 @@
   {#each worlds as { name, triggers } (name)}
     <button aria-current={name === selected ? "true" : undefined} onclick={() => onselect(name)}>
       <span class="name">{name}</span>
-      {#if triggers.some((trigger) => store.isPlaying(trigger))}<Bars />{/if}
+      <!-- In the selected world, the row of the place shows it. -->
+      {#if name !== selected && triggers.some((trigger) => store.isPlaying(trigger))}<Bars />{/if}
       <span class="music">{musicIn(triggers)}</span>
     </button>
   {/each}
