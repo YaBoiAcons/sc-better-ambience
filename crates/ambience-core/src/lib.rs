@@ -5,6 +5,7 @@
 //! - [`snapshot`] describes what the player is doing right now.
 //! - [`config`] holds the settings, including the scenes and their music.
 //! - [`director`] decides which scene should play for a snapshot.
+//! - [`folders`] gives every situation its place in the music folder.
 //! - [`loudness`] makes tracks equally loud.
 //! - [`mission`] guesses the kind of a contract from its texts.
 //! - [`places`] lists well-known places and remembers the ones the player visits.
@@ -14,6 +15,7 @@
 
 pub mod config;
 pub mod director;
+pub mod folders;
 pub mod ipc;
 pub mod library;
 pub mod loudness;

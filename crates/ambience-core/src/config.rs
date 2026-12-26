@@ -268,6 +268,8 @@ pub struct Config {
     pub combat_boost: f32,
     /// Length of the crossfade between two scenes.
     pub fade_ms: u32,
+    /// The folder with a place for the songs of every situation, once the player wants it.
+    pub music_folder: Option<PathBuf>,
     /// Which group wins when several apply, strongest first.
     #[serde(deserialize_with = "known")]
     pub priority: Vec<Group>,
@@ -290,6 +292,7 @@ impl Default for Config {
             loudness: DEFAULT_LOUDNESS,
             combat_boost: 0.0,
             fade_ms: 3_000,
+            music_folder: None,
             priority: Group::DEFAULT_ORDER.to_vec(),
             scenes: Vec::new(),
         }
@@ -592,9 +595,16 @@ mod tests {
             let count = |key: &str| stored[key].as_array().expect("is a list").len();
             assert_eq!(config.scenes.len(), count("scenes"), "{release}");
             let now = serde_json::to_value(&config).expect("serialises");
-            for key in
-                ["language", "on_close", "check_updates", "address", "output", "muted", "fade_ms"]
-            {
+            for key in [
+                "language",
+                "on_close",
+                "check_updates",
+                "address",
+                "output",
+                "muted",
+                "fade_ms",
+                "music_folder",
+            ] {
                 assert_eq!(now[key], stored[key], "{key} of {release}");
             }
             let order: Vec<_> = now["priority"].as_array().expect("is a list").iter().collect();

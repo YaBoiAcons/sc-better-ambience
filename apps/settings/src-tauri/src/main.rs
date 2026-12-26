@@ -7,13 +7,15 @@
 
 mod autostart;
 mod service;
+mod shell;
 mod song;
 mod update;
 
-use std::{io, path::PathBuf};
+use std::{fs, io, path::PathBuf, slice};
 
 use ambience_core::{
-    config::{AudioDevice, Config, Language},
+    config::{AudioDevice, Config, Language, Trigger},
+    folders,
     ipc::{self, Request, Status},
     library, paths,
     places::{CATALOG, CatalogPlace, JURISDICTIONS, VisitedPlace, VisitedPlaces},
@@ -23,7 +25,7 @@ use ambience_core::{
 use cpal::traits::{DeviceTrait, HostTrait};
 use serde::Serialize;
 use song::Song;
-use tauri::Manager;
+use tauri::{AppHandle, Manager};
 
 /// Error codes that the user interface translates.
 #[derive(Debug, Serialize)]
@@ -39,6 +41,7 @@ enum Failure {
     PresetEmpty,
     PresetNotSaved,
     UpdateFailed,
+    FolderFailed,
 }
 
 #[derive(Serialize)]
@@ -58,10 +61,12 @@ struct Setup {
     autostart: bool,
     /// The language of Windows, or English if the app doesn't speak it.
     system_language: Language,
+    /// Where the music folder lies if the player has no other wish.
+    music_folder: Option<PathBuf>,
 }
 
 #[tauri::command(async)]
-fn load() -> Setup {
+fn load(app: AppHandle) -> Setup {
     let config = Config::load();
     Setup {
         version: ambience_core::VERSION,
@@ -75,6 +80,7 @@ fn load() -> Setup {
         passphrase_stored: secret::is_stored(),
         autostart: autostart::is_enabled(),
         system_language: Language::of_windows(),
+        music_folder: app.path().audio_dir().ok().map(|music| music.join(folders::NAME)),
     }
 }
 
@@ -156,7 +162,7 @@ fn inspect(music: Vec<PathBuf>) -> Vec<MusicEntry> {
         .into_iter()
         .map(|path| MusicEntry {
             folder: path.is_dir(),
-            tracks: library::tracks(std::slice::from_ref(&path)).len(),
+            tracks: library::tracks(slice::from_ref(&path)).len(),
             path,
         })
         .collect()
@@ -166,6 +172,35 @@ fn inspect(music: Vec<PathBuf>) -> Vec<MusicEntry> {
 #[tauri::command(async)]
 fn tracks(folder: PathBuf) -> Vec<PathBuf> {
     library::tracks(&[folder])
+}
+
+/// Creates the music folder with a place for every situation.
+#[tauri::command(async)]
+fn create_folders(root: PathBuf) -> Result<(), Failure> {
+    folders::create(&root).map_err(|_| Failure::FolderFailed)
+}
+
+#[derive(Serialize)]
+struct SceneFolder {
+    path: PathBuf,
+    /// The way from the music folder.
+    name: PathBuf,
+    tracks: usize,
+}
+
+/// The place of a situation in the music folder.
+#[tauri::command(async)]
+fn scene_folder(root: PathBuf, trigger: Trigger) -> SceneFolder {
+    let name = folders::of(&trigger, &visited());
+    let path = root.join(&name);
+    SceneFolder { tracks: library::tracks(slice::from_ref(&path)).len(), path, name }
+}
+
+/// Shows a folder in the Explorer. Places that the player found get their folder only now.
+#[tauri::command(async)]
+fn open_folder(path: PathBuf) -> Result<(), Failure> {
+    fs::create_dir_all(&path).map_err(|_| Failure::FolderFailed)?;
+    shell::open(&path).then_some(()).ok_or(Failure::FolderFailed)
 }
 
 /// Title, artist and cover of an audio file.
@@ -247,6 +282,9 @@ fn main() {
             search_preset,
             save_preset,
             audio_extensions,
+            create_folders,
+            scene_folder,
+            open_folder,
             update::find_update,
             update::install_update,
             update::open_downloads,

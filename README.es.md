@@ -14,6 +14,7 @@ Better Ambience pone música que va con el juego, según el lugar, la misión o 
 - **Contratos:** música para un tipo de contrato, como caza de recompensas o transporte de carga, o para un solo título.
 - **Situaciones:** combate, salto cuántico, minería, paseos espaciales, el menú principal y más.
 - **Radio de la cabina:** tu propia emisora mientras estás a los mandos, o música para una sola nave.
+- **Carpeta de música:** carpetas ya preparadas para cada lugar, contrato y situación. La carpeta Stanton contiene las de sus planetas, así que las canciones de microTech también suenan para todo Stanton.
 - **Preajustes:** usa una selección de música que haya preparado otra persona o comparte la tuya.
 - **Sonido agradable:** las canciones se funden unas con otras y pueden sonar todas al mismo volumen.
 - **Ligera:** el reproductor solo necesita unos pocos megabytes de memoria.
@@ -60,7 +61,7 @@ La primera compilación tarda unos diez minutos. Después encontrarás `Better-A
 ## Configuración
 
 1. **Conecta el juego.** En Star Citizen, abre **Options > Comms, FOIP, VR & Head Tracking** y pon **Game Telemetry** en **Yes**. Haz clic en **Game Telemetry Passphrase** para copiar la frase de contraseña y pégala en Better Ambience. Solo tienes que hacerlo una vez.
-2. **Elige tu música.** Haz clic en un lugar, un tipo de contrato o una situación y añade canciones o una carpeta entera. También puedes abrir **Preajustes** y usar una selección ya preparada.
+2. **Elige tu música.** Haz clic en un lugar, un tipo de contrato o una situación y añade canciones o una carpeta entera. La carpeta de música de las opciones ya tiene un sitio para cada uno. También puedes abrir **Preajustes** y usar una selección ya preparada.
 3. **Pon la música.** Haz clic en el botón de reproducción de abajo. Ya puedes cerrar la ventana: queda un icono junto al reloj.
 4. **Quita la música del juego** para no oír las dos a la vez.
 

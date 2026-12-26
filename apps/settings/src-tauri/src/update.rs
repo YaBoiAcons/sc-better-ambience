@@ -3,17 +3,15 @@
 //! The updater only accepts setup files that carry the signature of this project, see
 //! `tools/release/sign.sh`.
 
-use std::{env, ptr};
+use std::env;
 
 use serde::Serialize;
 use tauri::AppHandle;
 use tauri_plugin_updater::{Update, UpdaterExt};
-use windows_sys::{
-    Win32::UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWNORMAL},
-    core::w,
-};
 
-use crate::Failure;
+use crate::{Failure, shell};
+
+const DOWNLOADS: &str = "https://github.com/YaBoiAcons/sc-better-ambience/releases/latest";
 
 #[derive(Serialize)]
 pub struct Release {
@@ -44,19 +42,7 @@ pub async fn install_update(app: AppHandle) -> Result<(), Failure> {
 /// Shows the newest release in the browser.
 #[tauri::command(async)]
 pub fn open_downloads() -> Result<(), Failure> {
-    // SAFETY: all texts are constants that end with a zero.
-    let result = unsafe {
-        ShellExecuteW(
-            ptr::null_mut(),
-            w!("open"),
-            w!("https://github.com/YaBoiAcons/sc-better-ambience/releases/latest"),
-            ptr::null(),
-            ptr::null(),
-            SW_SHOWNORMAL,
-        )
-    };
-    // Windows reports failures as small numbers.
-    if result as usize > 32 { Ok(()) } else { Err(Failure::UpdateFailed) }
+    shell::open(DOWNLOADS).then_some(()).ok_or(Failure::UpdateFailed)
 }
 
 /// The setup puts its uninstaller next to this program.

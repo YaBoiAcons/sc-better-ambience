@@ -2,7 +2,7 @@
  * Made-up data for `npm run dev` in a normal browser. It is not part of the app.
  *
  * `?first` shows the first start, `?fresh` an app without music, `?lang=de` another language,
- * `?update` a newer version and `?update=portable` one that the app can't install.
+ * `?folders` a music folder, `?update` a newer version and `?update=portable` one that the app can't install.
  */
 
 import type { Api, CatalogPlace, Config, Place, Status, Trigger } from "./api";
@@ -82,6 +82,7 @@ const config: Config = {
   loudness: -16,
   combat_boost: 0,
   fade_ms: 3000,
+  music_folder: null,
   priority: [
     "life", "combat", "danger", "travel", "activity", "cockpit", "mission", "place", "surroundings",
   ],
@@ -147,6 +148,7 @@ export function demo(): Api {
   begun -= 83_000;
   const params = new URLSearchParams(location.search);
   const firstRun = params.has("first");
+  if (params.has("folders")) config.music_folder = "C:\\Users\\You\\Music\\Better Ambience";
   const fresh = firstRun || params.has("fresh");
   if (fresh) {
     config.scenes = [];
@@ -170,6 +172,7 @@ export function demo(): Api {
       passphraseStored: !fresh,
       autostart: false,
       systemLanguage: params.get("lang") ?? "en",
+      musicFolder: "C:\\Users\\You\\Music\\Better Ambience",
     }),
     visited: async () => (fresh ? [] : visited),
     save: async (saved) => saved,
@@ -243,6 +246,12 @@ export function demo(): Api {
     tracks: async (folder) => album.map((name) => `${folder}\\${name}`),
     pickFiles: async () => music("New Song.mp3"),
     pickFolder: async () => music("New Folder"),
+    createFolders: async () => {},
+    sceneFolder: async (root, trigger) => {
+      const name = trigger.kind === "place" ? `Places\\Stanton\\${trigger.place.name}` : trigger.kind;
+      return { path: `${root}\\${name}`, name, tracks: name.endsWith("Hurston") ? 12 : 0 };
+    },
+    openFolder: async () => {},
     readPreset: async () => ({
       format: 1,
       name: "Deep Space Evening",

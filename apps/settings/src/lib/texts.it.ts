@@ -70,6 +70,21 @@ export const it: Record<TextKey, string> = {
   "failure.preset_not_saved": "Impossibile salvare il preset qui. Scegli un'altra cartella.",
   "failure.update_failed":
     "L'aggiornamento non è riuscito. Controlla la connessione a Internet e riprova.",
+  "failure.folder_failed":
+    "Windows non è riuscito a creare o aprire la cartella. Scegli un'altra posizione.",
+
+  "folder.title": "La tua musica",
+  "folder.welcomeHint":
+    "Better Ambience riproduce i brani del tuo computer. Una cartella musicale li tiene in ordine. Puoi crearla anche più tardi nelle opzioni.",
+  "folder.intro":
+    "Better Ambience crea una cartella per ogni luogo, contratto e situazione. Mettici i tuoi brani e usali con un clic.",
+  "folder.nesting":
+    "Le cartelle sono una dentro l'altra: la cartella Stanton contiene anche i brani di microTech, ArcCorp e di tutto il resto.",
+  "folder.location": "Posizione",
+  "folder.create": "Crea le cartelle",
+  "folder.choose": "Scegli un'altra posizione",
+  "folder.open": "Apri la cartella musicale",
+  "folder.changeHint": "Se cambi posizione, i tuoi brani restano nella vecchia cartella.",
 
   "update.available": "È disponibile la versione {version}.",
   "update.install": "Aggiorna ora",
@@ -102,6 +117,7 @@ export const it: Record<TextKey, string> = {
   "tab.usePreset": "Usa un preset",
   "tab.sharePreset": "Condividi il tuo",
   "tab.connection": "Connessione",
+  "tab.folder": "Cartella musicale",
   "tab.playback": "Riproduzione",
   "tab.priority": "Priorità",
   "tab.window": "Finestra",
@@ -192,6 +208,10 @@ export const it: Record<TextKey, string> = {
   "editor.music": "Musica",
   "editor.addFiles": "File",
   "editor.addFolder": "Cartella",
+  "editor.own": "Cartella musicale, brani: {count}",
+  "editor.ownEmpty": "Cartella musicale, ancora vuota",
+  "editor.ownUse": "Usa",
+  "editor.ownOpen": "Apri",
   "editor.remove": "Rimuovi {name}",
   "editor.empty": "Aggiungi file audio o un'intera cartella",
   "editor.emptyHint": "Formati supportati: MP3, FLAC, OGG, WAV, M4A e AAC.",

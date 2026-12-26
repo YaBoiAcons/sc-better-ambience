@@ -104,6 +104,8 @@ export interface Config {
   /** Extra loudness in a fight, in decibels. */
   combat_boost: number;
   fade_ms: number;
+  /** The folder with a place for the songs of every situation, once it exists. */
+  music_folder: string | null;
   priority: Group[];
   scenes: Scene[];
 }
@@ -143,6 +145,8 @@ export interface Setup {
   passphraseStored: boolean;
   autostart: boolean;
   systemLanguage: string;
+  /** Where the music folder lies if the player has no other wish. */
+  musicFolder: string | null;
 }
 
 export type Connection =
@@ -207,7 +211,16 @@ export type Failure =
   | "preset_unreadable"
   | "preset_empty"
   | "preset_not_saved"
-  | "update_failed";
+  | "update_failed"
+  | "folder_failed";
+
+/** The place of a scene in the music folder. */
+export interface SceneFolder {
+  path: string;
+  /** The way from the music folder. */
+  name: string;
+  tracks: number;
+}
 
 /** A newer version of the app. */
 export interface Release {
@@ -230,8 +243,12 @@ export interface Api {
   tracks(folder: string): Promise<string[]>;
   song(path: string): Promise<Song>;
   outputs(): Promise<AudioDevice[]>;
-  pickFiles(title: string): Promise<string[]>;
-  pickFolder(title: string): Promise<string[]>;
+  /** `start` is the folder that the window shows first. */
+  pickFiles(title: string, start?: string): Promise<string[]>;
+  pickFolder(title: string, start?: string): Promise<string[]>;
+  createFolders(root: string): Promise<void>;
+  sceneFolder(root: string, trigger: Trigger): Promise<SceneFolder>;
+  openFolder(path: string): Promise<void>;
   readPreset(path: string): Promise<Preset>;
   searchPreset(preset: Preset, folder: string): Promise<PresetMatch>;
   savePreset(path: string, name: string): Promise<void>;
@@ -272,12 +289,17 @@ async function native(): Promise<Api> {
     tracks: (folder) => invoke("tracks", { folder }),
     song: (path) => invoke("song", { path }),
     outputs: () => invoke("outputs"),
-    pickFiles: async (title) =>
-      (await open({ title, multiple: true, filters: [{ name: "Audio", extensions }] })) ?? [],
-    pickFolder: async (title) => {
-      const folder = await open({ title, directory: true });
+    pickFiles: async (title, start) => {
+      const filters = [{ name: "Audio", extensions }];
+      return (await open({ title, multiple: true, filters, defaultPath: start })) ?? [];
+    },
+    pickFolder: async (title, start) => {
+      const folder = await open({ title, directory: true, defaultPath: start });
       return folder ? [folder] : [];
     },
+    createFolders: (root) => invoke("create_folders", { root }),
+    sceneFolder: (root, trigger) => invoke("scene_folder", { root, trigger }),
+    openFolder: (path) => invoke("open_folder", { path }),
     readPreset: (path) => invoke("read_preset", { path }),
     searchPreset: (preset, folder) => invoke("search_preset", { preset, folder }),
     savePreset: (path, name) => invoke("save_preset", { path, name }),
