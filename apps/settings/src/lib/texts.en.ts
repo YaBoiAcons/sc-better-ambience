@@ -74,7 +74,7 @@ export const en = {
   "welcome.skip": "Skip for now",
   "welcome.start": "Get started",
 
-  "connect.banner": "Connect the game once, then the music can follow you.",
+  "connect.banner": "Connect the game once so the right music can play.",
   "connect.open": "Connect the game",
 
   "tab.visited": "Visited",

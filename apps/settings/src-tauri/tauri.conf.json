@@ -33,7 +33,7 @@
     "publisher": "Better Ambience (community project)",
     "copyright": "Unofficial community project. Not affiliated with Cloud Imperium Games.",
     "category": "Music",
-    "shortDescription": "Background music that follows your Star Citizen session",
+    "shortDescription": "Music for Star Citizen that fits what you're doing",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
     "externalBin": ["binaries/better-ambience-service"],
     "resources": {
