@@ -26,10 +26,9 @@ export const fr: Record<TextKey, string> = {
   "player.stop": "Arrêter le lecteur",
   "player.autostart": "Démarrer avec Windows et attendre le jeu",
   "player.off": "Arrêté",
-  "player.offHint.tray":
-    "Démarrez le lecteur, puis fermez cette fenêtre. La musique suit votre partie.",
+  "player.offHint.tray": "Joue de la musique adaptée au jeu, même quand cette fenêtre est fermée.",
   "player.offHint.quit":
-    "Démarrez le lecteur et laissez cette fenêtre ouverte ou réduite. La musique suit votre partie.",
+    "Joue de la musique adaptée au jeu tant que cette fenêtre est ouverte ou réduite.",
   "player.now": "En cours de lecture",
   "player.preview": "Aperçu",
   "player.paused": "En pause",

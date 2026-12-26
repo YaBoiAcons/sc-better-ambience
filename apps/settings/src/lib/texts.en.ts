@@ -22,9 +22,8 @@ export const en = {
   "player.stop": "Stop player",
   "player.autostart": "Start with Windows and wait for the game",
   "player.off": "Off",
-  "player.offHint.tray": "Start the player, then close this window. The music follows your game.",
-  "player.offHint.quit":
-    "Start the player and leave this window open or minimized. The music follows your game.",
+  "player.offHint.tray": "Plays music that fits the game, even when this window is closed.",
+  "player.offHint.quit": "Plays music that fits the game while this window is open or minimized.",
   "player.now": "Now playing",
   "player.preview": "Preview",
   "player.paused": "Paused",
