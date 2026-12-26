@@ -25,6 +25,14 @@ describe("scenes", () => {
   it("keep a place and a jurisdiction of the same name apart", () => {
     expect(keyOf(lorville)).not.toBe(keyOf(law));
   });
+
+  it("keep gateways of the same name in two star systems apart", () => {
+    const gateway = (system: string): Trigger => ({
+      kind: "place", place: { id: "", name: "Stanton Gateway" }, system,
+    });
+    expect(keyOf(gateway("Pyro"))).not.toBe(keyOf(gateway("Nyx")));
+    expect(labelOf(gateway("Pyro"), translator("en"))).toBe("Stanton Gateway (Pyro)");
+  });
 });
 
 describe("texts", () => {

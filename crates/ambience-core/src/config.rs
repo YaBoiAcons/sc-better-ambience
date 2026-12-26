@@ -43,6 +43,9 @@ pub enum Trigger {
     AnyMission,
     Place {
         place: Place,
+        /// The star system, for names that several systems have.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        system: Option<String>,
     },
     Jurisdiction {
         place: Place,
@@ -308,7 +311,7 @@ impl Config {
             scene.combat_only = Some(scene.is_combat_only());
             let usable = match &scene.trigger {
                 Trigger::MissionTitle { text } => !text.trim().is_empty(),
-                Trigger::Place { place } | Trigger::Jurisdiction { place } => {
+                Trigger::Place { place, .. } | Trigger::Jurisdiction { place } => {
                     !places::fold(&place.name).is_empty()
                 }
                 _ => true,
@@ -395,6 +398,7 @@ mod tests {
                 Scene::new(
                     Trigger::Place {
                         place: Place { id: "Stanton2".to_owned(), name: "Crusader".to_owned() },
+                        system: None,
                     },
                     vec!["C:/music".into()],
                 ),

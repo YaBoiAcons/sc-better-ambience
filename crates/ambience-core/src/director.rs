@@ -106,7 +106,16 @@ fn fit(trigger: &Trigger, snapshot: &Snapshot) -> Option<usize> {
         Trigger::Mission { category } => when(snapshot.mission.as_ref()?.category == *category, 2),
         // Contract music that waits for the fight shares a group with the general combat music.
         Trigger::AnyMission => when(snapshot.mission.is_some(), 1),
-        Trigger::Place { place } => snapshot
+        Trigger::Place { system: Some(system), .. }
+            if !places::is_in_system(system, &snapshot.places) =>
+        {
+            None
+        }
+        // The whole star system.
+        Trigger::Place { place, .. } if place.id.is_empty() && places::is_system(&place.name) => {
+            when(places::is_in_system(&place.name, &snapshot.places), 0)
+        }
+        Trigger::Place { place, .. } => snapshot
             .places
             .iter()
             .rposition(|seen| places::matches(place, seen))
@@ -140,7 +149,7 @@ mod tests {
     }
 
     fn at(name: &str) -> Trigger {
-        Trigger::Place { place: place(name) }
+        Trigger::Place { place: place(name), system: None }
     }
 
     fn config(triggers: impl IntoIterator<Item = Trigger>) -> Config {
@@ -175,6 +184,30 @@ mod tests {
             config.scenes.retain(|scene| scene.trigger != expected);
         }
         assert_eq!(picked(&config, &snapshot), None);
+    }
+
+    #[test]
+    fn a_whole_star_system_is_known_under_both_of_its_names() {
+        for name in ["Pyro", "Pyro System"] {
+            let places = [place(name), place("Stanton Gateway")].to_vec();
+            let snapshot = Snapshot { places, ..in_game() };
+            let config = config([at("Stanton"), at("Pyro")]);
+            assert_eq!(picked(&config, &snapshot), Some(at("Pyro")));
+        }
+    }
+
+    #[test]
+    fn gateways_with_the_same_name_are_told_apart() {
+        let gateway = |system: &str| Trigger::Place {
+            place: place("Stanton Gateway"),
+            system: Some(system.to_owned()),
+        };
+        let config = config([gateway("Pyro"), gateway("Nyx")]);
+        for system in ["Pyro", "Nyx"] {
+            let places = [place(system), place("Stanton Gateway")].to_vec();
+            let snapshot = Snapshot { places, ..in_game() };
+            assert_eq!(picked(&config, &snapshot), Some(gateway(system)));
+        }
     }
 
     #[test]

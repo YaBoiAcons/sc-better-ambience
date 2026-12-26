@@ -76,6 +76,7 @@ fn prepare_home(address: &str) -> Result<(), Box<dyn Error>> {
     if config.scenes.is_empty() {
         let place = |name: &str| Trigger::Place {
             place: Place { name: name.to_owned(), ..Place::default() },
+            system: None,
         };
         let triggers = [
             Trigger::MainMenu,
