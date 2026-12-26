@@ -58,6 +58,11 @@
     <SceneCard>
       <div class="panel">
         {#if tab === "connection"}
+          {#if store.status}
+            <p class="connection {store.status.connection}">
+              {t(`connection.${store.status.connection}`)}
+            </p>
+          {/if}
           <Connection {store} />
           <div>
             <label class="label" for="address">{t("settings.address")}</label>
@@ -219,6 +224,31 @@
   .label {
     display: block;
     margin-bottom: 6px;
+  }
+  .connection {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--head);
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .connection::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+  .connected::before {
+    background: var(--good);
+  }
+  .waiting_for_game::before {
+    background: var(--text-3);
+  }
+  .passphrase_rejected::before {
+    background: var(--bad);
   }
   .hint {
     margin-top: 6px;
