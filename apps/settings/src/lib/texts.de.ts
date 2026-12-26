@@ -107,6 +107,7 @@ export const de: Record<TextKey, string> = {
   "place.gateway": "Gateway",
   "place.belt": "Asteroidengürtel",
   "place.whole": "Überall in {name}",
+  "places.general": "Allgemein",
   "places.city": "Landezonen",
   "places.station": "Stationen",
   "places.gateway": "Gateways",

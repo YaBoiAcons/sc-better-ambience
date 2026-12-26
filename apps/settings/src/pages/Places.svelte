@@ -60,10 +60,9 @@
     return kind === "planet" || childrenOf(name).length > 0;
   }
 
-  function worldOf({ name, kind }: CatalogPlace, places: CatalogPlace[]) {
+  function worldOf({ name }: CatalogPlace, places: CatalogPlace[]) {
     return {
       name,
-      kind,
       triggers: [at(name), ...places.map(ruleFor)],
       groups: KINDS.map((group) => ({
         kind: group,
@@ -181,25 +180,24 @@
         <p class="muted">{t("places.unknown", { text: search.trim() })}</p>
       {:else}
         {#key world.name}
-          <div class="world">
-            <SceneCard title={world.name} subtitle={t(`place.${world.kind}`)}>
+          <section class="world" aria-label={world.name}>
+            <SceneCard>
+              <h3 class="label">{t("places.general")}</h3>
               <SceneRow
                 {store}
                 trigger={at(world.name)}
                 label={t("place.whole", { name: world.name })}
               />
-              <div class="groups">
-                {#each world.groups as { kind, places } (kind)}
-                  <section>
-                    <h3 class="label">{t(`places.${kind}`)}</h3>
-                    {#each places as place (place.name)}
-                      <SceneRow {store} trigger={ruleFor(place)} label={place.name} />
-                    {/each}
-                  </section>
-                {/each}
-              </div>
             </SceneCard>
-          </div>
+            {#each world.groups as { kind, places } (kind)}
+              <SceneCard>
+                <h3 class="label">{t(`places.${kind}`)}</h3>
+                {#each places as place (place.name)}
+                  <SceneRow {store} trigger={ruleFor(place)} label={place.name} />
+                {/each}
+              </SceneCard>
+            {/each}
+          </section>
         {/key}
       {/if}
     </div>
@@ -237,13 +235,13 @@
 
 <style>
   .field {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   /* The editor opens to the right of it, so no place gets covered in the usual window. */
   .split {
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr);
-    gap: 18px;
+    gap: 12px;
     align-items: start;
     max-width: 900px;
   }
@@ -252,6 +250,8 @@
     top: 0;
   }
   .world {
+    columns: 260px;
+    column-gap: 12px;
     animation: show 0.2s ease-out;
   }
   @keyframes show {
@@ -260,16 +260,11 @@
       opacity: 0;
     }
   }
-  .groups {
-    columns: 260px;
-    column-gap: 0;
-  }
-  section {
-    break-inside: avoid;
-    padding-top: 12px;
+  .world > :global(.cut) {
+    margin-bottom: 12px;
   }
   h3 {
-    margin: 0 16px 2px;
+    margin: 4px 16px 2px;
     color: var(--accent);
   }
 </style>
