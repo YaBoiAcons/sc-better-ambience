@@ -31,6 +31,7 @@ export class Store {
   #saveTimer: ReturnType<typeof setTimeout> | undefined;
   #saving: Promise<unknown> = Promise.resolve();
   #asking: Promise<unknown> = Promise.resolve();
+  #starting: Promise<boolean> | undefined;
   #leaving: Promise<void> | undefined;
 
   constructor(
@@ -125,12 +126,20 @@ export class Store {
     this.status = status;
   }
 
+  /** Starts the player. A click while it still starts waits for the same player, not for another. */
+  #start(): Promise<boolean> {
+    this.#starting ??= this.attempt(() => this.api.startService()).finally(() => {
+      this.#starting = undefined;
+    });
+    return this.#starting;
+  }
+
   async togglePlayer(): Promise<void> {
     this.busy = true;
     if (this.status) {
       await this.ask({ command: "quit" });
       this.status = null;
-    } else if (await this.attempt(() => this.api.startService())) {
+    } else if (await this.#start()) {
       await this.ask({ command: "status" });
     }
     this.busy = false;
@@ -142,7 +151,7 @@ export class Store {
 
   async preview(trigger: Trigger, track?: string): Promise<void> {
     await this.flush();
-    if (!this.status && !(await this.attempt(() => this.api.startService()))) return;
+    if (!this.status && !(await this.#start())) return;
     await this.ask({ command: "preview", trigger, track });
   }
 
@@ -159,7 +168,7 @@ export class Store {
     if (status?.previewing) await this.api.ask({ command: "stop_preview" });
     if (!status) {
       // The icon next to the clock belongs to the player. Closing the window starts no music.
-      await this.api.startService();
+      if (!(await this.#start())) return;
       await this.api.ask({ command: "set_paused", paused: true });
     }
   }
