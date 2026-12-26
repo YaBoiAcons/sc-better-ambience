@@ -87,7 +87,7 @@ export const es: Record<TextKey, string> = {
   "welcome.skip": "Omitir por ahora",
   "welcome.start": "Empezar",
 
-  "connect.banner": "Conecta el juego una sola vez para que la música te siga.",
+  "connect.banner": "Conecta el juego una sola vez para que suene la música adecuada.",
   "connect.open": "Conectar el juego",
 
   "tab.visited": "Visitados",
