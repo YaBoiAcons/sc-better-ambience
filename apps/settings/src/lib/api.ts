@@ -20,7 +20,9 @@ export interface Place {
 }
 
 export type Trigger =
-  | { kind: "place" | "jurisdiction"; place: Place }
+  /** The star system stands there for names that several systems have. */
+  | { kind: "place"; place: Place; system?: string }
+  | { kind: "jurisdiction"; place: Place }
   | { kind: "mission"; category: MissionCategory }
   | { kind: "mission_title"; text: string }
   | { kind: "activity"; activity: Activity }
@@ -95,7 +97,7 @@ export interface Config {
 
 export interface CatalogPlace {
   name: string;
-  kind: "system" | "planet" | "moon" | "city" | "station";
+  kind: "system" | "planet" | "moon" | "city" | "station" | "rest_stop" | "gateway" | "belt";
   parent: string | null;
 }
 

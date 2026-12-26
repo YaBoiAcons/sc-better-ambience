@@ -17,6 +17,12 @@ pub enum PlaceKind {
     Moon,
     City,
     Station,
+    /// A station far away from planets, where ships refuel.
+    RestStop,
+    /// The station at a jump point. Two systems can have one with the same name.
+    Gateway,
+    /// A ring or belt of asteroids.
+    Belt,
 }
 
 /// A built-in place. `parent` is the name of the planet or system it belongs to.
@@ -35,10 +41,13 @@ const fn system(name: &'static str) -> CatalogPlace {
     CatalogPlace { name, kind: PlaceKind::System, parent: None }
 }
 
-use PlaceKind::{City, Moon, Planet, Station};
+use PlaceKind::{Belt, City, Gateway, Moon, Planet, RestStop, Station};
 
 pub const CATALOG: &[CatalogPlace] = &[
     system("Stanton"),
+    entry("Pyro Gateway", Gateway, "Stanton"),
+    entry("Nyx Gateway", Gateway, "Stanton"),
+    entry("Terra Gateway", Gateway, "Stanton"),
     entry("Hurston", Planet, "Stanton"),
     entry("Lorville", City, "Hurston"),
     entry("Everus Harbor", Station, "Hurston"),
@@ -46,6 +55,11 @@ pub const CATALOG: &[CatalogPlace] = &[
     entry("Aberdeen", Moon, "Hurston"),
     entry("Magda", Moon, "Hurston"),
     entry("Ita", Moon, "Hurston"),
+    entry("HUR-L1 Green Glade Station", RestStop, "Hurston"),
+    entry("HUR-L2 Faithful Dream Station", RestStop, "Hurston"),
+    entry("HUR-L3 Thundering Express Station", RestStop, "Hurston"),
+    entry("HUR-L4 Melodic Fields Station", RestStop, "Hurston"),
+    entry("HUR-L5 High Course Station", RestStop, "Hurston"),
     entry("Crusader", Planet, "Stanton"),
     entry("Orison", City, "Crusader"),
     entry("Seraphim Station", Station, "Crusader"),
@@ -53,21 +67,35 @@ pub const CATALOG: &[CatalogPlace] = &[
     entry("Cellin", Moon, "Crusader"),
     entry("Daymar", Moon, "Crusader"),
     entry("Yela", Moon, "Crusader"),
+    entry("CRU-L1 Ambitious Dream Station", RestStop, "Crusader"),
+    entry("CRU-L4 Shallow Fields Station", RestStop, "Crusader"),
+    entry("CRU-L5 Beautiful Glen Station", RestStop, "Crusader"),
     entry("ArcCorp", Planet, "Stanton"),
     entry("Area18", City, "ArcCorp"),
     entry("Baijini Point", Station, "ArcCorp"),
     entry("Lyria", Moon, "ArcCorp"),
     entry("Wala", Moon, "ArcCorp"),
+    entry("ARC-L1 Wide Forest Station", RestStop, "ArcCorp"),
+    entry("ARC-L2 Lively Pathway Station", RestStop, "ArcCorp"),
+    entry("ARC-L3 Modern Express Station", RestStop, "ArcCorp"),
+    entry("ARC-L4 Faint Glen Station", RestStop, "ArcCorp"),
+    entry("ARC-L5 Yellow Core Station", RestStop, "ArcCorp"),
     entry("microTech", Planet, "Stanton"),
     entry("New Babbage", City, "microTech"),
     entry("Port Tressler", Station, "microTech"),
     entry("Calliope", Moon, "microTech"),
     entry("Clio", Moon, "microTech"),
     entry("Euterpe", Moon, "microTech"),
+    entry("MIC-L1 Shallow Frontier Station", RestStop, "microTech"),
+    entry("MIC-L2 Long Forest Station", RestStop, "microTech"),
+    entry("MIC-L3 Endless Odyssey Station", RestStop, "microTech"),
+    entry("MIC-L4 Red Crossroads Station", RestStop, "microTech"),
+    entry("MIC-L5 Modern Icarus Station", RestStop, "microTech"),
     system("Pyro"),
+    entry("Stanton Gateway", Gateway, "Pyro"),
+    entry("Nyx Gateway", Gateway, "Pyro"),
     entry("Pyro I", Planet, "Pyro"),
     entry("Monox", Planet, "Pyro"),
-    entry("Checkmate", Station, "Monox"),
     entry("Bloom", Planet, "Pyro"),
     entry("Orbituary", Station, "Bloom"),
     entry("Pyro IV", Planet, "Pyro"),
@@ -80,10 +108,32 @@ pub const CATALOG: &[CatalogPlace] = &[
     entry("Vuur", Moon, "Pyro V"),
     entry("Terminus", Planet, "Pyro"),
     entry("Ruin Station", Station, "Terminus"),
+    entry("Checkmate", RestStop, "Pyro"),
+    entry("Starlight Service Station", RestStop, "Pyro"),
+    entry("Patch City", RestStop, "Pyro"),
+    entry("Gaslight", RestStop, "Pyro"),
+    entry("Rod's Fuel 'N Supplies", RestStop, "Pyro"),
+    entry("Rat's Nest", RestStop, "Pyro"),
+    entry("Endgame", RestStop, "Pyro"),
+    entry("Dudley & Daughters", RestStop, "Pyro"),
+    entry("Megumi Refueling", RestStop, "Pyro"),
     system("Nyx"),
+    entry("Stanton Gateway", Gateway, "Nyx"),
+    entry("Pyro Gateway", Gateway, "Nyx"),
+    entry("Glaciem Ring", Belt, "Nyx"),
+    entry("Keeger Belt", Belt, "Nyx"),
     entry("Nyx I", Planet, "Nyx"),
     entry("Delamar", Moon, "Nyx"),
     entry("Levski", City, "Delamar"),
+    entry("People's Service Station Alpha", RestStop, "Nyx"),
+    entry("People's Service Station Delta", RestStop, "Nyx"),
+    entry("People's Service Station Lambda", RestStop, "Nyx"),
+    entry("People's Service Station Theta", RestStop, "Nyx"),
+    entry("QV Breaker Station BRK-127", Station, "Nyx"),
+    entry("QV Breaker Station BRK-204", Station, "Nyx"),
+    entry("QV Breaker Station BRK-320", Station, "Nyx"),
+    entry("QV Breaker Station BRK-425", Station, "Nyx"),
+    entry("QV Breaker Station BRK-546", Station, "Nyx"),
 ];
 
 pub const JURISDICTIONS: &[&str] = &[
@@ -94,6 +144,10 @@ pub const JURISDICTIONS: &[&str] = &[
     "microTech",
     "People's Alliance",
     "Rough & Ready",
+    "Citizens For Prosperity",
+    "Headhunters",
+    "XenoThreat",
+    "Klescher Rehabilitation",
     "Ungoverned",
 ];
 
@@ -120,6 +174,21 @@ pub fn matches(wanted: &Place, seen: &Place) -> bool {
     }
     // Short names such as "Ita" end too many ids by accident.
     name.len() >= 5 && fold(&seen.id).ends_with(&name)
+}
+
+/// Whether the catalogue knows this name as a star system.
+pub fn is_system(name: &str) -> bool {
+    CATALOG.iter().any(|place| place.kind == PlaceKind::System && place.name == name)
+}
+
+/// Whether the star system `name` is the outermost place of a hierarchy.
+///
+/// The game knows the star "Stanton" and the "Stanton System". Other languages can put their word
+/// for a system first.
+pub fn is_in_system(name: &str, hierarchy: &[Place]) -> bool {
+    let Some(outermost) = hierarchy.first() else { return false };
+    let (name, seen) = (fold(name), fold(&outermost.name));
+    !name.is_empty() && (seen.starts_with(&name) || seen.ends_with(&name))
 }
 
 /// A place seen while playing. It holds no time, so the file is not a travel log.
@@ -201,13 +270,26 @@ mod tests {
     }
 
     #[test]
-    fn every_catalogue_parent_exists_and_names_are_unique() {
+    fn every_catalogue_parent_exists_and_no_place_stands_twice() {
         for (index, item) in CATALOG.iter().enumerate() {
             if let Some(parent) = item.parent {
                 assert!(CATALOG[..index].iter().any(|p| p.name == parent), "{}", item.name);
             }
-            assert_eq!(CATALOG.iter().filter(|p| p.name == item.name).count(), 1);
+            // Only gateways share their names. Their rules look at the system as well.
+            let same = CATALOG.iter().filter(|p| p.name == item.name);
+            let twins = same.filter(|p| p.kind != Gateway || p.parent == item.parent);
+            assert_eq!(twins.count(), 1, "{}", item.name);
         }
+    }
+
+    #[test]
+    fn star_systems_are_known_with_and_without_the_word() {
+        for seen in ["Stanton", "Stanton System", "Stanton-System", "Système Stanton"] {
+            assert!(is_in_system("Stanton", &[place("", seen), place("", "Hurston")]), "{seen}");
+        }
+        let gateway = [place("", "Pyro System"), place("", "Stanton Gateway")];
+        assert!(!is_in_system("Stanton", &gateway));
+        assert!(!is_in_system("Stanton", &[]));
     }
 
     #[test]

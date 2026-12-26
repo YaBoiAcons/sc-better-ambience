@@ -5,8 +5,9 @@ import type { Translate } from "./i18n";
 export function keyOf(trigger: Trigger): string {
   switch (trigger.kind) {
     case "place":
+      return `place:${trigger.place.id}:${trigger.place.name}:${trigger.system ?? ""}`;
     case "jurisdiction":
-      return `${trigger.kind}:${trigger.place.id}:${trigger.place.name}`;
+      return `jurisdiction:${trigger.place.id}:${trigger.place.name}`;
     case "mission":
       return `mission:${trigger.category}`;
     case "mission_title":
@@ -37,7 +38,7 @@ export function isContract(trigger: Trigger): boolean {
 export function labelOf(trigger: Trigger, t: Translate): string {
   switch (trigger.kind) {
     case "place":
-      return trigger.place.name;
+      return trigger.system ? `${trigger.place.name} (${trigger.system})` : trigger.place.name;
     case "jurisdiction":
       return trigger.place.name;
     case "mission":
