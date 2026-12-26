@@ -1,6 +1,6 @@
 name: Release
 
-# Every merge into main becomes a release.
+# Every merge into main becomes a release, unless it changes only the website or the READMEs.
 on:
   push:
     branches: [main]
