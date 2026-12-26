@@ -134,14 +134,9 @@ export class Store {
     return this.#starting;
   }
 
-  async togglePlayer(): Promise<void> {
+  async startPlayer(): Promise<void> {
     this.busy = true;
-    if (this.status) {
-      await this.ask({ command: "quit" });
-      this.status = null;
-    } else if (await this.#start()) {
-      await this.ask({ command: "status" });
-    }
+    if (await this.#start()) await this.ask({ command: "status" });
     this.busy = false;
   }
 

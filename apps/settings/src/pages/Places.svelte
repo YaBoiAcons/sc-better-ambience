@@ -276,8 +276,8 @@
   }
   .folds {
     display: grid;
-    /* Three cards in the smallest window, five in the usual one. */
-    grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+    /* Four cards in the smallest window, five in the usual one. */
+    grid-template-columns: repeat(auto-fill, minmax(204px, 1fr));
     /* The cards after an open one fill the row above it. */
     grid-auto-flow: dense;
     gap: 12px;
@@ -299,7 +299,7 @@
   }
   .places {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
   h3 {
     margin: 10px 16px 2px;

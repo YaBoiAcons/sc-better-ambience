@@ -61,7 +61,7 @@ The first build takes about ten minutes. `Better-Ambience-setup.exe` and `Better
 
 1. **Connect the game.** In Star Citizen, open **Options > Comms, FOIP, VR & Head Tracking** and set **Game Telemetry** to **Yes**. Click **Game Telemetry Passphrase** to copy the passphrase, then paste it in Better Ambience. You only do this once.
 2. **Choose your music.** Click a place, a contract type or a situation and add songs or a whole folder. Or open **Presets** and use a finished music set.
-3. **Start the player.** Click **Start player**. You can close the window now, an icon stays next to the clock.
+3. **Start the music.** Click the play button at the bottom. You can close the window now, an icon stays next to the clock.
 4. **Turn off the music in the game,** so you don't hear both.
 
 ## Good to know
