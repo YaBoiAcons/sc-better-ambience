@@ -1,6 +1,5 @@
 # --- Build output ---------------------------------------------------------
 /target/
-/dist/
 **/node_modules/
 /apps/settings/dist/
 /apps/settings/src-tauri/target/
@@ -11,6 +10,8 @@
 *.exe
 *.msi
 *.zip
+*.sig
+/latest.json
 
 # --- Generated during packaging -------------------------------------------
 /licenses/THIRD_PARTY_*
@@ -30,7 +31,7 @@ user.cfg
 *.capture
 *.p4k
 # Local app data written during development
-/.verse-ambience/
+/.better-ambience/
 places.json
 passphrase.bin
 

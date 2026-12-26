@@ -1,0 +1,18 @@
+[package]
+name = "ambience-simulator"
+description = "Plays a fake game session, so Better Ambience can be tried without the game."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+ambience-core.workspace = true
+sc-telemetry-mock.workspace = true
+sc-telemetry-proto.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal", "time"] }
+
+[lints]
+workspace = true

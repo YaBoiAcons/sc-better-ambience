@@ -1,0 +1,53 @@
+[workspace]
+resolver = "3"
+members = ["crates/ambience-core", "crates/ambience-service", "tools/simulator"]
+# The settings app is a Tauri project with its own lockfile and build profile.
+exclude = ["apps/settings/src-tauri"]
+
+[workspace.package]
+# Development version. The release workflow sets the real one at build time.
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+license = "MIT"
+
+[workspace.dependencies]
+ambience-core = { path = "crates/ambience-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = "1"
+windows-sys = "0.61"
+
+# Star Citizen SDK. Pin to the release that matches the live game version.
+sc-telemetry-client = { git = "https://github.com/cig-oss/starcitizen-sdk", tag = "sc-5.0.4" }
+sc-telemetry-proto = { git = "https://github.com/cig-oss/starcitizen-sdk", tag = "sc-5.0.4" }
+sc-telemetry-mock = { git = "https://github.com/cig-oss/starcitizen-sdk", tag = "sc-5.0.4" }
+
+[workspace.lints.rust]
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Audio decoding is too slow without optimisation, which causes dropouts in debug builds.
+[profile.dev.package.symphonia-core]
+opt-level = 3
+[profile.dev.package.symphonia-bundle-mp3]
+opt-level = 3
+[profile.dev.package.symphonia-bundle-flac]
+opt-level = 3
+[profile.dev.package.symphonia-codec-aac]
+opt-level = 3
+[profile.dev.package.symphonia-codec-vorbis]
+opt-level = 3
+[profile.dev.package.rodio]
+opt-level = 3

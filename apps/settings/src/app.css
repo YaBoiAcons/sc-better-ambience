@@ -1,0 +1,300 @@
+:root {
+  --bg: #091d28;
+  --bar: #0f2c3e;
+  --panel: #0c2533;
+  --raised: #123245;
+  --active: #173b53;
+  --line: #1a4259;
+  --line-strong: #2c6184;
+  --accent: #54adf7;
+  --accent-soft: #54adf726;
+  --text: #ffffff;
+  --text-2: #a9c8da;
+  --text-3: #7fa3b8;
+  --good: #5fd6a0;
+  --warn: #f2b84b;
+  --bad: #ff7b72;
+  --cut: 14px;
+  /* The navigation and the logo above it share this width. */
+  --rail: 92px;
+  /* The bar with the song at the bottom. */
+  --player: 88px;
+  /* Tall windows show more of the view above the content. */
+  --air: clamp(34px, calc(34px + (100vh - 660px) * 0.25), 104px);
+  --head: "Blinker", "Segoe UI", sans-serif;
+  color-scheme: dark;
+  font-family: "Bai Jamjuree", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--head);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/*
+  Like in the RSI Launcher, a scroll bar only shows while the pointer is over the content.
+  The colour has to change on the element itself, otherwise the bar isn't painted again.
+*/
+* {
+  --thumb: transparent;
+}
+
+:hover {
+  --thumb: #1c4a68;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--line-strong);
+}
+
+/* A panel whose lower right corner is cut off. The border is the background of the outer box. */
+.cut {
+  position: relative;
+  isolation: isolate;
+  border-radius: 6px 6px 0 6px;
+  background: var(--edge, var(--line));
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%
+  );
+}
+
+.cut::before {
+  content: "";
+  position: absolute;
+  inset: var(--border, 1px);
+  z-index: -1;
+  border-radius: 5px 5px 0 5px;
+  background: var(--fill, var(--panel));
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut) + 0.4px),
+    calc(100% - var(--cut) + 0.4px) 100%,
+    0 100%
+  );
+}
+
+.button {
+  --cut: 10px;
+  --border: 2px;
+  --edge: linear-gradient(100deg, var(--accent) 40%, #cfe9ff 85%, var(--accent));
+  --fill: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  font-family: var(--head);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.button:hover:not(:disabled) {
+  --fill: var(--active);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.button.quiet {
+  --edge: var(--line-strong);
+  --border: 1px;
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--head);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.link:hover {
+  color: #a5d5ff;
+}
+
+.link.danger {
+  color: var(--bad);
+}
+
+/* A button that is only an icon. Inside a larger button it is the part that lights up. */
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  color: var(--accent);
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.icon:hover:not(:disabled),
+button:hover > .icon {
+  color: #cfe9ff;
+  background: var(--active);
+}
+
+.icon:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.field {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  background: #0a212e;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  user-select: text;
+}
+
+.field::placeholder {
+  color: var(--text-3);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.label {
+  font-family: var(--head);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.error {
+  color: var(--bad);
+}
+
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--share, 0%),
+    var(--line-strong) var(--share, 0%)
+  );
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+input[type="range"]:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+input[type="range"]:disabled::-webkit-slider-thumb {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

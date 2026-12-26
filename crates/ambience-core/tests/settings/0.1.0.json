@@ -1,0 +1,590 @@
+{
+  "version": "0.1.0",
+  "language": "de",
+  "on_close": "quit",
+  "check_updates": false,
+  "address": "127.0.0.1:2942",
+  "volume": 0.4,
+  "muted": true,
+  "output": {
+    "id": "wasapi:1",
+    "name": "Headset"
+  },
+  "even_loudness": true,
+  "loudness": -14.0,
+  "combat_boost": 3.0,
+  "fade_ms": 4500,
+  "music_folder": "D:\\Music\\Better Ambience",
+  "priority": [
+    "combat",
+    "life",
+    "danger",
+    "travel",
+    "activity",
+    "cockpit",
+    "place",
+    "mission",
+    "surroundings"
+  ],
+  "scenes": [
+    {
+      "trigger": {
+        "kind": "dead"
+      },
+      "enabled": false,
+      "music": [
+        "C:\\Music\\Album"
+      ],
+      "shuffle": false,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "downed"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "combat"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "weak"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "radiation"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "wanted"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "quantum_prepare"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "quantum_travel"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "quantum_arrival"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "cockpit"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "any_mission"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "armistice"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "eva"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "hot"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "cold"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "driving"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "landed"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "atmosphere"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "space"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "on_foot"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "main_menu"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "loading"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "anywhere"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "activity",
+        "activity": "mining"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "activity",
+        "activity": "salvage"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "activity",
+        "activity": "refueling"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "activity",
+        "activity": "scanning"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "activity",
+        "activity": "turret"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "activity",
+        "activity": "stealth"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "vehicle",
+        "text": "Cutlass Black"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "mission_title",
+        "text": "Retrieve Cargo"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "mission",
+        "category": "bounty"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": true
+    },
+    {
+      "trigger": {
+        "kind": "mission",
+        "category": "combat"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": true
+    },
+    {
+      "trigger": {
+        "kind": "mission",
+        "category": "rescue"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "mission",
+        "category": "salvage"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "mission",
+        "category": "mining"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "mission",
+        "category": "racing"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "mission",
+        "category": "delivery"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "mission",
+        "category": "hauling"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "mission",
+        "category": "investigation"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "mission",
+        "category": "other"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "place",
+        "place": {
+          "id": "",
+          "name": "Lorville"
+        }
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "place",
+        "place": {
+          "id": "",
+          "name": "Pyro Gateway"
+        },
+        "system": "Stanton"
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    },
+    {
+      "trigger": {
+        "kind": "jurisdiction",
+        "place": {
+          "id": "",
+          "name": "Crusader Security"
+        }
+      },
+      "enabled": true,
+      "music": [
+        "C:\\Music\\Song.mp3"
+      ],
+      "shuffle": true,
+      "volume": 0.8,
+      "combat_only": false
+    }
+  ]
+}
