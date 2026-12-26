@@ -147,6 +147,8 @@ export const it: Record<TextKey, string> = {
   "places.visitedEmpty": "I luoghi compaiono qui mentre giochi",
   "places.visitedEmptyHint":
     "Ogni luogo che visiti viene aggiunto a questo elenco. Così anche avamposti, grotte e stazioni possono avere la propria musica.",
+  "places.stored": "Luoghi visitati salvati, senza data né ora: {count}",
+  "places.forget": "Dimentica i luoghi visitati",
   "places.noMatch": "Nessun luogo visitato corrisponde a «{text}».",
 
   "search.add": "Aggiungi regola",
@@ -349,9 +351,6 @@ export const it: Record<TextKey, string> = {
   "settings.privacy": "I tuoi dati",
   "settings.privacyText":
     "Tutto resta su questo computer. Better Ambience non ha server né account e non traccia nulla. Va su Internet solo per cercare nuove versioni. Legge solo la telemetria che il gioco offre sul tuo computer e non controlla mai il gioco.",
-  "settings.visited": "Luoghi visitati salvati, senza data né ora: {count}",
-  "settings.visitedNone": "Nessun luogo visitato salvato.",
-  "settings.visitedClear": "Dimentica i luoghi visitati",
   "settings.legal":
     "Questo progetto è indipendente e non ufficiale. Non è approvato né supportato da Roberts Space Industries o Cloud Imperium Games.",
   "settings.version": "Versione {version}",

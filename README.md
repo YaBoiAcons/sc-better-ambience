@@ -76,7 +76,7 @@ The first build takes about ten minutes. `Better-Ambience-setup.exe` and `Better
 
 Everything stays on your computer: no account, no ads, no tracking. Better Ambience only reads what the game itself offers to other programs. It never controls the game, changes its files or looks into its memory. It only goes online to ask GitHub for new versions, which you can turn off in the settings.
 
-Your settings, the names of visited places and the loudness of your songs are in `%APPDATA%\Better Ambience`. The passphrase is stored there too, encrypted for your Windows account. You can remove the places and the passphrase in the settings, and delete the folder after you uninstall the app.
+Your settings, the names of visited places and the loudness of your songs are in `%APPDATA%\Better Ambience`. The passphrase is stored there too, encrypted for your Windows account. You can remove the places under **Places → Visited** and the passphrase in the settings, and delete the folder after you uninstall the app.
 
 ## Help
 

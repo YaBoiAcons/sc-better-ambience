@@ -76,7 +76,7 @@ Der erste Build dauert etwa zehn Minuten. Danach liegen `Better-Ambience-setup.e
 
 Alles bleibt auf deinem Computer: kein Konto, keine Werbung, kein Tracking. Better Ambience liest nur, was das Spiel selbst anderen Programmen anbietet. Es steuert das Spiel nie, ändert keine Spieldateien und schaut nicht in seinen Speicher. Ins Internet geht es nur, um bei GitHub nach neuen Versionen zu fragen. Das kannst du in den Optionen ausschalten.
 
-Deine Einstellungen, die Namen besuchter Orte und die Lautstärke deiner Songs liegen in `%APPDATA%\Better Ambience`. Dort liegt auch die Passphrase, verschlüsselt für dein Windows-Konto. Die Orte und die Passphrase kannst du in den Optionen entfernen, und den Ordner kannst du nach dem Deinstallieren löschen.
+Deine Einstellungen, die Namen besuchter Orte und die Lautstärke deiner Songs liegen in `%APPDATA%\Better Ambience`. Dort liegt auch die Passphrase, verschlüsselt für dein Windows-Konto. Die Orte kannst du unter **Orte → Besucht** entfernen und die Passphrase in den Optionen, und den Ordner kannst du nach dem Deinstallieren löschen.
 
 ## Hilfe
 

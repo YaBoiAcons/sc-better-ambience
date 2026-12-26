@@ -35,10 +35,6 @@
     return t("settings.decibels", { value: `${value > 0 ? "+" : "−"}${Math.abs(value)}` });
   }
 
-  async function forgetPlaces(): Promise<void> {
-    if (await store.attempt(() => store.api.forgetPlaces())) store.visited = [];
-  }
-
   function move(group: Group, by: -1 | 1): void {
     const order = store.config.priority;
     const from = order.indexOf(group);
@@ -221,14 +217,6 @@
           <div>
             <h3>{t("settings.privacy")}</h3>
             <p>{t("settings.privacyText")}</p>
-          </div>
-          <div class="spread">
-            {#if store.visited.length}
-              <span>{t("settings.visited", { count: store.visited.length })}</span>
-              <button class="link danger" onclick={forgetPlaces}>{t("settings.visitedClear")}</button>
-            {:else}
-              <span>{t("settings.visitedNone")}</span>
-            {/if}
           </div>
         {/if}
       </div>
