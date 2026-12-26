@@ -239,7 +239,11 @@ impl Service<'_> {
             (Some(scene), Some(track)) => {
                 self.player.play_track(&scene, self.config.level_of(&scene), &track);
             }
-            _ => self.apply(),
+            _ => {
+                // The same scene can still be fading in for the game. The preview starts at once.
+                self.player.stop(Duration::ZERO);
+                self.apply();
+            }
         }
     }
 
