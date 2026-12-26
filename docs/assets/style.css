@@ -109,16 +109,48 @@ img {
 }
 
 .lang {
-  color: var(--text-2);
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
 }
-.lang b {
+.lang::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: -4px 2px 0;
+  border: solid;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.lang:hover,
+.lang:has(+ :popover-open) {
+  color: var(--accent);
+}
+#languages {
+  inset: 67px var(--side) auto auto;
+  min-width: 170px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  background: var(--bar);
+  box-shadow: 0 16px 40px #0009;
+  list-style: none;
+}
+#languages a {
+  display: block;
+  padding: 8px 14px;
+}
+#languages a:hover {
+  background: var(--line);
   color: #fff;
 }
-.top .lang a {
-  color: inherit;
-}
-.top .lang a:hover {
+#languages [aria-current] {
   color: var(--accent);
 }
 
