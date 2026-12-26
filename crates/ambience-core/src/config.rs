@@ -1,11 +1,18 @@
 //! The settings: which music belongs to which situation.
 
-use std::{collections::HashSet, io, ops::RangeInclusive, path::PathBuf};
+use std::{
+    collections::HashSet,
+    fs, io,
+    ops::RangeInclusive,
+    path::{Path, PathBuf},
+};
 
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize, de::DeserializeOwned};
+use serde_json::Value;
 use windows_sys::Win32::Globalization::GetUserDefaultUILanguage;
 
 use crate::{
+    VERSION,
     loudness::Level,
     mission::MissionCategory,
     paths, places,
@@ -237,7 +244,11 @@ pub struct AudioDevice {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Config {
+    /// The version of the app that wrote the file.
+    pub version: String,
+    #[serde(deserialize_with = "known_or_default")]
     pub language: Language,
+    #[serde(deserialize_with = "known_or_default")]
     pub on_close: OnClose,
     /// Address of the game's telemetry service.
     pub address: String,
@@ -256,13 +267,16 @@ pub struct Config {
     /// Length of the crossfade between two scenes.
     pub fade_ms: u32,
     /// Which group wins when several apply, strongest first.
+    #[serde(deserialize_with = "known")]
     pub priority: Vec<Group>,
+    #[serde(deserialize_with = "known")]
     pub scenes: Vec<Scene>,
 }
 
 impl Default for Config {
     fn default() -> Self {
         Self {
+            version: String::new(),
             language: Language::System,
             on_close: OnClose::Tray,
             address: DEFAULT_ADDRESS.to_owned(),
@@ -282,14 +296,24 @@ impl Default for Config {
 impl Config {
     /// Reads the settings file. A missing file gives the defaults.
     pub fn load() -> io::Result<Self> {
-        let mut config: Self = store::load(&paths::config_file())?.unwrap_or_default();
+        Self::load_from(&paths::config_file())
+    }
+
+    pub fn save(&mut self) -> io::Result<()> {
+        self.save_to(&paths::config_file())
+    }
+
+    fn load_from(path: &Path) -> io::Result<Self> {
+        let mut config: Self = store::load(path)?.unwrap_or_default();
         config.normalize();
         Ok(config)
     }
 
-    pub fn save(&mut self) -> io::Result<()> {
+    fn save_to(&mut self, path: &Path) -> io::Result<()> {
+        back_up(path)?;
         self.normalize();
-        store::save(&paths::config_file(), self)
+        VERSION.clone_into(&mut self.version);
+        store::save(path, self)
     }
 
     pub fn scene(&self, trigger: &Trigger) -> Option<&Scene> {
@@ -343,6 +367,36 @@ impl Config {
             usable && seen.insert(scene.trigger.clone())
         });
     }
+}
+
+/// Keeps a copy of settings that another version wrote, or that hold scenes this version can't read.
+/// Saving would lose what only the other version understands.
+fn back_up(path: &Path) -> io::Result<()> {
+    let Some(stored) = store::load::<Value>(path)? else { return Ok(()) };
+    let version = stored["version"].as_str().unwrap_or_default();
+    let scenes = stored["scenes"].as_array().map_or(0, Vec::len);
+    let complete = Config::deserialize(&stored).is_ok_and(|config| config.scenes.len() == scenes);
+    if version == VERSION && complete {
+        return Ok(());
+    }
+    let safe = |c: &char| c.is_ascii_alphanumeric() || matches!(c, '.' | '-');
+    let version: String = version.chars().filter(safe).collect();
+    let version = if version.is_empty() { "unknown" } else { &version };
+    fs::copy(path, path.with_file_name(format!("config-{version}.json"))).map(drop)
+}
+
+/// Leaves out entries of another version instead of giving up on the whole file.
+fn known<'de, D: Deserializer<'de>, T: DeserializeOwned>(from: D) -> Result<Vec<T>, D::Error> {
+    let entries = Vec::<Value>::deserialize(from)?;
+    Ok(entries.into_iter().filter_map(|entry| serde_json::from_value(entry).ok()).collect())
+}
+
+fn known_or_default<'de, D, T>(from: D) -> Result<T, D::Error>
+where
+    D: Deserializer<'de>,
+    T: DeserializeOwned + Default,
+{
+    Ok(serde_json::from_value(Value::deserialize(from)?).unwrap_or_default())
 }
 
 fn unit(value: f32) -> f32 {
@@ -432,6 +486,118 @@ mod tests {
         };
         let text = serde_json::to_string(&config).expect("serialises");
         assert_eq!(serde_json::from_str::<Config>(&text).expect("parses"), config);
+    }
+
+    #[test]
+    fn entries_of_another_version_leave_the_rest_usable() {
+        let config: Config = serde_json::from_str(
+            r#"{"volume":0.3,"language":"tlh","on_close":"explode","new_setting":[1],
+                "priority":["place","new_group"],
+                "scenes":[{"trigger":{"kind":"new_kind"},"music":["a.mp3"]},
+                          {"trigger":{"kind":"activity","activity":"new_activity"}},
+                          {"trigger":{"kind":"combat"},"music":["b.mp3"]}]}"#,
+        )
+        .expect("parses");
+        assert_eq!(config.volume, 0.3);
+        assert_eq!(config.language, Language::System);
+        assert_eq!(config.on_close, OnClose::Tray);
+        assert_eq!(config.priority, [Group::Place]);
+        assert_eq!(config.scenes, [Scene::new(Trigger::Combat, vec!["b.mp3".into()])]);
+    }
+
+    /// A settings folder that is removed at the end.
+    struct Folder(PathBuf);
+
+    impl Folder {
+        fn new(name: &str) -> Self {
+            let root = std::env::temp_dir().join(format!("ambience-{name}-{}", std::process::id()));
+            fs::create_dir_all(&root).expect("creates the folder");
+            Self(root)
+        }
+
+        fn files(&self) -> Vec<String> {
+            let entries = fs::read_dir(&self.0).expect("reads the folder");
+            let name = |entry: io::Result<fs::DirEntry>| entry.expect("is readable").file_name();
+            let mut names: Vec<_> =
+                entries.map(|entry| name(entry).to_string_lossy().into_owned()).collect();
+            names.sort();
+            names
+        }
+    }
+
+    impl Drop for Folder {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn settings_of_another_version_are_backed_up_once() {
+        let folder = Folder::new("backup");
+        let path = folder.0.join("config.json");
+        let newer = r#"{"version":"99.0.0","scenes":[{"trigger":{"kind":"new_kind"}}]}"#;
+        fs::write(&path, newer).expect("writes the file");
+
+        let mut config = Config::load_from(&path).expect("loads");
+        config.save_to(&path).expect("saves");
+        config.volume = 0.1;
+        config.save_to(&path).expect("saves again");
+
+        assert_eq!(folder.files(), ["config-99.0.0.json", "config.json"]);
+        let copy = fs::read_to_string(folder.0.join("config-99.0.0.json")).expect("reads the copy");
+        assert_eq!(copy, newer);
+        assert_eq!(Config::load_from(&path).expect("loads").version, VERSION);
+    }
+
+    #[test]
+    fn a_backup_never_leaves_the_settings_folder() {
+        let folder = Folder::new("backup-name");
+        let path = folder.0.join("config.json");
+        for (version, copy) in [("../../evil", "config-....evil.json"), ("", "config-unknown.json")]
+        {
+            fs::write(&path, format!(r#"{{"version":"{version}"}}"#)).expect("writes the file");
+            Config::default().save_to(&path).expect("saves");
+            assert!(folder.files().contains(&copy.to_owned()), "{:?}", folder.files());
+        }
+    }
+
+    #[test]
+    fn scenes_that_cannot_be_read_are_backed_up_as_well() {
+        let folder = Folder::new("typo");
+        let path = folder.0.join("config.json");
+        Config::default().save_to(&path).expect("saves");
+        assert_eq!(folder.files(), ["config.json"]);
+
+        let typo =
+            format!(r#"{{"version":"{VERSION}","scenes":[{{"trigger":{{"kind":"combta"}}}}]}}"#);
+        fs::write(&path, typo).expect("writes the file");
+        Config::default().save_to(&path).expect("saves");
+        assert_eq!(folder.files().len(), 2);
+    }
+
+    /// A settings file for each release that changed what they can hold. Files of released versions
+    /// stay as they are, because players still have them.
+    const RELEASES: &[&str] = &[include_str!("../tests/settings/0.1.0.json")];
+
+    #[test]
+    fn settings_of_every_release_are_read_completely() {
+        for text in RELEASES {
+            let stored: Value = serde_json::from_str(text).expect("parses");
+            let mut config = Config::deserialize(&stored).expect("is readable");
+            config.normalize();
+            let release = &stored["version"];
+            let count = |key: &str| stored[key].as_array().expect("is a list").len();
+            assert_eq!(config.scenes.len(), count("scenes"), "{release}");
+            let now = serde_json::to_value(&config).expect("serialises");
+            for key in ["language", "on_close", "address", "output", "muted", "fade_ms"] {
+                assert_eq!(now[key], stored[key], "{key} of {release}");
+            }
+            let order: Vec<_> = now["priority"].as_array().expect("is a list").iter().collect();
+            let kept = order.iter().filter(|group| {
+                stored["priority"].as_array().is_some_and(|stored| stored.contains(group))
+            });
+            assert_eq!(kept.count(), count("priority"), "{release}");
+        }
     }
 
     #[test]

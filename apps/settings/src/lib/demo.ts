@@ -69,6 +69,7 @@ const catalog: CatalogPlace[] = (
 ).map(([name, kind, parent]) => ({ name, kind, parent }));
 
 const config: Config = {
+  version: "0.1.0",
   language: "system",
   on_close: "tray",
   address: "127.0.0.1:2942",

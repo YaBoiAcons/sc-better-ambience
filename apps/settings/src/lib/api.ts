@@ -86,6 +86,8 @@ export interface AudioDevice {
 }
 
 export interface Config {
+  /** The version of the app that wrote the settings. */
+  version: string;
   language: Language;
   on_close: OnClose;
   address: string;
