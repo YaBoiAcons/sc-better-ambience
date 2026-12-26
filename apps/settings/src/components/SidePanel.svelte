@@ -52,11 +52,8 @@
     onchange={(enabled) => void store.setAutostart(enabled)}
   />
 
-  {#if status}
-    <p class="connection {status.connection}">{t(`connection.${status.connection}`)}</p>
-    {#if status.problem}
-      <p class="problem"><Icon name="warning" size={18} />{describe(status.problem)}</p>
-    {/if}
+  {#if status?.problem}
+    <p class="problem"><Icon name="warning" size={18} />{describe(status.problem)}</p>
   {/if}
 </aside>
 
@@ -105,34 +102,10 @@
     height: 50px;
     font-size: 19px;
   }
-  .connection {
-    display: flex;
-    gap: 10px;
-    margin-top: auto;
-    font-size: 13px;
-    color: var(--text-2);
-  }
-  .connection::before {
-    content: "";
-    flex: none;
-    width: 8px;
-    height: 8px;
-    margin-top: 5px;
-    border-radius: 50%;
-    background: var(--warn);
-  }
-  .connected::before {
-    background: var(--good);
-  }
-  .waiting_for_game::before {
-    background: var(--text-3);
-  }
-  .passphrase_rejected::before {
-    background: var(--bad);
-  }
   .problem {
     display: flex;
     gap: 8px;
+    margin-top: auto;
     font-size: 13px;
     color: var(--warn);
   }
