@@ -147,9 +147,10 @@
     >
       <Icon name={store.config.muted ? "muted" : "speaker"} size={20} />
     </button>
-    <div class={["volume", { muted: store.config.muted }]}>
+    <div class="volume">
+      <!-- The volume is kept while the sound is off. -->
       <Slider
-        value={store.config.volume}
+        value={store.config.muted ? 0 : store.config.volume}
         label={t("volume")}
         onchange={(volume) => {
           store.config.volume = volume;
@@ -270,11 +271,9 @@
     gap: 4px;
   }
   .volume {
+    display: flex;
     width: 116px;
     margin-left: 4px;
-  }
-  .muted :global(input) {
-    opacity: 0.4;
   }
   footer .icon:hover:not(:disabled) {
     background: var(--bg);
