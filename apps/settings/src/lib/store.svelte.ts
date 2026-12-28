@@ -48,9 +48,12 @@ export class Store {
     this.firstRun = setup.firstRun;
     if (!setup.settingsReadable) this.failure = "settings_unreadable";
     void api.beforeClose(() => (this.#leaving ??= this.#leave()));
+    // Whoever has just installed the app has the newest version, and no settings to play yet.
+    if (!setup.firstRun) {
+      void this.#startUnasked();
+      void this.findUpdate();
+    }
     void this.#poll();
-    // Whoever has just installed the app has the newest version.
-    if (!setup.firstRun) void this.findUpdate();
   }
 
   scene(trigger: Trigger): Scene | undefined {
@@ -108,6 +111,7 @@ export class Store {
   async finishWelcome(): Promise<void> {
     await this.flush();
     this.firstRun = false;
+    await this.#startUnasked();
   }
 
   /** Runs an action and shows its failure. Returns whether it worked. */
@@ -143,6 +147,13 @@ export class Store {
     this.busy = true;
     if (await this.#start()) await this.ask({ command: "status" });
     this.busy = false;
+  }
+
+  /** The music needs no click. An earlier failure stays visible, because nobody has seen it yet. */
+  async #startUnasked(): Promise<void> {
+    const failure = this.failure;
+    await this.startPlayer();
+    this.failure ??= failure;
   }
 
   /** Creates the music folder in a folder that the user chose, unless it is one already. */
@@ -189,17 +200,16 @@ export class Store {
     this.busy = true;
     await this.flush();
     if (this.firstRun) return;
+    // A player that still starts would miss the request to quit.
+    await this.#starting;
     if (this.config.on_close === "quit") {
       await this.api.ask({ command: "quit" });
       return;
     }
     const status = await this.api.ask({ command: "status" });
     if (status?.previewing) await this.api.ask({ command: "stop_preview" });
-    if (!status) {
-      // The icon next to the clock belongs to the player. Closing the window starts no music.
-      if (!(await this.#start())) return;
-      await this.api.ask({ command: "set_paused", paused: true });
-    }
+    // The music goes on without the window, and the icon next to the clock belongs to the player.
+    if (!status) await this.#start();
   }
 
   isPlaying(trigger: Trigger): boolean {

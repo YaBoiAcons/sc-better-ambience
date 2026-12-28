@@ -104,7 +104,7 @@
       {#if song}
         <div class="title"><Marquee text={titleOf(song)} /></div>
         {#if song.artist}<div class="artist"><Marquee text={song.artist} /></div>{/if}
-      {:else if !path && !rule}
+      {:else if !path && !rule && (status || !store.busy)}
         <p class="none">{t(status ? "player.nothing" : "player.hint")}</p>
       {/if}
     </div>

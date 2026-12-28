@@ -42,7 +42,8 @@ pub fn start() -> io::Result<()> {
             return Ok(());
         }
         if service.try_wait()?.is_some() {
-            return Err(io::Error::other("the service ended at once"));
+            // It also ends when another one was faster, for example after an update.
+            return ipc::send(&Request::Status).map(drop);
         }
     }
     Err(io::ErrorKind::TimedOut.into())

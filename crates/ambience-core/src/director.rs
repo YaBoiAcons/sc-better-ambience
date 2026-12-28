@@ -18,6 +18,7 @@ const SETTLE_MENU: Duration = Duration::from_millis(500);
 pub struct Director {
     current: Option<Trigger>,
     pending: Option<(Option<Trigger>, Instant)>,
+    paused: bool,
 }
 
 impl Director {
@@ -28,6 +29,24 @@ impl Director {
     /// When [`Director::update`] must be called again even if the snapshot doesn't change.
     pub fn deadline(&self) -> Option<Instant> {
         self.pending.as_ref().map(|(_, due)| *due)
+    }
+
+    /// Whether the user paused the music. The pause ends when the game leads to another scene.
+    pub fn is_paused(&self) -> bool {
+        self.paused
+    }
+
+    pub fn set_paused(&mut self, paused: bool) {
+        self.paused = paused;
+    }
+
+    /// Follows changed settings. The game stays the same, so nothing has to settle and a pause
+    /// goes on.
+    pub fn reconsider(&mut self, config: &Config, snapshot: &Snapshot) {
+        // A change in the game that still settles is up to the next update.
+        if self.pending.is_none() {
+            self.current = pick(config, snapshot).map(|scene| scene.trigger.clone());
+        }
     }
 
     /// Looks at the situation and returns whether the current scene changed.
@@ -47,6 +66,8 @@ impl Director {
         }
         self.pending = None;
         self.current = wanted.cloned();
+        // A moment without music triggers nothing, so the pause waits for the next scene.
+        self.paused &= self.current.is_none();
         true
     }
 }
@@ -432,6 +453,57 @@ mod tests {
         assert!(!director.update(&config, &snapshot("Yela"), later + SETTLE / 2));
         assert!(!director.update(&config, &snapshot("Daymar"), later + SETTLE));
         assert_eq!(director.current(), Some(&at("Yela")));
+    }
+
+    #[test]
+    fn a_pause_ends_with_the_next_scene() {
+        let config = config([at("Yela"), Trigger::Combat]);
+        let mut director = Director::default();
+        let start = Instant::now();
+        let yela = Snapshot { places: vec![place("Stanton"), place("Yela")], ..in_game() };
+        director.update(&config, &yela, start);
+        director.update(&config, &yela, start + SETTLE);
+
+        director.set_paused(true);
+        let on_foot = Snapshot { movement: Movement::OnFoot, ..yela.clone() };
+        assert!(!director.update(&config, &on_foot, start + SETTLE));
+        assert!(director.is_paused(), "the same music is still paused");
+
+        let elsewhere = Snapshot { places: vec![place("Stanton")], ..in_game() };
+        director.update(&config, &elsewhere, start + SETTLE);
+        assert!(director.update(&config, &elsewhere, start + SETTLE * 2));
+        assert_eq!(director.current(), None);
+        assert!(director.is_paused(), "a moment without music triggers nothing");
+
+        let fight = Snapshot { in_combat: true, ..elsewhere };
+        assert!(director.update(&config, &fight, start + SETTLE * 2));
+        assert!(!director.is_paused());
+    }
+
+    #[test]
+    fn changed_settings_count_at_once_and_end_no_pause() {
+        let mut director = Director::default();
+        let start = Instant::now();
+        let yela = Snapshot { places: vec![place("Stanton"), place("Yela")], ..in_game() };
+        let before = config([Trigger::Anywhere]);
+        director.update(&before, &yela, start);
+        director.update(&before, &yela, start + SETTLE);
+
+        director.set_paused(true);
+        let after = config([Trigger::Anywhere, at("Yela"), Trigger::Combat]);
+        director.reconsider(&after, &yela);
+        assert_eq!(director.current(), Some(&at("Yela")));
+        assert!(director.is_paused());
+
+        // The game has just led somewhere else. That still settles and ends the pause then.
+        let elsewhere = Snapshot { places: vec![place("Stanton")], ..in_game() };
+        let later = start + SETTLE * 2;
+        director.update(&after, &elsewhere, later);
+        director.reconsider(&after, &elsewhere);
+        assert_eq!(director.current(), Some(&at("Yela")));
+        assert!(director.update(&after, &elsewhere, later + SETTLE));
+        assert_eq!(director.current(), Some(&Trigger::Anywhere));
+        assert!(!director.is_paused());
     }
 
     #[test]

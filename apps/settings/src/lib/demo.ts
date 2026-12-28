@@ -215,6 +215,7 @@ export function demo(): Api {
       return { ...status };
     },
     startService: async () => {
+      if (status) return;
       status = {
         version: "0.1.0",
         connection: "waiting_for_game",

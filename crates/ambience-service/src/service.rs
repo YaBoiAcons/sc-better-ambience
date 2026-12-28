@@ -52,7 +52,6 @@ struct Service<'a> {
     telemetry_events: mpsc::UnboundedSender<telemetry::Event>,
     connection: Connection,
     snapshot: Snapshot,
-    paused: bool,
     preview: Option<Preview>,
     settings_unreadable: bool,
 }
@@ -77,7 +76,6 @@ pub async fn run(game: &str) -> io::Result<()> {
         telemetry_events: telemetry_sender,
         connection: Connection::WaitingForGame,
         snapshot: Snapshot::default(),
-        paused: false,
         preview: None,
         settings_unreadable: false,
     };
@@ -199,13 +197,13 @@ impl Service<'_> {
 
     /// Whether the music that is wanted at the moment is paused.
     fn is_paused(&self) -> bool {
-        self.preview.as_ref().map_or(self.paused, |preview| preview.paused)
+        self.preview.as_ref().map_or(self.director.is_paused(), |preview| preview.paused)
     }
 
     fn set_paused(&mut self, paused: bool) {
         match &mut self.preview {
             Some(preview) => preview.paused = paused,
-            None => self.paused = paused,
+            None => self.director.set_paused(paused),
         }
     }
 
@@ -272,7 +270,7 @@ impl Service<'_> {
         }
         self.player.set_device(self.config.output.clone());
         self.player.forget_positions();
-        self.direct();
+        self.director.reconsider(&self.config, &self.snapshot);
         self.apply();
     }
 

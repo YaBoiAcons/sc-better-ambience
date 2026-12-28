@@ -62,7 +62,7 @@ La première compilation dure une dizaine de minutes. Vous trouverez ensuite `Be
 
 1. **Connectez le jeu.** Dans Star Citizen, ouvrez **Options > Comms, FOIP, VR & Head Tracking** et réglez **Game Telemetry** sur **Yes**. Cliquez sur **Game Telemetry Passphrase** pour copier la phrase secrète, puis collez-la dans Better Ambience. C'est à faire une seule fois.
 2. **Choisissez votre musique.** Cliquez sur un lieu, un type de contrat ou une situation et ajoutez des morceaux ou un dossier entier. Le dossier de musique des options a déjà une place pour chacun. Ou bien ouvrez **Préréglages** et utilisez une sélection toute prête.
-3. **Lancez la musique.** Cliquez sur le bouton de lecture en bas. Vous pouvez maintenant fermer la fenêtre, une icône reste à côté de l'horloge.
+3. **Lancez le jeu.** La musique démarre toute seule. Vous pouvez fermer la fenêtre : la musique continue et une icône reste à côté de l'horloge.
 4. **Coupez la musique du jeu** pour ne pas entendre les deux à la fois.
 
 ## Bon à savoir
