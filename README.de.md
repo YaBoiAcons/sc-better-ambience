@@ -62,7 +62,7 @@ Der erste Build dauert etwa zehn Minuten. Danach liegen `Better-Ambience-setup.e
 
 1. **Spiel verbinden.** Öffne in Star Citizen **Options > Comms, FOIP, VR & Head Tracking** und stelle **Game Telemetry** auf **Yes**. Klicke auf **Game Telemetry Passphrase**, um die Passphrase zu kopieren, und füge sie in Better Ambience ein. Das machst du nur einmal.
 2. **Musik auswählen.** Klicke auf einen Ort, eine Auftragsart oder eine Situation und füge Songs oder einen ganzen Ordner hinzu. Der Musikordner in den Optionen hat für alles schon einen Platz. Oder öffne **Presets** und nutze eine fertige Musikauswahl.
-3. **Musik starten.** Klicke unten auf den Play-Button. Das Fenster kannst du jetzt schließen, ein Symbol bleibt neben der Uhr.
+3. **Spiel starten.** Die Musik startet von allein. Das Fenster kannst du schließen, die Musik läuft weiter und ein Symbol bleibt neben der Uhr.
 4. **Musik im Spiel ausschalten,** damit du nicht beides hörst.
 
 ## Gut zu wissen
